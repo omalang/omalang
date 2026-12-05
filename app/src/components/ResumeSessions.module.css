@@ -1,0 +1,161 @@
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?ResumeSessions");
+
+.card {
+  --resume-panel: var(--forest-panel, var(--color-surface));
+  --resume-raised: var(--forest-raised, var(--color-surface-raised));
+  --resume-line: var(--forest-line, var(--color-border-hairline));
+  --resume-ink: var(--forest-ink, var(--color-text));
+  --resume-muted: var(--forest-muted, var(--color-text-dim));
+  --resume-green: var(--forest-green, var(--color-accent));
+  --resume-on: var(--forest-on, var(--color-on-accent));
+
+  margin-block: 12px;
+  padding: 18px;
+  border: 1px solid var(--resume-line);
+  border-radius: 18px;
+  background: var(--resume-panel);
+  color: var(--resume-ink);
+  text-align: left;
+}
+
+.heading {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.local {
+  margin: 0 0 12px;
+  color: var(--resume-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row + .row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--resume-line);
+}
+
+.row > div:first-child {
+  min-width: 0;
+  flex: 1 1 140px;
+}
+
+/* Resume, and Start fresh beside it. */
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.row strong {
+  display: block;
+  font-size: .95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.row small {
+  display: block;
+  margin-top: 4px;
+  color: var(--resume-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.card .row button {
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border: 1px solid var(--resume-green);
+  border-radius: 10px;
+  background: var(--resume-green);
+  color: var(--resume-on);
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.card .row button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+/* Start fresh: the quieter of the two. */
+.card .row button.fresh {
+  border-color: var(--resume-line);
+  background: transparent;
+  color: var(--resume-ink);
+}
+
+.row button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.card button:focus-visible,
+.retry:focus-visible {
+  outline: 3px solid var(--resume-green);
+  outline-offset: 3px;
+}
+
+.notice {
+  margin: 12px 0 0;
+  color: var(--resume-muted);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.retry {
+  min-width: 44px;
+  min-height: 44px;
+  margin-top: 4px;
+  border: 1px solid var(--resume-line);
+  border-radius: 10px;
+  background: var(--resume-raised);
+  color: var(--resume-ink);
+  padding: 8px 14px;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.retry:hover {
+  border-color: var(--resume-green);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .row {
+    align-items: stretch;
+  }
+
+  .row > div:first-child {
+    flex-basis: 100%;
+  }
+
+  .actions {
+    flex: 1 1 100%;
+  }
+
+  .card .row button {
+    flex: 1 1 0;
+  }
+}

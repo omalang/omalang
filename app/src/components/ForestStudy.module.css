@@ -1,0 +1,738 @@
+/* The session is a focused study desk: a comfortable reading width, quiet
+   forest surfaces, and enough breathing room for the prompt and its feedback.
+   All colours come from the shared forest palette so this module follows the
+   app's light/dark setting without introducing a second theme. */
+
+.page {
+  --study-bg: var(--forest-bg, #121f18);
+  --study-panel: var(--forest-panel, #1d2e23);
+  --study-raised: var(--forest-raised, #2a402e);
+  --study-line: var(--forest-line, #3a503b);
+  --study-ink: var(--forest-ink, #e8efdf);
+  --study-muted: var(--forest-muted, #adbea7);
+  --study-green: var(--forest-green, #a8c98d);
+  --study-on: var(--forest-on, #192b17);
+  --study-amber: var(--forest-amber, #e8bb7d);
+  /* Shared with the pinned thumb actions, which must end where the page does. */
+  --study-pad-bottom: calc(2rem + env(safe-area-inset-bottom));
+
+  display: flex;
+  width: min(100%, 42rem);
+  max-width: 42rem;
+  min-height: 100%;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.5vw, 2rem) clamp(1rem, 4vw, 2rem)
+    var(--study-pad-bottom);
+  color: var(--study-ink);
+  background: var(--study-bg);
+}
+
+.page :is(a, button, input, summary, [role="button"]):focus-visible {
+  outline: 3px solid var(--study-amber);
+  outline-offset: 3px;
+}
+
+.page :global(.header-action) {
+  border: 1px solid var(--study-line);
+  background: var(--study-panel);
+  box-shadow: none;
+  color: var(--study-ink);
+}
+
+.page :global(.header-action:hover) {
+  border-color: var(--study-green);
+  background: var(--study-raised);
+}
+
+.activePage {
+  gap: 1rem;
+  /* The lesson is the stage: a soft lantern light falls on the card. */
+  background: var(--lantern-stage) no-repeat center 0 / 100% 520px, var(--study-bg);
+}
+
+/* With the 48 px stage bar the page needs no extra top padding. */
+.page:has([data-stage-bar]) {
+  padding-top: 0.5rem;
+}
+
+.studyHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.studyHeader :global(.header-action) {
+  align-self: flex-start;
+}
+
+.studyHeader > p {
+  margin: 0;
+  padding: 0.25rem 0;
+  color: var(--study-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.exercise {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* Each step enters: the card rises into place (a remount per step). */
+  animation: stage-in var(--dur-base) var(--ease-arrive) both;
+}
+
+/* The flip: the answer side turns in on reveal (one hero move per card). */
+.flipCard[data-revealed="true"] {
+  animation: card-turn var(--duration-flip) var(--ease-arrive) both;
+}
+
+.studyCard {
+  min-width: 0;
+  border: 1px solid var(--study-line) !important;
+  border-radius: var(--radius-lg);
+  /* The only lifted object on the stage. */
+  background: var(--surface-2);
+  box-shadow: var(--elev-3);
+  color: var(--study-ink);
+  flex: 0 1 auto !important;
+}
+
+.flipCard {
+  min-height: 280px !important;
+  padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 5vw, 2rem);
+}
+
+/* Thumb-first flip (elevate): the card fills the stage and the word sits at a
+   fixed height, so revealing the meaning adds below it instead of moving it.
+   The one action lives at the bottom, where the thumb already is. */
+.thumbExercise {
+  flex: 1 1 auto;
+}
+
+/* The stage fills the screen (sessions hide the navigation), so the card
+   grows and the action sits in the thumb zone instead of mid-screen. */
+.activePage:has(.thumbExercise) {
+  min-height: calc(100dvh - var(--app-banner-height, 0px));
+}
+
+.thumbCard {
+  flex: 1 1 auto !important;
+  justify-content: flex-start;
+  padding-top: clamp(2.5rem, 11vh, 5rem) !important;
+  cursor: pointer;
+}
+
+.revealDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  animation: rise-in var(--dur-base) var(--ease-arrive) both;
+}
+
+/*
+ * Pinned to the bottom of the stage, so a long meaning scrolls under the
+ * actions instead of pushing them down: "Show meaning" and "Continue" stay in
+ * the same spot. The padding and negative margin match
+ * the page's bottom padding, so the pinned and unpinned positions agree.
+ */
+.thumbActions {
+  position: sticky;
+  bottom: 0;
+  /* Above the card's accent strip (globals .review-word-card::after, 2). */
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: calc(-1 * var(--study-pad-bottom, 2rem));
+  padding-bottom: var(--study-pad-bottom, 2rem);
+  background: var(--study-bg);
+  /* Full-bleed sideways, so a card running under the bar doesn't show its
+     shadow beside it; top and bottom stay clipped to the bar. */
+  box-shadow: 0 0 0 100vmax var(--study-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.thumbPrimary {
+  display: inline-flex;
+  min-height: 56px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--study-green);
+  box-shadow: var(--shadow-primary);
+  color: var(--study-on);
+  font-size: 1rem;
+  font-weight: 800;
+  transition: transform var(--dur-quick) var(--ease-standard);
+}
+
+.thumbPrimary:active {
+  transform: translateY(2px);
+}
+
+.thumbPrimary .shortcutKey {
+  border-color: color-mix(in srgb, var(--study-on) 30%, transparent);
+  color: var(--study-on);
+}
+
+.knownQuiet {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--study-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--study-muted) 45%, transparent);
+  text-underline-offset: 4px;
+}
+
+.knownQuiet:hover {
+  color: var(--study-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealDetails {
+    animation: none;
+  }
+}
+
+.questionCard {
+  min-height: 180px !important;
+  padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1rem, 5vw, 2rem);
+}
+
+.typedCard,
+.genderCard {
+  min-height: 240px !important;
+  padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1rem, 5vw, 2rem);
+}
+
+.promptMeta {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid color-mix(in srgb, var(--study-green) 32%, var(--study-line));
+  background: color-mix(in srgb, var(--study-raised) 72%, transparent);
+  color: var(--study-muted);
+  line-height: 1.35;
+}
+
+.promptHint {
+  color: var(--study-muted);
+  line-height: 1.45;
+}
+
+.choiceGrid {
+  width: 100%;
+  gap: 0.625rem;
+}
+
+.choiceButton {
+  min-width: 0;
+  min-height: 44px !important;
+  border-radius: 0.875rem;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.choiceButton:not(:disabled) {
+  border: 1px solid var(--study-line) !important;
+  background: var(--study-raised);
+  color: var(--study-ink);
+}
+
+.choiceButton:disabled {
+  border: 1px solid transparent !important;
+}
+
+/* After an answer: the options not involved fade back; the correct and the
+   picked option keep full weight, and their number badge follows their text. */
+.choiceButton[data-reveal="other"] {
+  opacity: 0.55;
+}
+
+.choiceButton:is([data-reveal="correct"], [data-reveal="picked"]) .choiceNumber {
+  background: color-mix(in srgb, currentColor 18%, transparent) !important;
+  color: inherit;
+}
+
+.choiceButton:hover:not(:disabled) {
+  border-color: var(--study-green) !important;
+  background: color-mix(in srgb, var(--study-raised) 78%, var(--study-green));
+}
+
+.choiceNumber {
+  background: color-mix(in srgb, var(--study-ink) 12%, transparent) !important;
+  color: var(--study-muted);
+}
+
+.knownButton {
+  min-height: 52px !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 0.875rem;
+  background: transparent;
+  box-shadow: none;
+  color: var(--study-muted);
+}
+
+.knownButton:hover {
+  border-color: var(--study-green) !important;
+  background: var(--study-raised);
+  color: var(--study-ink);
+}
+
+.shortcutKey {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  border: 1px solid var(--study-line);
+  border-radius: 0.35rem;
+  color: var(--study-muted);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.shortcutKey kbd {
+  font: inherit;
+}
+
+.typedForm {
+  width: min(100%, 23rem);
+}
+
+.typedInput {
+  min-height: 44px !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 0.875rem;
+  background: var(--study-raised);
+  color: var(--study-ink);
+}
+
+.typedInput:focus {
+  border-color: var(--study-green) !important;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.actionRow > button {
+  min-height: 44px !important;
+  border-radius: 0.875rem;
+}
+
+.secondaryButton {
+  border: 1px solid var(--study-line) !important;
+  background: transparent;
+}
+
+.secondaryButton:hover {
+  background: var(--study-raised);
+}
+
+.primaryButton {
+  background: var(--study-green) !important;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--study-on) 70%, transparent);
+  color: var(--study-on) !important;
+}
+
+.genderOptions {
+  width: 100%;
+  max-width: 23rem;
+}
+
+.genderButton {
+  min-height: 52px !important;
+  border-radius: 0.875rem;
+}
+
+.genderButton:not(:disabled) {
+  border: 1px solid var(--study-line) !important;
+  background: var(--study-raised);
+  color: var(--study-ink);
+}
+
+.genderButton:disabled {
+  border: 2px solid currentColor !important;
+}
+
+.genderButton:hover:not(:disabled) {
+  border-color: var(--study-green) !important;
+}
+
+.stepRail {
+  gap: 0.625rem;
+  padding-inline: 0.125rem;
+}
+
+.stepRail > li > span[aria-hidden="true"] {
+  height: 0.375rem;
+}
+
+.stepRail > li > span[aria-hidden="true"]:where(:only-child) {
+  border-radius: 999px;
+}
+
+.stepRail > li[aria-current="step"] > span[aria-hidden="true"] {
+  background: var(--study-green);
+}
+
+.stepRail > li > span[aria-hidden="true"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--study-line) 70%, transparent);
+}
+
+.gradeArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gradeGrid {
+  gap: 0.5rem;
+}
+
+.gradeButton {
+  min-width: 0;
+  min-height: 58px !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 0.875rem;
+  box-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+
+.explainer {
+  border: 1px solid var(--study-line) !important;
+  border-radius: 1rem;
+  background: var(--study-panel);
+  box-shadow: none;
+}
+
+.progress {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.1rem 0 0.25rem;
+}
+
+.progressLabel {
+  color: var(--study-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.progressTrack {
+  height: 0.4rem !important;
+  border: 1px solid var(--study-line);
+  background: var(--study-raised) !important;
+}
+
+.progressFill {
+  background: var(--study-green) !important;
+}
+
+.exit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+
+.exitLink {
+  min-height: 44px !important;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+}
+
+.exitStatus {
+  color: var(--study-muted);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.exitError {
+  flex-basis: 100%;
+  color: var(--color-grade-again);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-grade-again) 70%, var(--study-line));
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--study-panel) 88%, var(--color-grade-again));
+  padding: 0.75rem;
+}
+
+.alert button {
+  min-height: 44px;
+  align-self: flex-start;
+  border: 1px solid var(--study-line);
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+  color: var(--study-ink);
+}
+
+.completionPage {
+  justify-content: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+/* Exit (with its status line) and Settings above a completion screen. On a
+   phone the bar is in the page flow, so the title always sits below it; on
+   wider screens it rides the top corners of the centred layout. */
+.completionTopBar {
+  align-self: stretch;
+}
+
+@media (min-width: 481px) {
+  .completionTopBar {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+  }
+}
+
+.completionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 34rem;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) both;
+}
+
+/* Staged completion: the title, then the result tiles one by one, then the
+   next step. Each beat is transform/opacity only. */
+.completionPage > h1 {
+  animation: rise-in var(--dur-slow) var(--ease-arrive) both;
+}
+
+.completionTitle {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.completionLesson {
+  margin: 0;
+  color: var(--study-muted);
+  overflow-wrap: anywhere;
+}
+
+.summaryGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.summaryTile,
+.statTile {
+  min-width: 0;
+  border: 1px solid var(--study-line) !important;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: var(--elev-2);
+  padding: 1rem;
+}
+
+.summaryGrid:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.summaryTile {
+  animation: rise-in var(--dur-slow) var(--ease-arrive) both;
+  animation-delay: calc(160ms + var(--i, 0) * var(--stagger));
+}
+
+.completionStats {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.completionActions {
+  width: 100%;
+  max-width: 34rem;
+  gap: 0.625rem;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) 320ms both;
+}
+
+/* Praise in the learner's language, the first beat of completion (elevate). */
+.completionPraise {
+  margin: 0 0 0.25rem;
+  color: var(--study-amber);
+  font-size: var(--text-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) both;
+}
+
+/* The hero number of a completed session. */
+.completionHero {
+  margin: 0;
+  color: var(--study-green);
+  font-size: var(--text-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise,
+  .flipCard[data-revealed="true"],
+  .completionIntro,
+  .completionPage > h1,
+  .summaryTile,
+  .completionActions {
+    animation: none;
+  }
+}
+
+.completionActions :is(a, button) {
+  min-height: 44px !important;
+  border-radius: 0.875rem;
+}
+
+.completionPrimary {
+  background: var(--study-green) !important;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--study-on) 70%, transparent);
+  color: var(--study-on) !important;
+}
+
+.completionSecondary {
+  border-color: var(--study-line) !important;
+  background: var(--study-panel);
+  color: var(--study-ink);
+}
+
+.completionSecondary:hover {
+  background: var(--study-raised);
+}
+
+.resumeBoundary {
+  justify-content: center;
+  gap: 1rem;
+}
+
+.resumeBoundaryCard {
+  gap: 0.75rem;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 1.25rem;
+  background: var(--study-panel);
+  box-shadow: none;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  text-align: left;
+}
+
+.resumeBoundaryCard button {
+  min-height: 44px !important;
+  border-radius: 0.875rem;
+}
+
+.resumeBoundaryPrimary {
+  background: var(--study-green) !important;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--study-on) 70%, transparent);
+  color: var(--study-on) !important;
+}
+
+.resumeBoundarySecondary {
+  border: 1px solid var(--study-line) !important;
+  background: transparent;
+}
+
+/* The flip and typed controls sit in cards that intentionally clip their
+   scenery. Keep the shared outer focus ring, while adding an inset ring so
+   keyboard focus remains visible at the clipped edge. */
+.page .flipCard:focus-visible,
+.page .typedCard :is(input, button):focus-visible {
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 3px var(--study-amber);
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding-top: 1rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .completionPage {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 768px) {
+  .shortcutKey {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 359px) {
+  .page {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .gradeGrid {
+    gap: 0.35rem;
+  }
+
+  .gradeButton {
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  .completionStats {
+    gap: 0.35rem;
+  }
+
+  .summaryTile,
+  .statTile {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto;
+  }
+}
+
+/* Local copies of the motion keyframes in globals.css. CSS Modules scope
+   every animation name to this module, so a name that exists only globally
+   resolves to nothing and the motion silently never plays. */
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+}
+@keyframes card-turn {
+  from { opacity: 0.35; transform: perspective(1100px) rotateY(-80deg); }
+  60% { opacity: 1; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}

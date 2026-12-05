@@ -1,0 +1,54 @@
+{
+  "language": "qaa",
+  "lessonCount": 1,
+  "unitSize": 1,
+  "version": "8579a7f3",
+  "member_format": "nid-lemma-variant",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Signals in the mist"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "demo-mist-signals",
+      "title": "Signals in the mist",
+      "theme": "Signals",
+      "r": 0,
+      "c": 0,
+      "order": 0,
+      "seq": 1,
+      "unit": 1,
+      "subunit": "001",
+      "tier": 1,
+      "m": [
+        [
+          "demo-taveli-1",
+          "vokren",
+          "vokren"
+        ],
+        [
+          "demo-taveli-2",
+          "dazhu",
+          "dazhu"
+        ],
+        [
+          "demo-taveli-3",
+          "plunet",
+          "plunet"
+        ],
+        [
+          "demo-taveli-4",
+          "limet",
+          "limet"
+        ],
+        [
+          "demo-taveli-5",
+          "shavu",
+          "shavu"
+        ]
+      ]
+    }
+  ]
+}

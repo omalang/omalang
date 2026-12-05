@@ -1,0 +1,166 @@
+/*
+ * Look family: Storybook (design canvas page 4).
+ *
+ * A look family owns shape, type and motion; an appearance owns colour only
+ * (roles-*.css). The --c-* names are the shape tokens every redrawn component
+ * reads; look-retro.css gives the same names their Retro values.
+ *
+ * Storybook is soft and bold: 20 px cards, pill actions 56 px high on a 4 px
+ * raised edge, round line caps. The values are the design's family record
+ * (look-record.css, which loads first); this file points the app's shape
+ * tokens at the record's names and adds what the record does not name.
+ *
+ * One name departs from the record's letter: --lk-ui-radius is the record's
+ * control radius (a pill), not its 16 px, because the app's action button
+ * reads that name and the record draws the action as a pill.
+ */
+
+html:root[data-next-build][data-look-family="storybook"] {
+  --c-radius-card: var(--radius-card);
+  --c-radius-stage: var(--radius-sheet);
+  --c-radius-inner: var(--radius-tile);
+  --c-radius-control: var(--radius-input);
+  --c-radius-action: var(--radius-control);
+  --c-radius-chip: var(--radius-chip);
+  --c-border: 1px;
+  --c-border-control: 2px;
+  --c-action-h: var(--lk-ui-action-min);
+  --c-edge-x: 0px;
+  --c-edge-y: 4px;
+  --c-shadow-tint: rgb(16 41 29 / 0.45);
+  --c-meter-h: 8px;
+  --c-icon-cap: round;
+  --c-icon-join: round;
+  --c-icon-stroke: 1.7;
+  --c-tracking-title: -0.02em;
+  --c-meaning-ink: var(--t-accent-text);
+
+  --lk-ui-radius: var(--c-radius-action);
+}
+
+html:root[data-next-build][data-look-family="storybook"].dark {
+  --c-shadow-tint: rgb(0 0 0 / 0.7);
+}
+
+/* The second forms that Storybook does not show (reskin spec r4 5.2). */
+:root[data-look-family="storybook"] [data-look-cursor],
+:root:not([data-look-family]) [data-look-cursor] {
+  display: none;
+}
+
+/* A choice is a rounded tile, not a pill (canvas: 18 px). */
+html:root[data-next-build][data-look-family="storybook"] [data-numbered-choices] > button {
+  border-radius: var(--c-radius-inner);
+}
+
+/* The progress meter (components/ui/ProgressMeter): its cells join into one
+   rounded bar. The fill is the progress role (green; amber means "here"),
+   which the audit holds to 3:1 on its track. */
+:root[data-look-family="storybook"] [data-meter],
+:root:not([data-look-family]) [data-meter] {
+  display: flex;
+  height: var(--c-meter-h, 8px);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--t-progress-track);
+}
+
+:root[data-look-family="storybook"] [data-meter] > span,
+:root:not([data-look-family]) [data-meter] > span {
+  flex: 1 1 0;
+}
+
+:root[data-look-family="storybook"] [data-meter] > span[data-on],
+:root:not([data-look-family]) [data-meter] > span[data-on] {
+  background: var(--t-progress);
+}
+
+/* The interface icon set (components/icons): round caps and joins. */
+:root[data-look-family="storybook"] [data-ui-icon],
+:root:not([data-look-family]) [data-ui-icon] {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* From 1024 px (design hand-off, "Layout"): a 240 px rail, one content column
+   of at most 720 px, a lesson as a centred card of at most 640 px, and the
+   word lookup as a 360 px panel on the right. The widths are tokens here; the
+   rail is in AppNavigation.module.css and each screen's module applies its
+   column. The record names --content-max and --page-pad and gives their
+   desktop values in a note; --lesson-max and --lookup-panel are the app's
+   names for the other two numbers of that rule. */
+html:root[data-next-build][data-look-family] {
+  --lesson-max: 640px;
+  --lookup-panel: 360px;
+}
+
+@media (min-width: 1024px) {
+  html:root[data-next-build][data-look-family] {
+    --content-max: 720px;
+    --page-pad: 32px;
+  }
+}
+
+/* Scenery (components/scene/Scene; second form 4 of r4 5.2). A slot is its
+   own area: no text or control sits on it. It keeps its drawing's shape from
+   the first paint, so nothing jumps when the drawing arrives; a slot with no
+   drawing for this course and manner takes no room. These rules serve both
+   families; look-retro.css adds the pixel form. */
+[data-scene-slot] {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  line-height: 0;
+}
+
+[data-scene-slot][data-scene-empty] {
+  display: none;
+}
+
+/* Scenery turned off in Settings (plan 11, row A14): no slot takes room, in
+   either family. The script that runs before paint sets the attribute, so a
+   scene never shows and then goes. */
+html[data-scenery="off"] [data-scene-slot] {
+  display: none;
+}
+
+[data-scene-slot] > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-scene-slot][data-scene-form="scene"] {
+  aspect-ratio: 390 / 200;
+}
+
+[data-scene-slot][data-scene-form="end"] {
+  aspect-ratio: 320 / 160;
+}
+
+[data-scene-slot][data-scene-form^="motif"] {
+  width: 40px;
+  aspect-ratio: 1;
+}
+
+/* The Reader's "Known" rung takes the accent, so its tint reads as the green
+   of the canvas (StoryLookup). */
+html:root[data-next-build][data-look-family="storybook"] {
+  --reader-known: var(--t-accent);
+}
+
+/* A note (the Toaster) on a screen with the lesson header: it sits in the
+   header's own row, between the close button and the menu, over the progress
+   it stands in for while it shows. Lower down it lay over the card's step
+   label, its step meter and the report flag. It stays at the top of the
+   screen and covers no control and no part of the card. Both families. */
+html:root[data-next-build][data-look-family]:has([data-stage-bar]) div[role="status"].fixed.inset-x-0.top-0 {
+  padding-top: calc(6px + env(safe-area-inset-top));
+  padding-inline: 60px;
+}
+
+html:root[data-next-build][data-look-family]:has([data-stage-bar]) div[role="status"].fixed.inset-x-0.top-0 > div {
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 0 0 12px;
+}

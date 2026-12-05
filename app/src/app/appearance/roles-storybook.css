@@ -1,0 +1,184 @@
+/*
+ * Storybook: colour roles (layer L1), light and dark.
+ *
+ * A role is a named colour slot that components read. An appearance gives
+ * every role a value in both modes and sets nothing else: shape, type and
+ * motion belong to the look family (look-*.css).
+ *
+ * The 34 roles and the 16 scene tokens are the design's values of record
+ * (record/token-contract.json; lib/appearance/tokens.test.ts holds the
+ * equality). They are today's Lakeland palette, role for role (reskin spec r4
+ * 2.2), so the bridge (bridge.css) changes nothing visible in Storybook:
+ * appearance.test.ts holds that against lakeland.css and globals.css.
+ *
+ * Groups:
+ *   1. the 34 roles of the reskin spec (r4 2.1);
+ *   2. action roles: fills with an edge, which the drawn buttons, the trail
+ *      marks and the checkpoint need and the 34 do not name;
+ *   3. scene-edge roles used outside the scene art;
+ *   4. the scene tokens (--sc-*), which only a drawing reads.
+ *
+ * Storybook is also the fallback when <html> carries no appearance.
+ */
+
+:root[data-appearance="storybook"]:not(.dark),
+:root:not([data-appearance]):not(.dark) {
+  /* 1. Spec roles */
+  --t-bg: #f3f6ec;
+  --t-surface: #ffffff;
+  --t-raised: #ffffff;
+  --t-inset: #e4e9df;
+  --t-text: #10291d;
+  --t-text-secondary: #4a5d50;
+  --t-text-muted: #4a5d50;
+  --t-border: #d5ddcf;
+  --t-border-strong: #7e8f80;
+  --t-accent: #0f7f47;
+  --t-accent-text: #0e7743;
+  --t-on-accent: #ffffff;
+  --t-focus: #1b78c2;
+  --t-correct: #0c6b37;
+  --t-correct-bg: #dbf5e3;
+  --t-wrong: #a8381a;
+  --t-wrong-bg: #fde5da;
+  --t-warning: #8d4a11;
+  --t-warning-bg: #f6ecd9;
+  --t-hint: #0b4f80;
+  --t-hint-bg: #d9eefb;
+  --t-progress: #0f7f47;
+  --t-progress-track: #e4e9df;
+  --t-disabled: #56655b;
+  --t-disabled-bg: #e4e9df;
+  --t-chart-1: #0f7f47;
+  --t-chart-2: #1b78c2;
+  --t-chart-3: #8d4a11;
+  --t-selection-bg: #d9eefb;
+  --t-selection-text: #10291d;
+  --t-level-new: rgb(99 158 180 / 0.28);
+  --t-level-seen: rgb(224 150 74 / 0.22);
+  --t-level-learning: rgb(224 150 74 / 0.42);
+  --t-level-almost: rgb(196 113 48 / 0.45);
+
+  /* 2. Action roles */
+  --t-accent-edge: #0a5a32;
+  --t-accent-bg: #e6f6ea;
+  --t-card-edge: #c3ccbd;
+  --t-amber-text: #85551f;
+  --t-current: #ffb627;
+  --t-on-current: #3a2400;
+  --t-current-edge: #c7820a;
+  --t-current-halo: rgb(255 182 39 / 0.17);
+  --t-current-bg: #fff1cf;
+  --t-on-current-bg: #6b4500;
+  --t-wrong-fill: #c4502b;
+  --t-on-wrong-fill: #ffffff;
+  --t-wrong-edge: #8e3518;
+  --t-lake: #1b78c2;
+  --t-on-lake: #ffffff;
+  --t-lake-edge: #11568e;
+
+  /* 3. Scene-edge roles */
+  --t-lake-deep: #bcd6e0;
+  --t-sil: #a9b5a4;
+  --t-sky: #e2eef1;
+  --t-sun: #ffd98a;
+
+  /* 4. Scene tokens: the only colours a drawing may use */
+  --sc-sky: #e2eef1;
+  --sc-sky-2: #eef5f2;
+  --sc-far: #c2d0bd;
+  --sc-mid: #8fa696;
+  --sc-ground: #f3f6ec;
+  --sc-ground-2: #fbfcf7;
+  --sc-water: #d9eefb;
+  --sc-water-line: #1b78c2;
+  --sc-leaf: #5c8a52;
+  --sc-leaf-2: #33574a;
+  --sc-trunk: #6e5f49;
+  --sc-pale: #fbfbf6;
+  --sc-roof: #2f3833;
+  --sc-warm: #a04a31;
+  --sc-glow: #ffcf5c;
+  --sc-ink: #2e3a33;
+}
+
+:root[data-appearance="storybook"].dark,
+:root:not([data-appearance]).dark {
+  /* 1. Spec roles */
+  --t-bg: #0e1a14;
+  --t-surface: #17271e;
+  --t-raised: #1f3429;
+  --t-inset: #24352b;
+  --t-text: #eef5e8;
+  --t-text-secondary: #a9bbad;
+  --t-text-muted: #a9bbad;
+  --t-border: #2a3d32;
+  --t-border-strong: #6a8370;
+  --t-accent: #3ccf7e;
+  --t-accent-text: #3ccf7e;
+  --t-on-accent: #062414;
+  --t-focus: #9fd6f7;
+  --t-correct: #7fe3a3;
+  --t-correct-bg: #13361f;
+  --t-wrong: #ff9f7c;
+  --t-wrong-bg: #3e2018;
+  --t-warning: #d98a45;
+  --t-warning-bg: #2a2214;
+  --t-hint: #9fd6f7;
+  --t-hint-bg: #12324a;
+  --t-progress: #3ccf7e;
+  --t-progress-track: #24352b;
+  --t-disabled: #9aa89d;
+  --t-disabled-bg: #24352b;
+  --t-chart-1: #3ccf7e;
+  --t-chart-2: #5cb8f0;
+  --t-chart-3: #d98a45;
+  --t-selection-bg: #12324a;
+  --t-selection-text: #eef5e8;
+  --t-level-new: rgb(99 158 180 / 0.28);
+  --t-level-seen: rgb(224 150 74 / 0.22);
+  --t-level-learning: rgb(224 150 74 / 0.42);
+  --t-level-almost: rgb(196 113 48 / 0.45);
+
+  /* 2. Action roles */
+  --t-accent-edge: #1f8a4e;
+  --t-accent-bg: #13361f;
+  --t-card-edge: #13211a;
+  --t-amber-text: #e8bb7d;
+  --t-current: #ffc247;
+  --t-on-current: #2a1900;
+  --t-current-edge: #b9850f;
+  --t-current-halo: rgb(255 194 71 / 0.2);
+  --t-current-bg: #2a2214;
+  --t-on-current-bg: #e8bb7d;
+  --t-wrong-fill: #ff9f7c;
+  --t-on-wrong-fill: #3e2018;
+  --t-wrong-edge: #a8381a;
+  --t-lake: #5cb8f0;
+  --t-on-lake: #04263d;
+  --t-lake-edge: #2c7fb3;
+
+  /* 3. Scene-edge roles */
+  --t-lake-deep: #193440;
+  --t-sil: #35503f;
+  --t-sky: #12261f;
+  --t-sun: #ffc247;
+
+  /* 4. Scene tokens: the only colours a drawing may use */
+  --sc-sky: #17263f;
+  --sc-sky-2: #1d3050;
+  --sc-far: #20392c;
+  --sc-mid: #2b4a37;
+  --sc-ground: #0e1a14;
+  --sc-ground-2: #2a4234;
+  --sc-water: #183b5e;
+  --sc-water-line: #6fbdf0;
+  --sc-leaf: #4a7a5e;
+  --sc-leaf-2: #2c4b39;
+  --sc-trunk: #5a5241;
+  --sc-pale: #dce1d8;
+  --sc-roof: #34423a;
+  --sc-warm: #c26b4c;
+  --sc-glow: #ffe9b0;
+  --sc-ink: #0c1611;
+}

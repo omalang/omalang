@@ -1,0 +1,86 @@
+/* Retro look family (L2): shape, type, spacing, radius, motion and component colours.
+   Every colour is a plain var(--t-*). No mix, opacity or filter on text and control colours.
+   Sources: reskin spec r4 core 5.1-5.2; canvas page 5. */
+:root[data-look-family="retro"] {
+  /* type: families (defaults; the learner's font choice replaces --font-target and --font-meaning) */
+  --font-ui: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-meaning: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-target: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-reader: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-count: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --weight-ui: 500;
+  --weight-strong: 700;
+  --weight-heavy: 800;
+  --weight-target: 800;
+  --label-transform: uppercase;
+  --label-tracking: .08em;
+
+  /* type: the same steps as Storybook; a monospace sets about 12% wider, so the two largest steps are smaller */
+  --text-word: 5rem;          --lh-word: 1.1;
+  --text-display: 2.125rem;   --lh-display: 1.2;
+  --text-h1: 1.5rem;          --lh-h1: 1.25;
+  --text-h2: 1.1875rem;       --lh-h2: 1.3;
+  --text-body: .9375rem;      --lh-body: 1.6;
+  --text-small: .8125rem;     --lh-small: 1.5;
+  --text-label: .8125rem;     --lh-label: 1.3;
+  --lk-ui-text-small: .8125rem; --lk-ui-text-small-leading: 1.125rem;
+  --lk-ui-text-body: 1rem;      --lk-ui-text-body-leading: 1.5rem;
+
+  /* spacing: the same 4px scale */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --page-pad: 12px;           /* panels tile with a 12px gap; 32px from 1024px */
+  --content-max: 560px;       /* 720px from 1024px */
+  --rail-width: 240px;
+
+  /* radius: none, the Trail node included */
+  --radius-control: 0;
+  --radius-input: 0;
+  --radius-card: 0;
+  --radius-sheet: 0;
+  --radius-dialog: 0;
+  --radius-node: 0;
+  --radius-chip: 0;
+  --radius-tile: 0;
+  --lk-ui-radius: 0; --lk-ui-card-radius: 0;
+
+  /* borders, edges, shadows: 2px lines and one hard offset, no blur */
+  --border-card: 2px solid var(--t-border-strong);
+  --border-control: 2px solid var(--t-border-strong);
+  --border-panel: 2px solid var(--t-border-strong);
+  --lk-ui-edge: 4px; --lk-ui-node-edge: 4px;
+  --c-card-edge: var(--t-border-strong);
+  --c-shadow-card: none;
+  --c-shadow-sheet: 4px 4px 0 var(--t-border-strong);
+  --c-shadow-toast: 4px 4px 0 var(--t-border-strong);
+  --shadow-action: 4px 4px 0 var(--t-border-strong);
+  --shadow-action-wrong: 4px 4px 0 var(--t-border-strong);
+  --shadow-control: none;
+  --shadow-node: 4px 4px 0 var(--t-border-strong);
+  --press-shift: 2px 2px;     /* a pressed control moves 2px/2px and its shadow shrinks to 2px 2px 0 */
+  --c-action-pressed-ring: var(--t-on-accent);
+  --c-control-pressed-bg: var(--t-inset);
+  --focus-ring: 2px solid var(--t-focus);
+  --focus-offset: 2px;
+
+  /* component colours: plain roles */
+  --c-action: var(--t-accent);        --c-on-action: var(--t-on-accent);        --c-action-edge: var(--t-border-strong);
+  --c-wrong-action: var(--t-wrong);   --c-on-wrong-action: var(--t-on-accent);  --c-wrong-action-edge: var(--t-border-strong);
+  --c-current: var(--t-warning);      --c-on-current: var(--t-on-accent);       --c-current-edge: var(--t-border-strong);
+  --c-checkpoint: var(--t-hint);      --c-on-checkpoint: var(--t-on-accent);    --c-checkpoint-edge: var(--t-border-strong);
+  --c-checkpoint-text: var(--t-hint); --c-checkpoint-bg: var(--t-hint-bg);
+  --c-locked: var(--t-inset);         --c-on-locked: var(--t-text-muted);       --c-locked-edge: var(--t-border);
+  --c-done: var(--t-accent);          --c-on-done: var(--t-on-accent);          --c-done-edge: var(--t-border-strong);
+  --c-panel-title: var(--t-warning);
+
+  /* sizes */
+  --lk-ui-target-min: 44px;
+  --lk-ui-action-min: 52px;
+  --node-size: 60px;
+  --node-size-small: 44px;
+
+  /* motion: the Storybook durations with stepped timing; dropped under reduced motion */
+  --lk-ui-press-ms: 120ms; --lk-ui-press-down-ms: 90ms;
+  --lk-ui-ease: steps(4, end);
+  --lk-dur-quick: 140ms; --lk-dur-step: 120ms; --lk-dur-step-in: 180ms; --lk-dur-carry: 160ms; --lk-dur-sheet: 200ms;
+  --motion-timing: steps(4, end);
+}

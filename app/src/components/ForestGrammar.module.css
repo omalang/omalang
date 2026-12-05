@@ -1,0 +1,980 @@
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?ForestGrammar");
+
+.page {
+  --grammar-bg: var(--forest-bg, #e9edde);
+  --grammar-panel: var(--forest-panel, #f4f4e7);
+  --grammar-raised: var(--forest-raised, #dfe6d3);
+  --grammar-line: var(--forest-line, #bdcdb3);
+  --grammar-ink: var(--forest-ink, #273c29);
+  --grammar-muted: var(--forest-muted, #52664c);
+  --grammar-green: var(--forest-green, #496d3e);
+  --grammar-on: var(--forest-on, #fffef0);
+  --grammar-amber: var(--forest-amber, #85551f);
+
+  width: min(100%, 42rem);
+  min-height: 100%;
+  flex: 1;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.25rem) 1rem 4rem;
+  color: var(--grammar-ink);
+  background: var(--grammar-bg);
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.5;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page :is(a, button, input, select, summary, [role="button"]):focus-visible {
+  outline: 3px solid var(--grammar-amber);
+  outline-offset: 3px;
+}
+
+.page :is(a, button, summary) {
+  cursor: pointer;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow,
+.sectionTitle {
+  margin: 0;
+  color: var(--grammar-green);
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--grammar-ink);
+  font-family: var(--font-display), var(--font-manrope), sans-serif;
+  font-size: clamp(1.75rem, 6vw, 2.45rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 0;
+  color: var(--grammar-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.panel,
+.statePanel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.8rem;
+  border: 1px solid var(--grammar-line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--grammar-panel) 94%, var(--grammar-raised));
+  padding: 1rem;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--grammar-ink) 5%, transparent);
+}
+
+.statePanel {
+  gap: 0.7rem;
+  padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.state {
+  display: block;
+  margin: 0;
+  border: 1px dashed var(--grammar-line);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--grammar-panel) 80%, transparent);
+  color: var(--grammar-muted);
+  padding: 1rem;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.fixture {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  border-left: 3px solid var(--grammar-amber);
+  background: color-mix(in srgb, var(--grammar-amber) 10%, var(--grammar-panel));
+  color: var(--grammar-muted);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.fixture strong {
+  color: var(--grammar-amber);
+  font-weight: 850;
+}
+
+.status {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 1.65rem;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--grammar-raised);
+  color: var(--grammar-muted);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 850;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.primaryAction {
+  border: 1px solid var(--grammar-green);
+  background: var(--grammar-green);
+  color: var(--grammar-on);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--grammar-ink) 22%, transparent);
+}
+
+.secondaryAction {
+  border: 1px solid var(--grammar-line);
+  background: var(--grammar-raised);
+  color: var(--grammar-ink);
+}
+
+.textAction {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--grammar-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.sectionTitle {
+  color: var(--grammar-muted);
+}
+
+.conceptList {
+  display: grid;
+  min-width: 0;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.65rem;
+  border: 1px solid var(--grammar-line);
+  border-radius: 0.85rem;
+  background: var(--grammar-panel);
+  padding: 0.85rem;
+}
+
+.conceptHeader,
+.conceptActions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 0.8rem;
+}
+
+.conceptTitle {
+  min-width: 0;
+  margin: 0;
+  color: var(--grammar-ink);
+  font-size: 0.92rem;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.conceptActions {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.25rem 0.8rem;
+}
+
+.stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.example {
+  margin: 0;
+  color: var(--grammar-ink);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.prose {
+  margin: 0;
+  color: var(--grammar-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.backLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--grammar-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+@media (min-width: 42rem) {
+  .page {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .panel,
+  .concept {
+    padding: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * ══ Lakeland ══════════════════
+ * Grammar in round 4's system, extended: it has no frame of its own. A study
+ * page on --lk-surface, in a phone-width column with the 24 px margin, as a
+ * pathway's screen is; Manrope in the type scale's roles; the next step
+ * as Home draws it (eyebrow, title, one 56 px primary, a quiet link); lists
+ * as quiet rows between hairlines; the blue focus ring; no art. Every rule is
+ * under <html data-next-build>, where the --lk-* role tokens exist, so with
+ * the kill switch this module is today's look, unchanged. The header takes
+ * the same ground (shellRoutes lakelandGround: "surface").
+ */
+
+:global(html[data-next-build]) .page {
+  --grammar-bg: var(--lk-canvas);
+  --grammar-panel: var(--lk-surface);
+  --grammar-raised: var(--lk-sheet);
+  --grammar-line: var(--lk-hairline);
+  --grammar-ink: var(--lk-ink);
+  --grammar-muted: var(--lk-ink-2);
+  --grammar-green: var(--lk-lake-ink);
+  --grammar-on: var(--lk-on-primary);
+  --grammar-amber: var(--lk-focus);
+
+  width: 100%;
+  max-width: 430px;
+  padding: 16px 24px 48px;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+/* The whole screen is the page surface, wide screens and overscroll too. */
+:global(html[data-next-build]) :global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+:global(html[data-next-build]) .page :is(a, button, input, select, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── The page's header: the way back, the eyebrow, the title, the lead ── */
+
+:global(html[data-next-build]) .header {
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+/* Back, as a pathway's screen goes back to the trail: a chevron and the
+   label, a 44 px target whose text starts on the margin. */
+:global(html[data-next-build]) .backLink {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin: 0 0 4px -8px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+:global(html[data-next-build]) .backLink:hover {
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .backLink svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* Meta and eyebrows (§2: 13/18, 500): sentence case, never small caps. */
+:global(html[data-next-build]) .eyebrow,
+:global(html[data-next-build]) .sectionTitle {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+  text-transform: none;
+}
+
+/* The page title (§2: 28/34, 750), as the trail's and a pathway's. */
+:global(html[data-next-build]) .title {
+  margin: 4px 0 0;
+  color: var(--lk-ink);
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 34px;
+  overflow-wrap: break-word;
+}
+
+:global(html[data-next-build]) .header > .title:first-child {
+  margin-top: 0;
+}
+
+/* The lead (§2 Body: 16/24). */
+:global(html[data-next-build]) .lead {
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  overflow-wrap: break-word;
+}
+
+/* A topic's state, in words: Ready and Due lead to something to do, so they
+   carry Home's lake mark ("New"); the rest are quiet meta. */
+:global(html[data-next-build]) .status {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 0;
+  align-items: center;
+  gap: 6px;
+  border-radius: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  padding: 0;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+:global(html[data-next-build]) .status:is([data-lk-status="ready"], [data-lk-status="due"]) {
+  color: var(--lk-lake-ink);
+  font-weight: 700;
+}
+
+:global(html[data-next-build]) .status:is([data-lk-status="ready"], [data-lk-status="due"])::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--lk-lake);
+  content: "";
+}
+
+:global(html[data-next-build]) .header > .status {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: normal;
+}
+
+/* Report a problem with this explanation: the report flag and its words. */
+:global(html[data-next-build]) .reportLink {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 8px 0 0 -8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 8px;
+  background: none;
+  color: var(--lk-ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+:global(html[data-next-build]) .reportLink:hover {
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .reportLink svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* A test catalogue (never the live one): the Beta chip's quiet pill. */
+:global(html[data-next-build]) .fixture {
+  width: fit-content;
+  min-height: 24px;
+  align-items: center;
+  margin: 0 0 20px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  background: none;
+  color: var(--lk-ink-2);
+  padding: 0 10px;
+}
+
+:global(html[data-next-build]) .fixture strong {
+  color: var(--lk-ink-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Blocks: flat on the page, spaced, never cards ──────────────────────── */
+
+:global(html[data-next-build]) .panel,
+:global(html[data-next-build]) .statePanel {
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* The next step, as Home's: eyebrow, the title (26/32), its line, then the
+   one primary and a quiet link under it. */
+:global(html[data-next-build]) .panel[aria-labelledby] > .conceptTitle {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 32px;
+}
+
+:global(html[data-next-build]) .panel[aria-labelledby] > .prose {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  line-height: 22px;
+  white-space: normal;
+}
+
+:global(html[data-next-build]) .panel[aria-labelledby] > .actions {
+  margin-top: 14px;
+}
+
+:global(html[data-next-build]) .actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+:global(html[data-next-build]) .actions:empty {
+  display: none;
+}
+
+:global(html[data-next-build]) .primaryAction,
+:global(html[data-next-build]) .secondaryAction {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 0 16px;
+  box-shadow: none;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The primary (§3: 56 px), as Continue. */
+:global(html[data-next-build]) .primaryAction,
+:global(html[data-next-build]) .actions > .secondaryAction:only-child {
+  min-height: 56px;
+  border: 0;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font-weight: 650;
+}
+
+/* The secondary (§3: 52 px, a --line-control border). A way back that is a
+   screen's only action takes the primary's place instead (above). */
+:global(html[data-next-build]) .secondaryAction {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  background: transparent;
+  color: var(--lk-ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  :global(html[data-next-build]) .primaryAction:hover,
+  :global(html[data-next-build]) .actions > .secondaryAction:only-child:hover {
+    filter: brightness(1.06);
+  }
+
+  :global(html[data-next-build]) .actions > .secondaryAction:not(:only-child):hover {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+}
+
+/* A text action: lake ink for the words (§1.2 --lake-ink), a 44 px target. */
+:global(html[data-next-build]) .textAction {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--lk-lake-ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+:global(html[data-next-build]) .textAction:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The link under the next step's primary: Home's "Choose session". */
+:global(html[data-next-build]) .actions > .textAction {
+  justify-self: center;
+  margin-top: -8px;
+  border-radius: 12px;
+  padding: 0 12px;
+  color: var(--lk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* ── Sections of the topic list: an eyebrow, a title (20/26), quiet rows ── */
+
+:global(html[data-next-build]) .section {
+  gap: 0;
+  margin-top: 36px;
+}
+
+:global(html[data-next-build]) .section > .conceptTitle {
+  margin: 4px 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 26px;
+}
+
+:global(html[data-next-build]) .conceptList {
+  display: block;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+/* A topic: its title and state, what it offers, and what it waits for. */
+:global(html[data-next-build]) .concept {
+  display: block;
+  border: 0;
+  border-top: 1px solid var(--lk-hairline);
+  border-radius: 0;
+  background: none;
+  padding: 12px 0 4px;
+}
+
+:global(html[data-next-build]) .conceptHeader {
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 16px;
+}
+
+:global(html[data-next-build]) .conceptHeader > .conceptTitle {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+:global(html[data-next-build]) .conceptActions {
+  gap: 0 20px;
+  margin-top: 2px;
+}
+
+/* A check ready to run: Home's row, the whole row one link, with a chevron. */
+:global(html[data-next-build]) .concept:has(> .conceptActions:only-child) {
+  padding: 0;
+}
+
+:global(html[data-next-build]) .concept > .conceptActions:only-child {
+  margin: 0;
+}
+
+:global(html[data-next-build]) .concept > .conceptActions:only-child > .textAction {
+  flex: 1;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  color: var(--lk-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+:global(html[data-next-build]) .concept > .conceptActions:only-child > .textAction::after {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: var(--lk-ink-2);
+  content: "";
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── Explanations: reading on the page (§2 Body: 16/24–25, Manrope) ────── */
+
+:global(html[data-next-build]) .stack {
+  gap: 0;
+}
+
+:global(html[data-next-build]) div.stack {
+  display: block;
+}
+
+/* A lesson's first facet opens a group under a hairline; the facets after
+   it follow as paragraphs. The authored paragraph breaks show. */
+:global(html[data-next-build]) div.stack > .panel + .panel {
+  margin-top: 20px;
+}
+
+:global(html[data-next-build]) div.stack > .panel:has(> h2) {
+  border-top: 1px solid var(--lk-hairline);
+  padding-top: 24px;
+}
+
+:global(html[data-next-build]) div.stack > .panel + .panel:has(> h2) {
+  margin-top: 32px;
+}
+
+:global(html[data-next-build]) div.stack > .panel > .conceptTitle {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 26px;
+}
+
+:global(html[data-next-build]) .prose {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25px;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+:global(html[data-next-build]) .prose + .prose {
+  margin-top: 16px;
+}
+
+:global(html[data-next-build]) div.stack > .actions {
+  margin-top: 32px;
+}
+
+/* What a locked topic waits for: a quiet line, and its action under it. */
+:global(html[data-next-build]) section.stack .prose {
+  color: var(--lk-ink-2);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+:global(html[data-next-build]) section.stack .prose + .prose {
+  margin-top: 8px;
+}
+
+:global(html[data-next-build]) section.stack .prose strong {
+  color: var(--lk-ink);
+  font-weight: 650;
+}
+
+:global(html[data-next-build]) section.stack .prose .textAction {
+  display: flex;
+  width: fit-content;
+}
+
+:global(html[data-next-build]) .concept > section.stack {
+  margin: 0 0 8px;
+}
+
+:global(html[data-next-build]) .page > section.stack {
+  margin: 0 0 24px;
+}
+
+/* ── States: loading, not available, couldn't connect, offline ─────────── */
+
+:global(html[data-next-build]) .state {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+:global(html[data-next-build]) .statePanel > .title {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 26px;
+}
+
+:global(html[data-next-build]) .statePanel > .lead {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* ── Look families (app/appearance/look-*.css) ────────────────────────────
+   Appended rules only: canvas page 4 (StoryGrammar) and page 5
+   (RetroGrammar). Nothing above changes. */
+
+:global(html[data-look-family]) .title {
+  font-weight: 800;
+  letter-spacing: var(--c-tracking-title);
+}
+
+:global(html[data-look-family]) .header > .eyebrow {
+  color: var(--t-accent-text);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+:global(html[data-look-family]) div.stack > .panel > .conceptTitle {
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .panel[aria-labelledby] > .conceptTitle {
+  font-weight: 800;
+}
+
+/* The explanation is English about the course language: the meaning face. */
+:global(html[data-look-family]) div.stack > .panel > .prose {
+  font-family: var(--font-meaning);
+  font-size: calc(16px * var(--font-meaning-k));
+  line-height: 28px;
+}
+
+:global(html[data-look-family]) .primaryAction,
+:global(html[data-look-family]) .actions > .secondaryAction:only-child {
+  min-height: var(--c-action-h);
+  border-radius: var(--c-radius-action);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .primaryAction:active,
+:global(html[data-look-family]) .actions > .secondaryAction:only-child:active {
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+  box-shadow: none;
+}
+
+:global(html[data-look-family]) .secondaryAction {
+  border-radius: var(--c-radius-action);
+}
+
+/* Storybook: the status is a pill; a diamond sits on the rule above a part. */
+:global(html[data-look-family="storybook"]) .header > .status:is([data-lk-status="ready"], [data-lk-status="due"]) {
+  min-height: 30px;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--t-hint-bg);
+  color: var(--t-hint);
+  font-weight: 800;
+}
+
+:global(html[data-look-family="storybook"]) .header > .status:is([data-lk-status="ready"], [data-lk-status="due"])::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+:global(html[data-look-family="storybook"]) div.stack > .panel:has(> h2) {
+  position: relative;
+}
+
+:global(html[data-look-family="storybook"]) div.stack > .panel:has(> h2)::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--t-current);
+  box-shadow: 0 0 0 7px var(--lk-page-ground, var(--lk-canvas));
+  transform: translateX(-50%) rotate(45deg);
+}
+
+:global(html[data-look-family="storybook"]) div.stack > .panel > .conceptTitle {
+  font-size: 19px;
+  line-height: 25px;
+}
+
+/* Retro. */
+:global(html[data-look-family="retro"]) .title {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+:global(html[data-look-family="retro"]) .header > .eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+:global(html[data-look-family="retro"]) .lead {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+:global(html[data-look-family="retro"]) .header > .status:is([data-lk-status="ready"], [data-lk-status="due"]) {
+  gap: 8px;
+  font-weight: 800;
+}
+
+:global(html[data-look-family="retro"]) .header > .status:is([data-lk-status="ready"], [data-lk-status="due"])::before {
+  width: 8px;
+  height: 8px;
+  animation: lk-grammar-blink 1.4s steps(1) infinite;
+}
+
+@keyframes lk-grammar-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-look-family="retro"]) .header > .status:is([data-lk-status="ready"], [data-lk-status="due"])::before {
+    animation: none;
+  }
+}
+
+:global(html[data-look-family="retro"]) div.stack > .panel:has(> h2) {
+  border-top: 2px dashed var(--t-border-strong);
+}
+
+:global(html[data-look-family="retro"]) div.stack > .panel > .conceptTitle {
+  color: var(--t-warning);
+  font-size: 17px;
+  line-height: 23px;
+}
+
+:global(html[data-look-family="retro"]) div.stack > .panel > .prose {
+  font-size: calc(14.5px * var(--font-meaning-k));
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+:global(html[data-look-family="retro"]) .primaryAction,
+:global(html[data-look-family="retro"]) .actions > .secondaryAction:only-child {
+  width: calc(100% - var(--c-edge-x));
+  font-size: 0.9375rem;
+}
+
+:global(html[data-look-family="retro"]) .secondaryAction {
+  border-width: 2px;
+}
+
+/* ── From 1024 px: the content column is up to 720 px (look-storybook.css,
+   --content-max), beside the rail. ─────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-next-build][data-look-family]) .page {
+    max-width: calc(var(--content-max) + 48px);
+  }
+}

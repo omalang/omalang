@@ -1,0 +1,215 @@
+/* Atmosphere (elevate): the app's one signature light and the small living
+   details around it. Compositor-only motion (transform, opacity), a handful of
+   elements at most, and nothing moves under reduced motion. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?Atmosphere");
+
+/* A trailhead: the first thing a new learner sees. The scenery is the
+   Pathways forest, so it takes the same scenery colours (ForestPathway). */
+.trailhead {
+  --f-map: #1d3021; --f-far: #3c5839; --f-mid: #253f29; --f-near: #172e1e;
+  --f-fog: #c5d2a7; --f-green: var(--forest-green); --f-amber: var(--forest-amber);
+  position: fixed;
+  z-index: var(--z-overlay, 50);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* A modal <dialog>: undo the browser's dialog box. */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--forest-bg);
+  color: var(--ink);
+}
+
+:global(html:not(.dark)) .trailhead {
+  --f-map: #d8e1c9; --f-far: #afc39e; --f-mid: #8ca57d; --f-near: #6e8e65; --f-fog: #f4f4d9;
+}
+
+/* Fireflies keep to the sky above the words, and only after dark. */
+.trailheadSky {
+  position: absolute;
+  inset: 0 0 58% 0;
+  pointer-events: none;
+}
+
+:global(html:not(.dark)) .trailheadSky {
+  display: none;
+}
+
+/* Raised so the scene's clearing light (53% down the art) sits in the amber
+   glow above the words, not behind the heading. */
+.trailheadScene {
+  position: absolute;
+  top: -22%;
+  left: 0;
+  width: 100%;
+  height: 118%;
+  opacity: 0.9;
+}
+
+.trailheadLight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 45% at 50% 36%, color-mix(in srgb, var(--forest-amber) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--forest-bg) 10%, transparent) 0%, color-mix(in srgb, var(--forest-bg) 55%, transparent) 55%, var(--forest-bg) 88%);
+}
+
+.trailheadBody {
+  position: relative;
+  display: flex;
+  width: min(100%, 30rem);
+  min-height: 100%;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0 auto;
+  padding: calc(1.5rem + env(safe-area-inset-top)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.trailheadBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--forest-green);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) both;
+}
+
+.trailheadBrand svg {
+  width: 18px;
+  height: 24px;
+}
+
+.trailheadCopy {
+  margin-top: auto;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) 120ms both;
+}
+
+.trailheadGreeting {
+  margin: 0;
+  color: var(--forest-amber);
+  font-size: var(--text-micro);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.trailheadTitle {
+  margin: 0.6rem 0 0;
+  font-size: var(--text-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.trailheadLead {
+  margin: 0.9rem 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.trailheadLanguages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) 240ms both;
+}
+
+.language {
+  display: flex;
+  min-height: 72px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.language b {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.language small {
+  color: var(--ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.language[aria-pressed="true"] {
+  border-color: var(--forest-amber);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--forest-amber) 40%, transparent), var(--elev-2);
+}
+
+.trailheadActions {
+  display: grid;
+  gap: 0.35rem;
+  animation: rise-in var(--dur-slow) var(--ease-arrive) 360ms both;
+}
+
+.trailheadStart {
+  display: inline-flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--forest-green);
+  box-shadow: var(--shadow-primary);
+  color: var(--forest-on);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.trailheadStart:disabled {
+  opacity: 0.75;
+}
+
+.trailheadStatus {
+  margin: 0 0 0.2rem;
+  color: var(--ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.trailheadQuiet {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.trailhead :is(button):focus-visible {
+  outline: 3px solid var(--forest-amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailheadBrand, .trailheadCopy, .trailheadLanguages, .trailheadActions { animation: none; }
+}
+
+/* Local copy: CSS Modules scope animation names to this module. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}

@@ -1,0 +1,142 @@
+/*
+ * A feature before its lake (LAKE-CHECKPOINTS §3) in the Lakeland look, the
+ * same on every route that shows it (Grammar, Sentences, the Reader): a page
+ * on the page surface, as a pathway before its lake is (lakeTrail's closed
+ * pathway): the feature's name, the lake that opens it, the lessons still to
+ * go, and the way Home. Only the next build renders these classes, so every
+ * --lk-* role token exists; §2 (type) and §3 (the 24 px margin).
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakeFeatureGate");
+
+.gate {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The whole screen is the page surface, overscroll included. The header and
+   guest line take it too: the gate publishes it (usePageGround). */
+:global(body):has(.gate) {
+  background: var(--lk-canvas);
+}
+
+/* A phone-width column with the 24 px margin, as a pathway's screen. */
+.column {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+}
+
+/* Sentence practice is a stage without the app shell: the column starts
+   where it would under the header. */
+.stage .column {
+  padding-top: calc(56px + env(safe-area-inset-top, 0px));
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 34px;
+}
+
+.opens {
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.remaining {
+  margin: 4px 0 0;
+  color: var(--lk-lake-ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+/* The one action: the primary button (56 px), as Return to Home is at a
+   session's end. */
+.home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 28px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.home:hover {
+  filter: brightness(1.06);
+}
+
+.home:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+.retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 28px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--lk-on-primary);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.retry:hover {
+  filter: brightness(1.06);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* Before the lake state is known: the route's own ground (data-lk-ground,
+   app/lakeland.css), so the header over it has no seam, and nothing
+   invented. */
+.pending {
+  flex: 1 0 auto;
+  width: 100%;
+  background-color: var(--lk-ground);
+  background-image: var(--lk-ground-grain, none);
+  color: var(--lk-ink-2);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.loading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}

@@ -1,0 +1,293 @@
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?GrammarCardPreview");
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(15 23 42 / 42%);
+  padding: 1rem;
+}
+
+.dialog {
+  width: min(100%, 36rem);
+  max-height: min(90vh, 42rem);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 1rem 3rem rgb(15 23 42 / 24%);
+  padding: 1.25rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.close {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface-raised);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.lookup {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.4rem;
+  color: var(--color-accent-pop);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.15em;
+}
+
+.lookup:focus-visible,
+.close:focus-visible,
+.dialog button:focus-visible {
+  outline: 3px solid var(--color-accent-pop);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--color-grade-again);
+}
+
+@media (min-width: 640px) {
+  .backdrop {
+    align-items: center;
+  }
+}
+
+/*
+ * ══ Lakeland (the next build) ═════════════════════════════════════════════
+ * A looked-up word, and the card it opens as a sheet above the page
+ *
+ * The rules on this module's own classes (.lookup.backdrop.dialog.close.error) are under <html data-next-build>; the rest are applied only
+ * by the next build (GrammarCardPreview.tsx).
+ */
+
+/* In English prose a looked-up word reads as a link: lake ink, its line. */
+:global(html[data-next-build]) .lookup {
+  border-radius: 4px;
+  color: var(--lk-lake-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--lk-lake-ink) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:global(html[data-next-build]) p .lookup {
+  display: inline;
+}
+
+/* In a Finnish sentence it keeps the sentence's own ink and weight, with a
+   quiet dotted line, so the sentence reads whole. */
+:global(html[data-next-build]) :global(.target-text) .lookup {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration-color: color-mix(in srgb, var(--lk-line-control) 60%, transparent);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* The words a meaning question asks about: weight and a lake underline,
+   never colour alone (§2). */
+:global(html[data-next-build]) :global(.target-text) mark[data-tested-span] {
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-lake);
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+:global(html[data-next-build]) .lookup:focus-visible,
+:global(html[data-next-build]) .close:focus-visible,
+:global(html[data-next-build]) .dialog button:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+:global(html[data-next-build]) .backdrop {
+  align-items: flex-end;
+  padding: 0;
+  background: rgb(12 25 20 / 0.45);
+}
+
+:global(html[data-next-build]) .dialog {
+  width: 100%;
+  max-width: 430px;
+  max-height: min(85vh, 40rem);
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  padding: 16px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  animation: lk-card-sheet var(--lk-dur-sheet) var(--lk-ease-sheet) both;
+}
+
+@media (min-width: 640px) {
+  :global(html[data-next-build]) .backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+
+  :global(html[data-next-build]) .dialog {
+    border-radius: 22px;
+  }
+}
+
+:global(html[data-next-build]) .close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin: -6px -12px 0 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-ink-2);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+:global(html[data-next-build]) .close:hover {
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .error {
+  color: var(--lk-ink);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+}
+
+.word {
+  margin: 4px 0 0;
+  color: var(--lk-ink);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 34px;
+  overflow-wrap: break-word;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.loadingLine {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.retry {
+  align-self: flex-start;
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 20px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The word's own form (the card's target), then its meanings. */
+.content .lemma {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  line-height: 28px;
+}
+
+.senses {
+  display: grid;
+  gap: 2px;
+}
+
+.sense {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sense + .sense {
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.pos {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+}
+
+@keyframes lk-card-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-next-build]) .dialog {
+    animation: none;
+  }
+}
+
+/* Look families: a course-language word inside English text takes the
+   course-language face (canvas pages 4 and 5, StoryGrammar, RetroGrammar). */
+:global(html[data-look-family]) p .lookup {
+  color: var(--t-hint);
+  font-family: var(--font-target);
+}
+
+:global(html[data-look-family="storybook"]) p .lookup {
+  font-size: 1.06em;
+  font-weight: 600;
+}
+
+:global(html[data-look-family="retro"]) p .lookup {
+  font-weight: 700;
+}

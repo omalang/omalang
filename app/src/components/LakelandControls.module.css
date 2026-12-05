@@ -1,0 +1,172 @@
+/* Shared Lakeland choice controls for Settings and account screens. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandControls");
+
+/* One choice among a few (count pickers, sentence practice, a yes or no, the
+   sign-in tabs): a segmented control. */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+}
+
+.segment {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* A label that does not fit takes its own line rather than squeezing. */
+.segmentWide {
+  flex: 1 1 auto;
+}
+
+.segment[aria-pressed="true"],
+.segment[aria-checked="true"],
+.segment[aria-selected="true"] {
+  background: var(--lk-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--lk-ink);
+  color: var(--lk-ink);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .segment:hover:not([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], :disabled) {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+    color: var(--lk-ink);
+  }
+}
+
+/* Several on or off (exercise types): separate chips, each a switch. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip[aria-checked="true"] {
+  border-color: var(--lk-ink);
+  background: var(--lk-sheet);
+  box-shadow: inset 0 0 0 0.5px var(--lk-ink);
+  color: var(--lk-ink);
+  font-weight: 700;
+}
+
+/* The last type left on cannot be switched off: it stays, marked as fixed. */
+.chip:disabled {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .chip:hover:not([aria-checked="true"], :disabled) {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+    color: var(--lk-ink);
+  }
+}
+
+/* The chosen option's check: states never rely on colour alone (§1.4). */
+.check {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Focus is the blue ring, 2 px, 2 px off (§1.1 --focus). */
+.segment:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── Look families (design canvas, StorySettings and RetroSettings) ───────
+   A choice is a row of separate cards. The chosen one takes a thicker accent
+   border, a tint, a raised edge and a heavier label: never colour alone.
+   Border room is reserved, so choosing moves nothing. */
+:global(html[data-look-family]) .segmented {
+  gap: 8px;
+  padding: 0 0 3px;
+  border: 0;
+}
+
+:global(html[data-look-family]) .segment,
+:global(html[data-look-family]) .chip {
+  min-height: 46px;
+  border: 1.5px solid var(--t-border-strong);
+  border-radius: 14px;
+  background: var(--t-surface);
+  color: var(--t-text);
+}
+
+:global(html[data-look-family]) .segment[aria-pressed="true"],
+:global(html[data-look-family]) .segment[aria-checked="true"],
+:global(html[data-look-family]) .segment[aria-selected="true"],
+:global(html[data-look-family]) .chip[aria-checked="true"] {
+  border: 2.5px solid var(--t-accent);
+  background: var(--t-accent-bg);
+  box-shadow: var(--c-edge-x) 3px 0 var(--t-accent-edge);
+  color: var(--t-text);
+  font-weight: 800;
+}
+
+:global(html[data-look-family="retro"]) .segment,
+:global(html[data-look-family="retro"]) .chip {
+  border: 2px solid var(--t-border);
+}
+
+:global(html[data-look-family="retro"]) .segment[aria-pressed="true"],
+:global(html[data-look-family="retro"]) .segment[aria-checked="true"],
+:global(html[data-look-family="retro"]) .segment[aria-selected="true"],
+:global(html[data-look-family="retro"]) .chip[aria-checked="true"] {
+  border: 2px solid var(--t-accent);
+  background: var(--t-surface);
+  box-shadow: 3px 3px 0 var(--t-accent-edge);
+}

@@ -1,0 +1,734 @@
+/* Shared forest shell. The nav stays in document flow so the same shell
+   reads consistently above Home and on narrow screens. */
+.navigation {
+  --nav-bg: var(--forest-bg, #121f18);
+  --nav-panel: var(--forest-panel, #1d2e23);
+  --nav-raised: var(--forest-raised, #2a402e);
+  --nav-line: var(--forest-line, #3a503b);
+  --nav-ink: var(--forest-ink, #e8efdf);
+  --nav-muted: var(--forest-muted, #adbea7);
+  --nav-green: var(--forest-green, #a8c98d);
+  --nav-amber: var(--forest-amber, #e8bb7d);
+
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--nav-line);
+  background: var(--nav-bg);
+  color: var(--nav-ink);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.inner {
+  box-sizing: border-box;
+  display: grid;
+  width: min(100%, 1072px);
+  min-height: 76px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--nav-green);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--nav-ink);
+}
+
+.brandRow {
+  display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+
+/* Quiet: a hairline pill in the muted ink, never a second focal point. */
+.betaChip {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--nav-line);
+  border-radius: 999px;
+  color: var(--nav-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.betaChip:hover {
+  border-color: var(--nav-muted);
+  color: var(--nav-ink);
+}
+
+.betaChip:focus-visible {
+  outline: 2px solid var(--nav-amber);
+  outline-offset: 2px;
+}
+
+.brand svg {
+  width: 19px;
+  height: 25px;
+  flex: 0 0 auto;
+}
+
+.brand span {
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.tabList {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabItem {
+  display: flex;
+  min-width: 0;
+}
+
+.tab {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--nav-muted);
+  padding: 8px 13px;
+  font-size: 0.76rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tab svg {
+  display: none;
+}
+
+.tab:hover {
+  background: var(--nav-panel);
+  color: var(--nav-ink);
+}
+
+.tab.active {
+  border-color: var(--nav-line);
+  background: var(--nav-raised);
+  box-shadow: inset 0 -2px var(--nav-amber);
+  color: var(--nav-ink);
+}
+
+.tab:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--nav-amber);
+  outline-offset: 3px;
+}
+
+.theme {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.theme :global(.header-action) {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--nav-line);
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--nav-muted);
+}
+
+.theme :global(.header-action:hover) {
+  background: var(--nav-panel);
+  color: var(--nav-ink);
+}
+
+/* Home reserves the same language target before and after hydration. */
+.theme .homeLanguage {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.navigation[data-home-header] .theme {
+  gap: 0;
+  margin-left: 0;
+}
+
+@media (min-width: 640px) and (max-width: 760px) {
+  .navigation[data-home-header] .links {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .inner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 12px 18px 10px;
+  }
+
+  .brand {
+    justify-self: start;
+  }
+
+  .links {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: start;
+    gap: 4px;
+  }
+
+  .tabList {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    grid-column: 1;
+  }
+
+  .tabItem {
+    min-width: 44px;
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+
+  .tab {
+    width: 100%;
+    min-width: 44px;
+    padding: 8px 5px;
+    font-size: 0.68rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .theme {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+}
+/* Phones: a compact header and the five destinations at the bottom, in
+   thumb reach (design pass 2). The header keeps the brand and the theme; the
+   tab list becomes a fixed bar sized by --app-tabbar-height. */
+@media (max-width: 639px) {
+  .navigation[data-home-header] .inner {
+    gap: 4px;
+  }
+
+  .inner {
+    min-height: 56px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 6px 16px;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .links {
+    display: contents;
+  }
+
+  .tabList {
+    position: fixed;
+    z-index: var(--z-nav, 40);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0;
+    border-top: 1px solid var(--nav-line);
+    background: var(--nav-bg);
+    box-shadow: 0 -10px 24px -18px rgb(0 0 0 / 35%);
+    padding: 4px 4px env(safe-area-inset-bottom);
+  }
+
+  .tabItem {
+    min-width: 0;
+  }
+
+  .tab {
+    position: relative;
+    width: 100%;
+    min-height: 56px;
+    flex-direction: column;
+    gap: 3px;
+    border: 0;
+    border-radius: 12px;
+    padding: 6px 2px;
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+  }
+
+  .tab svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  .tab:hover {
+    background: transparent;
+  }
+
+  .tab.active {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--nav-ink);
+  }
+
+  /* The lit tab: a lantern pill behind the icon, the one warm mark on the bar. */
+  .tab.active::before {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nav-green) 22%, transparent);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .tab svg {
+    position: relative;
+  }
+
+  .tab.active svg {
+    color: var(--nav-green);
+  }
+
+  .tab:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .theme {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation *,
+  .navigation *::before,
+  .navigation *::after {
+    transition: none !important;
+  }
+}
+
+/* Content ends above the phone tab bar; the bar measures itself (0 when the
+   tabs sit in the header). */
+:global(.app-content-with-navigation) {
+  padding-bottom: var(--app-tabbar-height, 0px);
+}
+
+/*
+ * ── Lakeland header chrome ─────────────────────
+ * On every screen with the app shell (lakelandChromeRoute), TabBar sets
+ * data-lk-chrome: the header sits on the screen's own ground (data-lk-ground,
+ * app/lakeland.css) with no hairline, the wordmark is ink beside the marker
+ * pine, the Beta chip is a hairline pill, and the report flag and theme
+ * toggle are bare 44 px icon buttons. Focus is the blue ring (never amber:
+ * a screen's one amber point is in its art). The tab bar keeps its look.
+ */
+
+.navigation[data-lk-chrome] {
+  border-bottom: 0;
+  background-color: var(--lk-ground, var(--lk-canvas));
+  background-image: var(--lk-ground-grain, none);
+  color: var(--lk-ink);
+}
+
+.navigation[data-lk-chrome] .brandRow {
+  gap: 10px;
+}
+
+.navigation[data-lk-chrome] .brand {
+  gap: 8px;
+  color: var(--lk-ink);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.navigation[data-lk-chrome] .brand:hover {
+  color: var(--lk-ink);
+}
+
+.navigation[data-lk-chrome] .brand svg {
+  width: 20px;
+  height: 22px;
+}
+
+/* A 44 px target; the 22 px pill is drawn around the word. */
+.navigation[data-lk-chrome] .betaChip {
+  position: relative;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--lk-ink-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.navigation[data-lk-chrome] .betaChip::before {
+  position: absolute;
+  inset: 11px 0;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  content: "";
+}
+
+.navigation[data-lk-chrome] .betaChip:hover {
+  color: var(--lk-ink);
+}
+
+.navigation[data-lk-chrome] .betaChip:hover::before {
+  border-color: var(--lk-ink-2);
+}
+
+.navigation[data-lk-chrome] .theme {
+  gap: 0;
+}
+
+.navigation[data-lk-chrome] .theme :global(.header-action) {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+}
+
+.navigation[data-lk-chrome] .theme :global(.header-action:hover) {
+  background: none;
+  color: var(--lk-ink);
+}
+
+/* The design's sizes and one line weight: the flag 20 px at 1.7, the sun and
+   moon 21 px at 1.6 (in the icons' 24-unit box). */
+.navigation[data-lk-chrome] .theme :global(.header-action svg) {
+  width: 20px;
+  height: 20px;
+}
+
+.navigation[data-lk-chrome] .theme :global(.header-action svg *) {
+  stroke-width: 1.7;
+}
+
+.navigation[data-lk-chrome] .theme :global(.header-action svg[data-icon]) {
+  width: 21px;
+  height: 21px;
+}
+
+.navigation[data-lk-chrome] .theme :global(.header-action svg[data-icon] *) {
+  stroke-width: 1.6;
+}
+
+.navigation[data-lk-chrome] .brand:focus-visible,
+.navigation[data-lk-chrome] .betaChip:focus-visible,
+.navigation[data-lk-chrome] .tab:focus-visible,
+.navigation[data-lk-chrome] .theme :global(.header-action:focus-visible) {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .navigation[data-lk-chrome] .inner {
+    padding: 0 12px 0 24px;
+  }
+
+  .navigation[data-lk-chrome] .tab:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Wider screens keep the tabs in the header: the lit tab is underlined in
+   ink, not amber. */
+@media (min-width: 640px) {
+  .navigation[data-lk-chrome] .tab.active {
+    box-shadow: inset 0 -2px var(--lk-ink);
+  }
+}
+
+/* 200% text on a 188 px phone leaves no room beside the actions, so they stack. */
+@media (max-width: 240px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navigation[data-lk-chrome] .inner {
+    padding: 0 12px;
+  }
+
+  .brandRow {
+    flex-wrap: nowrap;
+  }
+
+  .brand,
+  .navigation[data-lk-chrome] .brand {
+    gap: 6px;
+  }
+
+  .brand span {
+    overflow-wrap: normal;
+  }
+
+  .betaChip,
+  .navigation[data-lk-chrome] .betaChip {
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+}
+
+/* ── Look families: the shell chrome (design canvas pages 4 and 5) ────────
+   Same destinations, order, labels and markup in every form. Storybook: the
+   header on the screen's ground, a pill behind the current tab's icon.
+   Retro: a lined header and bar on the surface, the current tab filled in
+   the "you are here" colour. From 1024 px the destinations are a rail on
+   the left (reskin spec r4 6.3). */
+:global(html[data-look-family]) .navigation .brand {
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .navigation .tab {
+  color: var(--t-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:global(html[data-look-family]) .navigation .tab.active {
+  color: var(--t-text);
+  font-weight: 800;
+}
+
+@media (max-width: 639px) {
+  :global(html[data-look-family]) .navigation .tabList {
+    border-top: 1px solid var(--t-border);
+    background: var(--t-bg);
+    box-shadow: none;
+    padding: 4px 6px env(safe-area-inset-bottom);
+  }
+
+  :global(html[data-look-family]) .navigation .tab {
+    gap: 2px;
+  }
+
+  :global(html[data-look-family]) .navigation .tab.active::before {
+    top: 5px;
+    height: 28px;
+    background: var(--t-accent-bg);
+  }
+
+  :global(html[data-look-family]) .navigation .tab.active svg {
+    color: var(--t-text);
+  }
+}
+
+/* Retro: lines, the surface, the mono face; no pill. */
+:global(html[data-look-family="retro"]) .navigation,
+:global(html[data-look-family="retro"]) .navigation[data-lk-chrome] {
+  border-bottom: 2px solid var(--t-border);
+  background-color: var(--t-surface);
+  background-image: none;
+}
+
+:global(html[data-look-family="retro"]) .navigation .brand {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+}
+
+:global(html[data-look-family="retro"]) .navigation[data-lk-chrome] .betaChip::before {
+  inset: 13px 0;
+  border: 2px solid var(--t-text-muted);
+}
+
+:global(html[data-look-family="retro"]) .navigation .tab {
+  font-weight: 500;
+}
+
+:global(html[data-look-family="retro"]) .navigation .tab.active {
+  background: var(--t-current);
+  box-shadow: none;
+  color: var(--t-on-current);
+  font-weight: 800;
+}
+
+@media (max-width: 639px) {
+  :global(html[data-look-family="retro"]) .navigation .inner {
+    min-height: 48px;
+  }
+
+  :global(html[data-look-family="retro"]) .navigation .tabList {
+    gap: 4px;
+    border-top: 2px solid var(--t-border);
+    background: var(--t-surface);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  :global(html[data-look-family="retro"]) .navigation .tab {
+    min-height: 48px;
+    gap: 3px;
+  }
+
+  /* Each tile is its grid column, selected or not. The mono label never
+     leaves its tile: where the column is too narrow for it (360 px with five
+     tabs, or large text) it ends in an ellipsis inside the tile instead of
+     running past the tile into the next one or to the screen edge. */
+  :global(html[data-look-family="retro"]) .navigation .tab > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(html[data-look-family="retro"]) .navigation .tab.active::before {
+    content: none;
+  }
+
+  :global(html[data-look-family="retro"]) .navigation .tab.active svg {
+    color: var(--t-on-current);
+  }
+}
+
+@media (min-width: 640px) {
+  :global(html[data-look-family="retro"]) .navigation[data-lk-chrome] .tab.active {
+    box-shadow: none;
+  }
+}
+
+/* The rail: from 1024 px the tab list hangs under the header at the left
+   edge, 240 px wide and as tall as the rest of the window. It is positioned
+   against the sticky header (not fixed), so the bottom-bar measurement in
+   TabBar stays zero and content keeps its full height. */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .navigation .inner {
+    width: 100%;
+    max-width: none;
+    padding-inline: 24px;
+  }
+
+  :global(html[data-look-family]) .navigation .tabList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    box-sizing: border-box;
+    display: flex;
+    width: 240px;
+    height: calc(100dvh - var(--app-navigation-height, 76px));
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 16px 12px;
+    border-right: 1px solid var(--t-border);
+    background: var(--t-bg);
+    overflow-y: auto;
+  }
+
+  :global(html[data-look-family]) .navigation .tab {
+    width: 100%;
+    min-height: 48px;
+    justify-content: flex-start;
+    gap: 12px;
+    border: 0;
+    border-radius: var(--c-radius-control);
+    padding: 0 14px;
+    font-size: 0.9375rem;
+  }
+
+  :global(html[data-look-family]) .navigation .tab svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+
+  :global(html[data-look-family]) .navigation .tab.active,
+  :global(html[data-look-family]) .navigation[data-lk-chrome] .tab.active {
+    border: 0;
+    background: var(--t-accent-bg);
+    box-shadow: none;
+  }
+
+  :global(html[data-look-family="retro"]) .navigation .tabList {
+    border-right: 2px solid var(--t-border);
+    background: var(--t-surface);
+  }
+
+  :global(html[data-look-family="retro"]) .navigation .tab.active,
+  :global(html[data-look-family="retro"]) .navigation[data-lk-chrome] .tab.active {
+    background: var(--t-current);
+  }
+
+  /* Content sits beside the rail, centred in the room that is left. */
+  :global(html[data-look-family] .app-content-with-navigation) {
+    padding-left: 240px;
+  }
+}
+
+/* An amber fill can be pale on a light Retro ground (Nord): an edge in the
+   text colour carries the 3:1 (lib/appearance/audit.ts, the note on "current"). */
+:global(html[data-look-family="retro"]:not(.dark)) .navigation .tab.active {
+  box-shadow: inset 0 0 0 2px var(--t-text);
+}

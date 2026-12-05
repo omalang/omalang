@@ -1,0 +1,1266 @@
+/* Settings and language share the quiet, compact forest frame used by the
+ * browse and pathway surfaces. The page classes are local so the legacy
+ * semantic state colours (grades, errors, and destructive actions) remain
+ * owned by their existing controls. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?ForestSettings");
+
+.page {
+  --settings-bg: var(--forest-bg, #121f18);
+  --settings-panel: var(--forest-panel, #1d2e23);
+  --settings-raised: var(--forest-raised, #2a402e);
+  --settings-line: var(--forest-line, #3a503b);
+  --settings-ink: var(--forest-ink, #e8efdf);
+  --settings-muted: var(--forest-muted, #adbea7);
+  --settings-green: var(--forest-green, #a8c98d);
+  --settings-on: var(--forest-on, #192b17);
+  --settings-amber: var(--forest-amber, #e8bb7d);
+
+  width: min(100%, 760px);
+  min-height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 34px 24px 56px;
+  color: var(--settings-ink);
+  background: var(--settings-bg);
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.5;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page :is(a, button, input, select, summary, [role="button"]):focus-visible {
+  outline: 3px solid var(--settings-amber);
+  outline-offset: 3px;
+}
+
+.page button,
+.page a,
+.page summary {
+  cursor: pointer;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.backLink {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--settings-line);
+  border-radius: 11px;
+  background: var(--settings-panel);
+  color: var(--settings-muted);
+  text-decoration: none;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.backLink:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+  color: var(--settings-ink);
+}
+
+.pageTitle {
+  min-width: 0;
+  margin: 0;
+  color: var(--settings-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.85rem, 5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+
+.section + .section {
+  margin-top: 22px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--settings-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* AccountSettings and VoikkoLicenseNotice are deliberately left as separate
+ * components. This scoped selector keeps their section headings in the same
+ * presentation without changing their wiring. */
+.page section > h2 {
+  margin: 0;
+  color: var(--settings-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page > section + section {
+  margin-top: 22px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid var(--settings-line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--settings-panel) 94%, var(--settings-raised));
+  padding: 16px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--settings-ink) 5%, transparent);
+}
+
+.panelCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panelCompact > .rowLabel {
+  flex: 0 0 auto;
+}
+
+.accountPanel {
+  min-width: 0;
+  border: 1px solid var(--settings-line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--settings-panel) 94%, var(--settings-raised));
+  padding: 16px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--settings-ink) 5%, transparent);
+}
+
+.accountHeader {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.accountIdentity {
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.accountEmail,
+.accountUsername {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.accountEmail {
+  color: var(--settings-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.accountUsername {
+  color: var(--settings-muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.accountBadge {
+  display: inline-flex;
+  min-height: 20px;
+  align-items: center;
+  margin-left: 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--settings-amber) 18%, var(--settings-panel));
+  color: var(--settings-amber);
+  padding: 2px 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.accountSignOut,
+.accountSecondary,
+.accountDelete,
+.accountConfirm {
+  min-height: 44px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  transition: border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.accountSignOut {
+  border: 1px solid var(--settings-line);
+  background: var(--settings-raised);
+  color: var(--settings-green);
+}
+
+.accountSignOut:hover,
+.accountSecondary:hover {
+  border-color: var(--settings-green);
+  background: color-mix(in srgb, var(--settings-raised) 78%, var(--settings-green));
+}
+
+.accountActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  border-top: 1px solid var(--settings-line);
+  padding-top: 13px;
+}
+
+.accountSecondary {
+  border: 1px solid var(--settings-line);
+  background: var(--settings-raised);
+  color: var(--settings-ink);
+}
+
+.accountDelete {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-grade-again);
+}
+
+.accountDelete:hover {
+  border-color: color-mix(in srgb, var(--color-grade-again) 55%, var(--settings-line));
+  background: color-mix(in srgb, var(--color-grade-again) 10%, transparent);
+}
+
+.accountSignOut:disabled,
+.accountSecondary:disabled,
+.accountDelete:disabled,
+.accountConfirm:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.accountDeletePanel {
+  margin-top: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-grade-again) 60%, var(--settings-line));
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--color-grade-again) 6%, var(--settings-panel));
+  padding: 14px;
+}
+
+.accountWarning {
+  margin: 0;
+  color: var(--settings-ink);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.accountLabel {
+  display: block;
+  margin-top: 12px;
+  color: var(--settings-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.accountLabel span {
+  color: var(--settings-ink);
+  font-weight: 800;
+}
+
+.accountInput {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 7px;
+  border: 1px solid var(--settings-line);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--settings-raised);
+  color: var(--settings-ink);
+  padding: 10px 12px;
+  font-size: 1rem;
+}
+
+.accountInput:focus {
+  border-color: var(--color-grade-again);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-grade-again) 24%, transparent);
+}
+
+.accountInput:focus-visible {
+  outline: 0;
+}
+
+.accountConfirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.accountConfirm {
+  border: 1px solid var(--color-grade-again);
+  background: var(--color-grade-again);
+  color: var(--color-on-accent);
+}
+
+.accountError {
+  margin: 12px 0 0;
+  color: var(--color-grade-again);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.linkRow {
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--settings-line);
+  border-radius: 13px;
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+  padding: 12px 15px;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.linkRow:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+}
+
+.linkValue {
+  display: inline-flex;
+  min-width: max-content;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--settings-green);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.linkValue span:last-child {
+  color: var(--settings-muted);
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.rowLabel {
+  min-width: 0;
+  flex: 1 1 9rem;
+  color: var(--settings-ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.row > :last-child {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.description {
+  margin: 0;
+  color: var(--settings-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the existing semantic sync notice/error colours when a notice also
+ * uses the neutral description geometry. */
+.page .description[class*="text-(--color-cloudberry)"] {
+  color: var(--color-cloudberry);
+}
+
+.page .description[class*="text-(--color-grade-again)"] {
+  color: var(--color-grade-again);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+  border: 0;
+  background: var(--settings-line);
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  width: 54px;
+  min-width: 54px;
+  height: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+}
+
+.toggleTrack {
+  width: 100%;
+  height: 28px;
+  border: 1px solid var(--settings-line);
+  border-radius: 999px;
+  background: var(--settings-raised);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.toggleTrack[data-checked="true"] {
+  border-color: var(--settings-green);
+  background: var(--settings-green);
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 11px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid color-mix(in srgb, var(--settings-ink) 22%, transparent);
+  border-radius: 50%;
+  background: var(--settings-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+  transition: transform 160ms ease;
+}
+
+.toggleThumb[data-checked="true"] {
+  transform: translateX(26px);
+  border-color: var(--settings-on);
+  background: var(--settings-on);
+}
+
+.toggle > span:first-child {
+  width: 100%;
+  height: 28px;
+  border: 1px solid var(--settings-line);
+  border-radius: 999px;
+  background: var(--settings-raised);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.toggle[aria-checked="true"] > span:first-child {
+  border-color: var(--settings-green);
+  background: var(--settings-green);
+}
+
+.toggle > span:last-child {
+  position: absolute;
+  top: 11px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid color-mix(in srgb, var(--settings-ink) 22%, transparent);
+  border-radius: 50%;
+  background: var(--settings-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+  transition: transform 160ms ease;
+}
+
+/* 3 + 26 + 22 = 51: the knob stops 3px inside the 54px track. */
+.toggle[aria-checked="true"] > span:last-child {
+  transform: translateX(26px);
+  border-color: var(--settings-on);
+  background: var(--settings-on);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle > span {
+    transition: none;
+  }
+}
+
+.picker {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 4px;
+  border: 1px solid var(--settings-line);
+  border-radius: 11px;
+  background: var(--settings-raised);
+  padding: 4px;
+}
+
+.pickerOption {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--settings-muted);
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.25;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.pickerOption:hover {
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+}
+
+.pickerOption[data-selected="true"] {
+  background: var(--settings-green);
+  color: var(--settings-on);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--settings-on) 72%, transparent);
+}
+
+.rangeHeader,
+.rangeScale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rangeHeader {
+  color: var(--settings-ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.rangeValue {
+  color: var(--settings-amber);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.range {
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+  accent-color: var(--settings-green);
+}
+
+.rangeScale {
+  color: var(--settings-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.syncButton,
+.secondaryButton {
+  min-height: 44px;
+  border: 1px solid var(--settings-line);
+  border-radius: 11px;
+  background: var(--settings-raised);
+  color: var(--settings-ink);
+  padding: 9px 14px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  transition: border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.syncButton:hover,
+.secondaryButton:hover {
+  border-color: var(--settings-green);
+  background: color-mix(in srgb, var(--settings-raised) 78%, var(--settings-green));
+}
+
+.syncButton:disabled,
+.secondaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.statusText {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.quarantine {
+  margin-top: 2px;
+  border: 1px solid var(--settings-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--settings-raised) 65%, var(--settings-panel));
+  padding: 12px;
+}
+
+.quarantine .secondaryButton {
+  margin-top: 2px;
+}
+
+.quarantineTitle {
+  margin: 0;
+  color: var(--settings-amber);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quarantineList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quarantineList li {
+  min-width: 0;
+  color: var(--settings-ink);
+  font-size: 0.68rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.radioGroup {
+  display: grid;
+  gap: 7px;
+}
+
+.radioGroup > button {
+  min-width: 0;
+  min-height: 58px;
+  border: 1px solid var(--settings-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--settings-panel) 72%, var(--settings-raised));
+  color: var(--settings-ink);
+  padding: 10px 12px;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.radioGroup > button:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+}
+
+.radioGroup > button[aria-checked="true"] {
+  border-color: var(--settings-amber);
+  background: color-mix(in srgb, var(--settings-raised) 82%, var(--settings-amber));
+}
+
+.radioGroup > button > span:first-child {
+  width: 17px;
+  height: 17px;
+  border-color: var(--settings-muted);
+}
+
+.radioGroup > button[aria-checked="true"] > span:first-child {
+  border-color: var(--settings-amber);
+  background: var(--settings-amber);
+  box-shadow: inset 0 0 0 4px var(--settings-raised);
+}
+
+.radioGroup > button > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.radioGroup > button > span:last-child > span:first-child {
+  color: var(--settings-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.radioGroup > button > span:last-child > span:last-child {
+  color: var(--settings-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* On the selected (amber-tinted) option the muted line fell to 3.84:1 light /
+   3.95:1 dark (a11y audit A11Y-7); it uses the full ink there. */
+.radioGroup > button[aria-checked="true"] > span:last-child > span:last-child {
+  color: var(--settings-ink);
+}
+
+.radioOption {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--settings-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--settings-panel) 72%, var(--settings-raised));
+  color: var(--settings-ink);
+  padding: 10px 12px;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.radioOption:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+}
+
+.radioOption[data-selected="true"] {
+  border-color: var(--settings-amber);
+  background: color-mix(in srgb, var(--settings-raised) 82%, var(--settings-amber));
+}
+
+.radioDot {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border: 2px solid var(--settings-muted);
+  border-radius: 50%;
+}
+
+.radioDot[data-selected="true"] {
+  border-color: var(--settings-amber);
+  background: var(--settings-amber);
+  box-shadow: inset 0 0 0 4px var(--settings-raised);
+}
+
+.radioCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.radioCopy > :first-child {
+  font-size: 0.78rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.radioCopy > :last-child {
+  color: var(--settings-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.radioLink {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--settings-line);
+  color: var(--settings-ink);
+  padding-top: 13px;
+  text-decoration: none;
+}
+
+.radioLink:hover {
+  color: var(--settings-green);
+}
+
+/* A confirmation (type RESET): a native modal <dialog> (ResetConfirmDialog),
+   centred 16 px clear of the screen's edges over its ::backdrop. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: calc(100% - 32px);
+  max-width: 390px;
+  max-height: calc(100dvh - 32px);
+  flex-direction: column;
+  gap: 16px;
+  margin: auto;
+  overflow-y: auto;
+  border: 1px solid var(--settings-line);
+  border-radius: 18px;
+  background: var(--settings-raised);
+  color: var(--settings-ink);
+  padding: 22px;
+  box-shadow: 0 18px 46px rgb(0 0 0 / 28%);
+}
+
+/* Closed, it is not drawn (the display above would otherwise show it). */
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 64%);
+}
+
+.dialogTitle {
+  margin: 0;
+  color: var(--settings-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dialogInput {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--settings-line);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+  padding: 10px 13px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dialogInput:focus {
+  border-color: var(--color-grade-again);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-grade-again) 24%, transparent);
+}
+
+.page .dialogInput:focus-visible {
+  outline: 0;
+}
+
+.dialogActions,
+.testingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dialogActions > button,
+.testingActions > button {
+  flex: 1 1 10rem;
+}
+
+.dialogCancel,
+.dialogConfirm,
+.dangerButton,
+.testingPrimary,
+.testingSecondary {
+  min-height: 44px;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.dialogCancel,
+.testingSecondary {
+  border: 1px solid var(--settings-line);
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+}
+
+.dialogConfirm,
+.dangerButton {
+  border: 1px solid color-mix(in srgb, var(--color-grade-again) 60%, var(--settings-line));
+  background: var(--color-grade-again);
+  color: var(--color-on-accent);
+}
+
+.dialogConfirm:disabled,
+.dangerButton:disabled,
+.testingPrimary:disabled,
+.testingSecondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.dangerPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-grade-again) 60%, var(--settings-line));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--settings-panel) 94%, var(--settings-raised));
+  padding: 16px;
+  border-color: color-mix(in srgb, var(--color-grade-again) 60%, var(--settings-line));
+}
+
+.dangerButton {
+  align-self: flex-start;
+  background: var(--color-grade-again-bg);
+  color: var(--color-grade-again);
+}
+
+.testing {
+  scroll-margin-top: 24px;
+}
+
+.testingPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--settings-amber) 55%, var(--settings-line));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--settings-panel) 94%, var(--settings-raised));
+  padding: 16px;
+  border-color: color-mix(in srgb, var(--settings-amber) 55%, var(--settings-line));
+}
+
+.testingHeader {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.testingDate {
+  display: block;
+  margin: 0;
+  color: var(--settings-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.testingLabel {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--settings-amber);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.testingOffset {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--settings-raised);
+  color: var(--settings-amber);
+  padding: 5px 9px;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.testingPrimary {
+  border: 1px solid var(--settings-amber);
+  background: var(--settings-amber);
+  color: var(--settings-on);
+}
+
+.testingSecondary:hover,
+.dialogCancel:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+}
+
+.languagePage {
+  width: min(100%, 620px);
+}
+
+.languageHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.languageHeaderCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+@media (max-width: 420px) {
+  .languageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .languageHeaderCopy {
+    width: 100%;
+  }
+
+  .languageHeader .pageTitle {
+    font-size: clamp(1.35rem, 10vw, 1.7rem);
+    white-space: nowrap;
+  }
+}
+
+.languageList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languageOption {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--settings-line);
+  border-radius: 15px;
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+  padding: 13px 16px;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.languageOption:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+}
+
+.languageOption[data-current="true"] {
+  border-color: var(--settings-amber);
+  background: color-mix(in srgb, var(--settings-raised) 84%, var(--settings-amber));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--settings-amber) 45%, transparent);
+}
+
+.languageName {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.languageMeta {
+  margin-top: 3px;
+  color: var(--settings-muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.languageCode {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--settings-line);
+  border-radius: 10px;
+  background: var(--settings-raised);
+  color: var(--settings-muted);
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.languageOption[data-current="true"] .languageCode {
+  border-color: var(--settings-green);
+  background: var(--settings-green);
+  color: var(--settings-on);
+}
+
+/* LanguagePage keeps its established aria-pressed contract. These selectors
+ * style that existing button shape without duplicating the selection logic. */
+.page[data-language-page] > .languageList > li > button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--settings-line);
+  border-radius: 15px;
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+  padding: 13px 16px;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.page[data-language-page] > .languageList > li > button:hover {
+  border-color: var(--settings-green);
+  background: var(--settings-raised);
+}
+
+.page[data-language-page] > .languageList > li > button[aria-pressed="true"] {
+  border-color: var(--settings-amber);
+  background: color-mix(in srgb, var(--settings-raised) 84%, var(--settings-amber));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--settings-amber) 45%, transparent);
+}
+
+.page[data-language-page] > .languageList > li > button > span:last-child {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--settings-line);
+  border-radius: 10px;
+  background: var(--settings-raised);
+  color: var(--settings-muted);
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.page[data-language-page] > .languageList > li > button[aria-pressed="true"] > span:last-child {
+  border-color: var(--settings-green);
+  background: var(--settings-green);
+  color: var(--settings-on);
+}
+
+.page :global(.header-action) {
+  min-height: 44px;
+  border: 1px solid var(--settings-line);
+  border-radius: 10px;
+  background: var(--settings-raised);
+  color: var(--settings-muted);
+  padding: 9px 12px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.page :global(.header-action:hover) {
+  border-color: var(--settings-green);
+  background: var(--settings-panel);
+  color: var(--settings-ink);
+}
+
+@media (max-width: 639px) {
+  .page {
+    padding: 26px 16px calc(38px + env(safe-area-inset-bottom));
+  }
+
+  .header {
+    margin-bottom: 22px;
+  }
+
+  .section + .section {
+    margin-top: 20px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .row {
+    align-items: flex-start;
+  }
+
+  .rowLabel {
+    flex-basis: 8rem;
+    padding-top: 11px;
+  }
+
+  .testingHeader {
+    gap: 10px;
+  }
+
+  .testingActions > button {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .row {
+    gap: 8px;
+  }
+
+  .rowLabel {
+    flex-basis: 100%;
+    padding-top: 0;
+  }
+
+  .picker {
+    width: 100%;
+  }
+
+  .pickerOption {
+    flex: 1 1 44px;
+  }
+
+  .languageOption {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .page[data-language-page] > .languageList > li > button {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

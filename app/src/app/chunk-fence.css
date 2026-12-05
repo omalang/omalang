@@ -1,0 +1,30 @@
+/*
+ * CSS chunk fence. This file is empty on purpose, and must stay empty.
+ *
+ * Every CSS module except the few the root layout and the study screens share
+ * starts with its own import of it:
+ *
+ *   @import url("../app/chunk-fence.css?<module name>");
+ *
+ * Why: a production build puts CSS modules into shared files by one greedy
+ * pass (Turbopack's style groups, turbopack-core style_groups.rs). Starting
+ * from a module, it keeps adding whichever module comes next in any page's
+ * import order, up to 100 KB, without asking which routes load the result.
+ * experimental.cssChunking does not reach it. On 2026-09-28 that pass put the
+ * Library and Search, Grammar, review desk, trail, lake moment, session end
+ * and lake art CSS into files that the lesson, Home and /cloze load first,
+ * because the root layout's ui.module.css sits next to every area's CSS in
+ * some page's import order.
+ *
+ * The one thing the pass will not merge across is global CSS. A global
+ * stylesheet joins a file only if every route that loads the file loads the
+ * stylesheet too, and a file holding a global stylesheet takes no CSS that
+ * would make it load on more routes. A fence sits right before its module in
+ * every import order, so the pass cannot reach the module from a file that
+ * other routes load. The query makes a separate fence per module, loaded by
+ * exactly its module's routes. `url(...)` keeps Tailwind from inlining the
+ * import. The fence adds no bytes: empty CSS, and the import is compiled away.
+ *
+ * app/chunkFence.test.ts checks the convention. The shared set that stays
+ * unfenced, so it keeps merging into one file, is listed there.
+ */

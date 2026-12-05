@@ -1,0 +1,197 @@
+/* Lesson stage bar: 48 px, sticky, the only chrome above the card. */
+.bar {
+  position: sticky;
+  z-index: var(--z-sticky, 10);
+  top: 0;
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  background: color-mix(in srgb, var(--surface-0) 94%, transparent);
+}
+
+.exit,
+.spacer {
+  display: flex;
+  width: 44px;
+  justify-content: flex-start;
+}
+
+.progress {
+  min-width: 0;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu > summary {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--ink-muted);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: color var(--dur-quick) var(--ease-standard), border-color var(--dur-quick) var(--ease-standard);
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu > summary:hover,
+.menu[open] > summary {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.menuPanel {
+  position: absolute;
+  z-index: var(--z-overlay, 50);
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  min-width: 15rem;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: var(--elev-3);
+  padding: 8px;
+  text-align: left;
+  transform-origin: top right;
+  animation: stage-in var(--dur-base) var(--ease-arrive) both;
+}
+
+.menuPanel :global(.header-action),
+.menuPanel button:not([data-pace-option]) {
+  width: 100%;
+  justify-content: flex-start;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  text-align: left;
+}
+
+.menuPanel :global(.header-action):hover,
+.menuPanel button:not([data-pace-option]):hover {
+  background: var(--surface-1) !important;
+}
+
+.menuPanel [data-pace-menu] {
+  display: grid;
+  gap: 6px;
+  padding: 4px 6px 8px;
+}
+
+.menuPanel [data-pace-menu] > span {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--lk-ink-2);
+}
+
+.menuPanel [data-pace-menu] [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.menuPanel [data-pace-option] {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.menuPanel [data-pace-option][aria-checked="true"] {
+  border-color: var(--accent, currentColor);
+}
+
+.menuNote {
+  margin: 4px 8px 2px;
+  color: var(--ink-soft);
+  font-size: var(--text-micro);
+  line-height: 1.45;
+}
+
+/* The single progress: a slim track with the count beside it. */
+.track {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.trackRail {
+  position: relative;
+  height: 6px;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--forest-green);
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-arrive);
+}
+
+.trackCount {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.exitButton {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--ink-muted);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: color var(--dur-quick) var(--ease-standard), border-color var(--dur-quick) var(--ease-standard);
+}
+
+.exitButton:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel {
+    animation: none;
+  }
+  .trackFill {
+    transition: none;
+  }
+}
+
+/* Local copies of the motion keyframes in globals.css. CSS Modules scope
+   every animation name to this module, so a name that exists only globally
+   resolves to nothing and the motion silently never plays. */
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+}

@@ -1,0 +1,86 @@
+/*
+ * The bridge: today's token names, pointed at the colour roles.
+ *
+ * The screens read about 1,900 legacy names (--lk-*, --lk-ui-*, --forest-*
+ * and the --color-* aliases over them). Each legacy colour is set here to a
+ * role (roles-*.css), so an appearance recolours every screen without a
+ * rewrite of every module.
+ *
+ * In Storybook each role equals the literal it replaces, in both modes
+ * (appearance.test.ts), so this file changes nothing visible there.
+ *
+ * The selector carries one type selector more than the legacy blocks
+ * (:root[data-next-build].dark and :not(.dark)), so it wins whatever the
+ * order of the stylesheets. It applies only when <html> names an appearance.
+ * The forced-theme scopes of the dev sheet (.lk-force-*) and the scene tokens
+ * (.lk-art) are not bridged.
+ */
+
+html:root[data-next-build][data-appearance] {
+  /* lakeland.css role tokens */
+  --lk-canvas: var(--t-bg);
+  --lk-surface: var(--t-surface);
+  --lk-sheet: var(--t-raised);
+  --lk-ink: var(--t-text);
+  --lk-ink-2: var(--t-text-secondary);
+  --lk-hairline: var(--t-border);
+  --lk-line-control: var(--t-border-strong);
+  --lk-primary: var(--t-accent);
+  --lk-on-primary: var(--t-on-accent);
+  --lk-focus: var(--t-focus);
+  --lk-lantern-point: var(--t-current);
+  --lk-lantern-halo: var(--t-current-halo);
+  --lk-lake: var(--t-lake);
+  --lk-lake-ink: var(--t-hint);
+  --lk-lake-fill: var(--t-hint-bg);
+  --lk-lake-deep: var(--t-lake-deep);
+  --lk-sil: var(--t-sil);
+
+  /* globals.css forest primitives */
+  --forest-bg: var(--t-bg);
+  --forest-panel: var(--t-surface);
+  --forest-raised: var(--t-inset);
+  --forest-line: var(--t-border);
+  --forest-ink: var(--t-text);
+  --forest-muted: var(--t-text-secondary);
+  --forest-green: var(--t-accent);
+  --forest-on: var(--t-on-accent);
+  --forest-amber: var(--t-amber-text);
+  --surface-2: var(--t-raised);
+  --line-strong: var(--t-border-strong);
+  --ink-soft: var(--t-text-muted);
+  --shadow-primary: 0 4px 0 var(--t-accent-edge);
+
+  /* globals.css control tokens */
+  --lk-ui-canvas: var(--t-bg);
+  --lk-ui-paper: var(--t-surface);
+  --lk-ui-ink: var(--t-text);
+  --lk-ui-muted: var(--t-text-secondary);
+  --lk-ui-line: var(--t-border);
+  --lk-ui-line-edge: var(--t-card-edge);
+  --lk-ui-line-control: var(--t-border-strong);
+  --lk-ui-action: var(--t-accent);
+  --lk-ui-on-action: var(--t-on-accent);
+  --lk-ui-action-edge: var(--t-accent-edge);
+  --lk-ui-wrong-action: var(--t-wrong-fill);
+  --lk-ui-on-wrong-action: var(--t-on-wrong-fill);
+  --lk-ui-wrong-action-edge: var(--t-wrong-edge);
+  --lk-ui-disabled: var(--t-disabled-bg);
+  --lk-ui-on-disabled: var(--t-disabled);
+  --lk-ui-locked: var(--t-disabled-bg);
+  --lk-ui-on-locked: var(--t-disabled);
+  --lk-ui-locked-edge: var(--t-card-edge);
+  --lk-ui-current: var(--t-current);
+  --lk-ui-on-current: var(--t-on-current);
+  --lk-ui-current-edge: var(--t-current-edge);
+  --lk-ui-lake-fill: var(--t-lake);
+  --lk-ui-on-lake-fill: var(--t-on-lake);
+  --lk-ui-lake-edge: var(--t-lake-edge);
+  --lk-ui-lake: var(--t-hint);
+  --lk-ui-lake-bg: var(--t-hint-bg);
+  --lk-ui-correct: var(--t-correct);
+  --lk-ui-correct-bg: var(--t-correct-bg);
+  --lk-ui-wrong: var(--t-wrong);
+  --lk-ui-wrong-bg: var(--t-wrong-bg);
+  --lk-ui-focus: var(--t-focus);
+}

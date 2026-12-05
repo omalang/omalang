@@ -1,0 +1,173 @@
+@import url("../app/chunk-fence.css?RouteError");
+
+.page {
+  --utility-bg: var(--forest-bg, #121f18);
+  --utility-panel: var(--forest-panel, #1d2e23);
+  --utility-raised: var(--forest-raised, #2a402e);
+  --utility-line: var(--forest-line, #3a503b);
+  --utility-ink: var(--forest-ink, #e8efdf);
+  --utility-muted: var(--forest-muted, #adbea7);
+  --utility-green: var(--forest-green, #a8c98d);
+  --utility-on: var(--forest-on, #192b17);
+  --utility-amber: var(--forest-amber, #e8bb7d);
+
+  box-sizing: border-box;
+  width: min(100%, 640px);
+  min-height: 100%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 34px 24px calc(52px + env(safe-area-inset-bottom));
+  color: var(--utility-ink);
+  background: var(--utility-bg);
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.5;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page :is(a, button, input):focus-visible {
+  outline: 3px solid var(--utility-amber);
+  outline-offset: 3px;
+}
+
+.page :is(a, button):not(:disabled) {
+  cursor: pointer;
+}
+
+.loginPage {
+  position: relative;
+  display: flex;
+  /* The guest "Continue without signing in" link sits BELOW the card; as a
+     row it squeezed the card to ~144px at 320px with 200% text. */
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.accountCard {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: 1px solid var(--utility-line);
+  background: color-mix(in srgb, var(--utility-panel) 94%, var(--utility-raised));
+  box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+}
+
+.accountCard {
+  max-width: 440px;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.loginHeader {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--utility-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pageTitle {
+  min-width: 0;
+  margin: 0;
+  color: var(--utility-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.guestContinue {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  color: var(--utility-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.primaryButton {
+  min-height: 48px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--utility-green);
+  color: var(--utility-on);
+  padding: 11px 16px;
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  transition: filter 160ms ease, opacity 160ms ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+@media (max-width: 639px) {
+  .page {
+    padding: 26px 16px calc(38px + env(safe-area-inset-bottom));
+  }
+
+  .accountCard {
+    padding: 20px;
+  }
+
+  .loginPage {
+    justify-content: flex-start;
+    padding-top: max(20px, 8vh);
+  }
+}
+
+@media (max-width: 359px) {
+  .page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .accountCard {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

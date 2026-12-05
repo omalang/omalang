@@ -1,0 +1,84 @@
+/* Storybook look family (L2): shape, type, spacing, radius, motion and component colours.
+   Colours here point at the shipped --lk-ui-* names, which storybook.css sets per mode.
+   Sources: reskin spec r4 core 3.1-3.4; app/docs/DESIGN-SYSTEM.md (size and motion tokens). */
+:root[data-look-family="storybook"] {
+  /* type: families (defaults; the learner's font choice replaces --font-target and --font-meaning) */
+  --font-ui: 'Manrope', system-ui, sans-serif;
+  --font-meaning: 'Manrope', system-ui, sans-serif;
+  --font-target: 'Source Serif 4', Georgia, serif;
+  --font-reader: 'Source Serif 4', Georgia, serif;
+  --font-count: 'Manrope', system-ui, sans-serif;
+  --weight-ui: 500;
+  --weight-strong: 700;
+  --weight-heavy: 800;
+  --weight-target: 600;
+  --label-transform: none;
+  --label-tracking: .04em;
+
+  /* type: scale (rem; spec r4 core 3.2) */
+  --text-word: 5.625rem;      --lh-word: 1.05;
+  --text-display: 2.5rem;     --lh-display: 1.15;
+  --text-h1: 1.75rem;         --lh-h1: 1.2;
+  --text-h2: 1.375rem;        --lh-h2: 1.25;
+  --text-body: 1.0625rem;     --lh-body: 1.5;
+  --text-small: .9375rem;     --lh-small: 1.45;
+  --text-label: .8125rem;     --lh-label: 1.3;
+  --lk-ui-text-small: .8125rem; --lk-ui-text-small-leading: 1.125rem;
+  --lk-ui-text-body: 1rem;      --lk-ui-text-body-leading: 1.5rem;
+
+  /* spacing: one 4px scale */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --page-pad: 16px;           /* 12px at 320px; 32px from 1024px */
+  --content-max: 560px;       /* 720px from 1024px */
+  --rail-width: 240px;
+
+  /* radius */
+  --radius-control: 999px;
+  --radius-input: 16px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --radius-dialog: 24px;
+  --radius-node: 50%;
+  --radius-chip: 999px;
+  --radius-tile: 18px;
+  --lk-ui-radius: 16px; --lk-ui-card-radius: 20px;
+
+  /* borders, edges, shadows */
+  --border-card: 1px solid var(--t-border);
+  --border-control: 2px solid var(--t-border-strong);
+  --border-panel: 0 solid transparent;
+  --lk-ui-edge: 4px; --lk-ui-node-edge: 6px;
+  --c-card-edge: var(--lk-ui-line-edge);
+  --c-shadow-card: 0 3px 0 var(--c-card-edge);
+  --c-shadow-sheet: 0 -10px 30px -12px rgb(16 41 29 / .25);
+  --c-shadow-toast: 0 10px 28px rgb(24 44 32 / .14), 0 1px 0 rgb(24 44 32 / .06);
+  --shadow-action: 0 4px 0 var(--c-action-edge);
+  --shadow-action-wrong: 0 4px 0 var(--c-wrong-action-edge);
+  --shadow-control: 0 3px 0 var(--c-card-edge);
+  --shadow-node: 0 6px 0 var(--c-locked-edge);
+  --press-shift: 0 4px;       /* a pressed control moves down onto its edge */
+  --focus-ring: 3px solid var(--t-focus);
+  --focus-offset: 2px;
+
+  /* component colours */
+  --c-action: var(--lk-ui-action);            --c-on-action: var(--lk-ui-on-action);            --c-action-edge: var(--lk-ui-action-edge);
+  --c-wrong-action: var(--lk-ui-wrong-action); --c-on-wrong-action: var(--lk-ui-on-wrong-action); --c-wrong-action-edge: var(--lk-ui-wrong-action-edge);
+  --c-current: var(--lk-ui-current);          --c-on-current: var(--lk-ui-on-current);          --c-current-edge: var(--lk-ui-current-edge);
+  --c-checkpoint: var(--lk-ui-lake-fill);     --c-on-checkpoint: var(--lk-ui-on-lake-fill);     --c-checkpoint-edge: var(--lk-ui-lake-edge);
+  --c-checkpoint-text: var(--lk-ui-lake);     --c-checkpoint-bg: var(--lk-ui-lake-bg);
+  --c-locked: var(--lk-ui-locked);            --c-on-locked: var(--lk-ui-on-locked);            --c-locked-edge: var(--lk-ui-locked-edge);
+  --c-done: var(--lk-ui-action);              --c-on-done: var(--lk-ui-on-action);              --c-done-edge: var(--lk-ui-action-edge);
+  --c-panel-title: var(--t-text-secondary);
+
+  /* sizes */
+  --lk-ui-target-min: 44px;
+  --lk-ui-action-min: 56px;
+  --node-size: 64px;
+  --node-size-small: 48px;
+
+  /* motion: transform and opacity only; dropped under reduced motion */
+  --lk-ui-press-ms: 120ms; --lk-ui-press-down-ms: 90ms;
+  --lk-ui-ease: cubic-bezier(.2, 0, 0, 1);
+  --lk-dur-quick: 140ms; --lk-dur-step: 120ms; --lk-dur-step-in: 180ms; --lk-dur-carry: 160ms; --lk-dur-sheet: 200ms;
+  --motion-timing: var(--lk-ui-ease);
+}

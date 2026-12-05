@@ -1,0 +1,949 @@
+/* Lakeland styles for the trail and pathway screens. The layout uses the shared Lakeland tokens. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?lakeTrail");
+
+/* ── Screens ─────────────────────────────────────────────────────────────── */
+
+.screen {
+  flex: 1 0 auto;
+  width: 100%;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The pathway screen is a page, not a threshold. */
+.page {
+  background: var(--lk-canvas);
+}
+
+.column {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 16px 0 40px;
+}
+
+.header {
+  padding: 0 24px;
+}
+
+.title {
+  margin: 0;
+  font: 750 28px/34px var(--font-manrope), sans-serif;
+  letter-spacing: -0.028em;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  min-height: 22px;
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.purpose {
+  margin: 4px 0 0;
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 12px 24px 0;
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: 650 14px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-lake-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.textButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── The trail (frame 3m) ────────────────────────────────────────────────── */
+
+.trailArea {
+  margin-top: 30px;
+}
+
+/* Sized by the drawing: 390 wide in the frame's units, scaled to the column. */
+.trail {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  /* Keep --trail-px unregistered; no @property. */
+  --trail-px: min(1px, 100cqi / 375);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  display: block;
+}
+
+a.vignette {
+  cursor: pointer;
+}
+
+.marker {
+  position: absolute;
+  opacity: 0.7;
+}
+
+.pathEdge,
+.pathBody,
+.walked,
+.remaining,
+.onward {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The footpath: a light ribbon on the canvas. */
+.pathEdge {
+  stroke: var(--path-edge);
+  stroke-width: 13;
+}
+
+.pathBody {
+  stroke: var(--path);
+  stroke-width: 11;
+}
+
+/* The walked part carries a lake-blue centre line; the way ahead is dotted. */
+.walked {
+  stroke: var(--lk-lake);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+}
+
+.remaining,
+.onward {
+  stroke: var(--lk-ink-2);
+  stroke-width: 1.25;
+  stroke-dasharray: 1.5 5.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.7;
+}
+
+.onward {
+  opacity: 0.45;
+}
+
+/* Decorative HTML nodes sit at the same centres as the SVG footpath. */
+.trailNode {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(56 * var(--trail-px));
+  height: calc(56 * var(--trail-px));
+  border-radius: 50%;
+  background: var(--trail-node-fill);
+  color: var(--trail-node-ink);
+  box-shadow: 0 calc(5 * var(--trail-px)) 0 var(--trail-node-edge);
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+/* The tap target over a node's art; the art itself takes no pointer. */
+.nodeLink {
+  position: absolute;
+  z-index: 1;
+  width: max(44px, calc(56 * var(--trail-px)));
+  height: max(44px, calc(56 * var(--trail-px)));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nodeLinkHere {
+  width: calc(72 * var(--trail-px));
+  height: calc(72 * var(--trail-px));
+}
+
+.stepLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.doneDisc {
+  --trail-node-fill: var(--lk-ui-action);
+  --trail-node-ink: var(--lk-ui-on-action);
+  --trail-node-edge: var(--lk-ui-action-edge);
+}
+
+/* The one amber node, with a contrasting ring around its face. */
+.herePoint {
+  --trail-node-fill: var(--lk-ui-current);
+  --trail-node-ink: var(--lk-ui-on-current);
+  --trail-node-edge: var(--lk-ui-current-edge);
+  width: calc(72 * var(--trail-px));
+  height: calc(72 * var(--trail-px));
+  border: 1.5px solid var(--lk-ui-on-current);
+  box-shadow: 0 calc(6 * var(--trail-px)) 0 var(--trail-node-edge);
+}
+
+.aheadRing {
+  --trail-node-fill: var(--lk-ui-locked);
+  --trail-node-ink: var(--lk-ui-on-locked);
+  --trail-node-edge: var(--lk-ui-locked-edge);
+}
+
+.checkpointNode {
+  --trail-node-fill: var(--lk-ui-lake-fill);
+  --trail-node-ink: var(--lk-ui-on-lake-fill);
+  --trail-node-edge: var(--lk-ui-lake-edge);
+  width: calc(72 * var(--trail-px));
+  height: calc(72 * var(--trail-px));
+  box-shadow: 0 calc(6 * var(--trail-px)) 0 var(--trail-node-edge);
+}
+
+.nodeGlyph {
+  display: block;
+  width: calc(22 * var(--trail-px));
+  height: calc(22 * var(--trail-px));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.herePoint .nodeGlyph,
+.checkpointNode .nodeGlyph {
+  width: calc(28 * var(--trail-px));
+  height: calc(28 * var(--trail-px));
+}
+
+.nodeBadge {
+  position: absolute;
+  right: calc(-3 * var(--trail-px));
+  bottom: calc(-4 * var(--trail-px));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(18 * var(--trail-px));
+  height: calc(18 * var(--trail-px));
+  border: 2px solid var(--lk-ui-canvas);
+  border-radius: 50%;
+  background: var(--lk-ui-action);
+  color: var(--lk-ui-on-action);
+}
+
+.aheadRing .nodeBadge,
+.checkpointNode .nodeBadge {
+  background: var(--lk-ui-on-locked);
+  color: var(--lk-ui-locked);
+}
+
+.nodeBadge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nodePulse {
+  position: absolute;
+  inset: calc(-8 * var(--trail-px));
+  z-index: -1;
+  border: 2px solid var(--lk-ui-current);
+  border-radius: 50%;
+  pointer-events: none;
+  animation-name: lk-here-pulse;
+  animation-duration: 700ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 2;
+  animation-fill-mode: both;
+}
+
+@keyframes lk-here-pulse {
+  from {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nodePulse {
+    display: none;
+    animation: none;
+  }
+}
+
+/* The labels are the trail's list; the drawing beside them is decorative. */
+.labels {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  right: 12px;
+  pointer-events: auto;
+}
+
+/*
+ * Include clearance for the following node in measured step-label heights.
+ * Wrapped text keeps its existing top; the next row moves below its text
+ * and the raised node's footprint, including at enlarged text sizes.
+ */
+.label[data-trail-label^="step:"] {
+  padding-bottom: calc(36 * var(--trail-px));
+}
+
+.lakeName {
+  margin: 0;
+  font: 650 15px/20px var(--font-manrope), sans-serif;
+}
+
+.lakeLine {
+  margin: 2px 0 0;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+/* A 44px target that takes the design's 36px line. */
+.revisit {
+  margin: -4px 0;
+  font-size: 13px;
+}
+
+.lakeRemaining {
+  margin: 2px 0 0;
+  font: 650 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-lake-ink);
+}
+
+.opens {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.stepTitle {
+  margin: 0;
+  font: 500 15px/20px var(--font-manrope), sans-serif;
+}
+
+.hereTitle {
+  margin: 0;
+  font: 700 15px/20px var(--font-manrope), sans-serif;
+}
+
+.hereMeta,
+.laterLine {
+  margin: 0;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+/* Before the lake state is known: the drawing's room, nothing invented. */
+.placeholder {
+  min-height: 534px;
+}
+
+/* ── Sections below the trail ────────────────────────────────────────────── */
+
+.section {
+  margin-top: 36px;
+  padding: 0 24px;
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font: 700 20px/26px var(--font-manrope), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.row {
+  border-top: 1px solid var(--lk-hairline);
+}
+
+/* Home's row: an emblem, the name and its count, a chevron. */
+.rowLink {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 0;
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.rowName {
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+}
+
+.rowMeta {
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chevron {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--lk-ink-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 260px) {
+  .rowLink {
+    grid-template-columns: 26px minmax(0, 1fr) 16px;
+  }
+
+  .rowLink > :first-child {
+    grid-row: 1 / span 2;
+  }
+
+  .rowMeta {
+    grid-column: 2;
+    grid-row: 2;
+    white-space: normal;
+  }
+
+  .chevron {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+.glyph {
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--lk-ink-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footnote {
+  margin: 12px 0 0;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+/* An earlier lake: its marker, what it opened, and a revisit. */
+.lakeRow {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 0;
+}
+
+/* ── The pathway screen (frame 3l) ───────────────────────────────────────── */
+
+.back {
+  gap: 2px;
+  margin: 0 0 8px 16px;
+  padding: 0 8px;
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin-top: 20px;
+  border-radius: 14px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/1.2 var(--font-manrope), sans-serif;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.primary:hover {
+  filter: brightness(1.06);
+}
+
+.closedLine {
+  margin: 8px 0 0;
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.closedRemaining {
+  margin: 4px 0 0;
+  font: 650 15px/22px var(--font-manrope), sans-serif;
+  color: var(--lk-lake-ink);
+}
+
+.lessons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+/* A long walk renders only the rows near the screen. */
+.lesson {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  border-top: 1px solid var(--lk-hairline);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 61px;
+}
+
+.lessonMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lessonMark svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+
+.lessonNext .lessonMark {
+  color: var(--lk-ink);
+  font-weight: 750;
+}
+
+/* Title and words: one link to the lesson's words, a full-height target. */
+.lessonText {
+  display: block;
+  min-width: 0;
+  padding: 10px 0;
+  color: var(--lk-ink);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.lessonTitle {
+  display: block;
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+}
+
+.lessonText:hover .lessonTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-underline-offset: 4px;
+}
+
+.lessonMeta {
+  display: block;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.lessonPurpose {
+  display: block;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.lessonNext .lessonMeta b {
+  font-weight: 650;
+  color: var(--lk-lake-ink);
+}
+
+.lessonAction {
+  justify-content: flex-end;
+  min-width: 44px;
+  padding: 0 2px;
+}
+
+/* ── Focus: the blue ring, 2px, 2px off ─────────────────── */
+
+.stepLink:focus-visible,
+.textButton:focus-visible,
+.rowLink:focus-visible,
+.primary:focus-visible,
+.lessonText:focus-visible,
+a.vignette:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+.rowLink:focus-visible {
+  border-radius: 8px;
+}
+
+/* ── Look families (app/appearance/look-*.css) ────────────────────────────
+   Appended rules only: canvas page 4 (StoryTrail) and page 5 (RetroTrail).
+   Nothing above changes; the default look without an appearance is as it was. */
+
+:global(html[data-look-family]) .title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: var(--c-tracking-title);
+}
+
+:global(html[data-look-family]) .sectionTitle {
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .hereTitle {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+}
+
+:global(html[data-look-family]) .hereMeta {
+  font-weight: 600;
+}
+
+:global(html[data-look-family]) .primary {
+  min-height: var(--c-action-h);
+  border-radius: var(--c-radius-action);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .primary:active {
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+  box-shadow: none;
+}
+
+/* Storybook: the next checkpoint is a soft card; a step's name sits on a
+   patch of the canvas so the footpath never runs through its letters. */
+:global(html[data-look-family="storybook"]) .label[data-trail-label="next"] {
+  right: 12px;
+  /* Anchored to the right edge and as wide as its words. */
+  left: auto !important;
+  width: max-content;
+  max-width: 54%;
+  padding: 8px 14px 9px;
+  border-radius: var(--c-radius-control);
+  background: var(--t-surface);
+  box-shadow:
+    0 1px 0 var(--t-card-edge),
+    0 10px 22px -14px var(--c-shadow-tint);
+}
+
+:global(html[data-look-family="storybook"]) .lakeRemaining {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+
+:global(html[data-look-family="storybook"]) .opens {
+  font-weight: 600;
+}
+
+:global(html[data-look-family="storybook"]) .stepTitle {
+  margin: -2px -6px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--t-bg) 90%, transparent);
+  font-weight: 700;
+}
+
+/* A lesson still ahead: a flat disc with a line round it. */
+:global(html[data-look-family="storybook"]) .aheadRing {
+  width: calc(44 * var(--trail-px));
+  height: calc(44 * var(--trail-px));
+  border: 1.5px solid var(--lk-ui-locked-edge);
+  box-shadow: none;
+}
+
+:global(html[data-look-family="storybook"]) .aheadRing .nodeGlyph {
+  width: calc(20 * var(--trail-px));
+  height: calc(20 * var(--trail-px));
+}
+
+:global(html[data-look-family="storybook"]) .herePoint {
+  width: calc(64 * var(--trail-px));
+  height: calc(64 * var(--trail-px));
+  border-width: 3px;
+  box-shadow: 0 calc(4 * var(--trail-px)) 0 var(--trail-node-edge);
+}
+
+:global(html[data-look-family="storybook"]) .herePoint .nodeBadge {
+  right: calc(-6 * var(--trail-px));
+  width: calc(22 * var(--trail-px));
+  height: calc(22 * var(--trail-px));
+}
+
+/* Scenery at the head of the trail, in its own area. On a phone Storybook's
+   is a band from edge to edge under the app header; wider, a card. Retro's
+   is a lined panel in the column. */
+:global(html[data-look-family]) .scenery {
+  margin: 0 24px 16px;
+}
+
+:global(html[data-look-family="storybook"]) .scenery {
+  margin: -16px 0 16px;
+}
+
+@media (min-width: 600px) {
+  :global(html[data-look-family="storybook"]) .column > .scenery {
+    margin: 0 24px 16px;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* Retro: square nodes on a dotted line. The old trail art is not shown; the
+   nodes and the labels carry the trail. */
+:global(html[data-look-family="retro"]) .vignette,
+:global(html[data-look-family="retro"]) .marker,
+:global(html[data-look-family="retro"]) .pathEdge,
+:global(html[data-look-family="retro"]) .pathBody {
+  display: none;
+}
+
+:global(html[data-look-family="retro"]) .walked,
+:global(html[data-look-family="retro"]) .remaining,
+:global(html[data-look-family="retro"]) .onward {
+  stroke-width: 2.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  opacity: 1;
+}
+
+:global(html[data-look-family="retro"]) .remaining,
+:global(html[data-look-family="retro"]) .onward {
+  stroke: var(--t-text-secondary);
+  stroke-dasharray: 1 8;
+}
+
+:global(html[data-look-family="retro"]) .trailNode {
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--trail-node-edge);
+}
+
+:global(html[data-look-family="retro"]) .aheadRing {
+  width: calc(44 * var(--trail-px));
+  height: calc(44 * var(--trail-px));
+  border: 2px solid var(--t-border-strong);
+  background: var(--t-surface);
+  box-shadow: none;
+  color: var(--t-text-secondary);
+}
+
+:global(html[data-look-family="retro"]) .aheadRing .nodeGlyph {
+  width: calc(20 * var(--trail-px));
+  height: calc(20 * var(--trail-px));
+}
+
+:global(html[data-look-family="retro"]) .herePoint {
+  width: calc(60 * var(--trail-px));
+  height: calc(60 * var(--trail-px));
+  border: 0;
+}
+
+:global(html[data-look-family="retro"]) .nodeBadge {
+  right: calc(-8 * var(--trail-px));
+  bottom: calc(-8 * var(--trail-px));
+}
+
+:global(html[data-look-family="retro"]) .aheadRing .nodeBadge,
+:global(html[data-look-family="retro"]) .checkpointNode .nodeBadge {
+  border: 0;
+  background: var(--t-border-strong);
+  color: var(--t-surface);
+}
+
+:global(html[data-look-family="retro"]) .herePoint .nodeBadge {
+  right: calc(-10 * var(--trail-px));
+  bottom: calc(-10 * var(--trail-px));
+  width: calc(22 * var(--trail-px));
+  height: calc(22 * var(--trail-px));
+}
+
+:global(html[data-look-family="retro"]) .label[data-trail-label="next"] {
+  right: 10px;
+  left: auto !important;
+  width: max-content;
+  max-width: 54%;
+  padding: 7px 12px 8px;
+  border: 2px solid var(--t-hint);
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family="retro"]) .lakeRemaining {
+  font-weight: 800;
+}
+
+:global(html[data-look-family="retro"]) .opens,
+:global(html[data-look-family="retro"]) .hereMeta {
+  font-weight: 400;
+}
+
+:global(html[data-look-family="retro"]) .stepTitle {
+  margin: -2px -6px;
+  padding: 2px 6px;
+  background: var(--t-bg);
+  color: var(--t-text-secondary);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+:global(html[data-look-family="retro"]) .hereTitle {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+
+:global(html[data-look-family="retro"]) .title {
+  font-size: 25px;
+  line-height: 32px;
+}
+
+:global(html[data-look-family="retro"]) .sectionTitle {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-text-secondary);
+}
+
+/* The rows share one lined box, as on Home. */
+:global(html[data-look-family="retro"]) .rows,
+:global(html[data-look-family="retro"]) .lessons {
+  border: 2px solid var(--t-border);
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family="retro"]) .row,
+:global(html[data-look-family="retro"]) .lesson {
+  padding-right: 12px;
+  padding-left: 12px;
+  border-top: 0;
+}
+
+:global(html[data-look-family="retro"]) .rows > li + li,
+:global(html[data-look-family="retro"]) .lessons > li + li {
+  border-top: 2px solid var(--t-border);
+}
+
+:global(html[data-look-family="retro"]) .primary {
+  width: calc(100% - var(--c-edge-x));
+  font-size: 0.9375rem;
+}
+
+/* An amber fill can be pale on a light Retro ground (Nord): an edge in the
+   text colour carries the 3:1 (lib/appearance/audit.ts, the note on "current"). */
+:global(html[data-look-family="retro"]:not(.dark)) .herePoint {
+  border: 2px solid var(--t-text);
+}
+
+/* ── Motifs at the row ends (design-fable-v1, the Trail) ──────────────────
+   Three small drawings of the course language's place, each at the end of
+   its row: the right edge of the trail, level with the row's step
+   (trailLayout.ts, trailMotifs). Decoration: nothing to tap, and gone while
+   scenery is off. */
+:global(html[data-look-family]) .motif {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* The label of a motif's row stops short of the motif: edge 12, motif 40,
+   gap 12 (MOTIF.room). With no motif to show (scenery off, or no drawing for
+   this course) the label keeps its whole row. */
+:global(html[data-look-family]) .label[data-trail-motif-row] {
+  right: calc(64 * var(--trail-px));
+}
+
+:global(html[data-scenery="off"]) .label[data-trail-motif-row],
+.trail:has([data-scene-slot][data-scene-empty]) .label[data-trail-motif-row] {
+  right: 12px;
+}
+
+/* ── From 1024 px: the content column is up to 720 px (look-storybook.css,
+   --content-max), beside the rail. ─────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .screen .column {
+    max-width: calc(var(--content-max) + 48px);
+  }
+
+  /* The path keeps its phone size, centred: its drawing is sized by its width. */
+  :global(html[data-look-family]) .screen .trailArea {
+    max-width: 430px;
+    margin-inline: auto;
+  }
+}

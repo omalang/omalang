@@ -1,0 +1,776 @@
+@import url("../../../app/chunk-fence.css?VisualPrimitives");
+
+.scope {
+  --lk-ui-scope: 1;
+}
+
+:global(html[data-next-build]) .scope.action {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: var(--lk-ui-action-min);
+  min-width: var(--lk-ui-target-min);
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--lk-ui-radius);
+  padding: 11px 19px;
+  background: var(--lk-ui-action);
+  color: var(--lk-ui-on-action);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-action-edge);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: transform var(--lk-ui-press-ms) var(--lk-ui-ease);
+}
+
+:global(html[data-next-build]) .scope.action.wrong {
+  background: var(--lk-ui-wrong-action);
+  color: var(--lk-ui-on-wrong-action);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-wrong-action-edge);
+}
+
+:global(html[data-next-build]) .scope.action:active:enabled {
+  transform: translateY(var(--lk-ui-edge));
+  box-shadow: none;
+  opacity: 1;
+  transition-duration: var(--lk-ui-press-down-ms);
+}
+
+:global(html[data-next-build]) .scope.action:disabled {
+  background: var(--lk-ui-disabled);
+  color: var(--lk-ui-on-disabled);
+  box-shadow: none;
+  transform: none;
+  opacity: 1;
+  cursor: default;
+}
+
+:global(html[data-next-build]) .scope.action:focus-visible,
+:global(html[data-next-build]) .scope[data-numbered-choices] > button:focus-visible {
+  outline: 2px solid var(--lk-ui-focus);
+  outline-offset: 2px;
+}
+
+:global(html[data-next-build]) .scope[data-numbered-choices] > button {
+  border-color: var(--lk-ui-line-control);
+  border-radius: var(--lk-ui-radius);
+  background: var(--lk-ui-paper);
+  color: var(--lk-ui-ink);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-line-edge);
+  font-weight: 800;
+  transition: transform var(--lk-ui-press-ms) var(--lk-ui-ease);
+}
+
+:global(html[data-next-build]) .scope[data-numbered-choices] > button:active:enabled {
+  transform: translateY(var(--lk-ui-edge));
+  box-shadow: none;
+  transition-duration: var(--lk-ui-press-down-ms);
+}
+
+:global(html[data-next-build]) .scope[data-numbered-choices] > button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+:global(html[data-next-build]) .scope[data-numbered-choices] > button[data-lk-pressed] {
+  animation: lk-choice-select var(--lk-ui-press-ms) var(--lk-ui-ease);
+}
+
+/* Restore the legacy pick and hover tints over the raised paper (T582 minor 4). */
+:global(html[data-next-build]) .scope[data-numbered-choices] > button[data-lk-pressed] {
+  background: color-mix(in srgb, var(--lk-ui-ink) 5%, var(--lk-ui-paper));
+}
+
+@media (hover: hover) {
+  :global(html[data-next-build]) .scope[data-numbered-choices] > button:hover:enabled {
+    background: color-mix(in srgb, var(--lk-ui-ink) 5%, var(--lk-ui-paper));
+  }
+}
+
+/* Keep the existing reveal pseudo-elements and their coloured edges visible. */
+:global(html[data-next-build]) .scope[data-numbered-choices] > button[data-reveal="correct"],
+:global(html[data-next-build]) .scope[data-numbered-choices] > button[data-reveal="picked"] {
+  border-color: transparent;
+}
+
+:global(html[data-next-build]) .scope[data-numbered-choices] > button[data-reveal="other"] {
+  border-color: var(--lk-ui-line);
+  color: var(--lk-ui-muted);
+}
+
+/*
+ * The replay separates the static edge from the moving face. Its opacity
+ * switches instantly; only the face's transform interpolates.
+ */
+:global(html[data-next-build]) .scope.action.pressReplay {
+  position: relative;
+  box-shadow: none;
+  animation: lk-press
+    calc(var(--lk-ui-press-down-ms) + var(--lk-ui-press-ms))
+    var(--lk-ui-ease);
+}
+
+:global(html[data-next-build]) .scope.action.pressReplay::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-action-edge);
+  pointer-events: none;
+  animation: lk-press-edge
+    calc(var(--lk-ui-press-down-ms) + var(--lk-ui-press-ms))
+    steps(1, end);
+}
+
+:global(html[data-next-build]) .scope.action.pressReplay:active:enabled::after {
+  box-shadow: none;
+}
+
+@keyframes lk-press {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  42.857% {
+    transform: translateY(var(--lk-ui-edge));
+  }
+}
+
+@keyframes lk-press-edge {
+  0%, 42.857% {
+    opacity: 0;
+  }
+  42.858%, 100% {
+    opacity: 1;
+  }
+}
+
+@keyframes lk-choice-select {
+  from {
+    transform: scale(0.98);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.action,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope[data-numbered-choices] > button {
+  animation: none;
+  transition: none;
+  transform: none !important;
+}
+
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.action.pressReplay::after {
+  animation: none;
+  opacity: 1;
+}
+
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.action:active:enabled,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope[data-numbered-choices] > button:active:enabled {
+  filter: brightness(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-next-build]) .scope.action,
+  :global(html[data-next-build]) .scope.action.pressReplay,
+  :global(html[data-next-build]) .scope[data-numbered-choices] > button,
+  :global(html[data-next-build]) .scope[data-numbered-choices] > button[data-lk-pressed] {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+
+  :global(html[data-next-build]) .scope.action.pressReplay::after {
+    animation: none;
+    opacity: 1;
+  }
+
+  :global(html[data-next-build]) .scope.action:active:enabled,
+  :global(html[data-next-build]) .scope[data-numbered-choices] > button:active:enabled {
+    filter: brightness(0.96);
+  }
+}
+
+:global(html[data-next-build]) .scope.glyph {
+  --lk-ui-tile-depth: var(--lk-ui-node-edge);
+  --lk-ui-tile-highlight: var(--lk-ui-paper);
+  --lk-ui-badge-bg: var(--lk-ui-action);
+  --lk-ui-on-badge: var(--lk-ui-on-action);
+  --lk-ui-badge-ring: var(--lk-ui-paper);
+  --lk-ui-badge-size: 27px;
+  --lk-ui-badge-ring-width: 3px;
+  --lk-ui-badge-right: -5px;
+  --lk-ui-badge-bottom: -7px;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 88px;
+  height: 84px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--lk-ui-tile-border);
+  border-radius: 28px;
+  padding: 0;
+  background: var(--lk-ui-tile-fill);
+  background-image: none;
+  color: var(--lk-ui-on-tile);
+  box-shadow: 0 var(--lk-ui-tile-depth) 0 var(--lk-ui-tile-edge);
+  vertical-align: middle;
+  overflow: visible;
+  animation: none;
+  transition: none;
+}
+
+:global(html[data-next-build]) .scope.glyphAvailable {
+  --lk-ui-tile-fill: var(--lk-ui-paper);
+  --lk-ui-on-tile: var(--lk-ui-ink);
+  --lk-ui-tile-border: var(--lk-ui-line);
+  --lk-ui-tile-edge: var(--lk-ui-line-edge);
+}
+
+:global(html[data-next-build]) .scope.glyphUpcoming {
+  --lk-ui-tile-fill: var(--lk-ui-locked);
+  --lk-ui-on-tile: var(--lk-ui-on-locked);
+  --lk-ui-tile-border: var(--lk-ui-locked);
+  --lk-ui-tile-edge: var(--lk-ui-locked-edge);
+}
+
+:global(html[data-next-build]) .scope.glyphLake {
+  --lk-ui-tile-fill: var(--lk-ui-lake-fill);
+  --lk-ui-on-tile: var(--lk-ui-on-lake-fill);
+  --lk-ui-tile-border: var(--lk-ui-lake-fill);
+  --lk-ui-tile-edge: var(--lk-ui-lake-edge);
+}
+
+:global(html[data-next-build]) .scope.glyphComplete {
+  --lk-ui-tile-fill: var(--lk-ui-action);
+  --lk-ui-on-tile: var(--lk-ui-on-action);
+  --lk-ui-tile-border: var(--lk-ui-action);
+  --lk-ui-tile-edge: var(--lk-ui-action-edge);
+}
+
+:global(html[data-next-build]) .scope.glyphCurrent {
+  --lk-ui-tile-fill: var(--lk-ui-current);
+  --lk-ui-on-tile: var(--lk-ui-on-current);
+  --lk-ui-tile-border: var(--lk-ui-current);
+  --lk-ui-tile-edge: var(--lk-ui-current-edge);
+  --lk-ui-tile-depth: 7px;
+  --lk-ui-badge-size: 31px;
+  width: 96px;
+  height: 92px;
+}
+
+:global(html[data-next-build]) .scope.glyphCheckpoint {
+  height: 88px;
+  border-radius: 50%;
+}
+
+:global(html[data-next-build]) .scope.glyphCheckpoint.glyphCurrent {
+  height: 96px;
+}
+
+:global(html[data-next-build]) .scope.glyphCompact {
+  --lk-ui-tile-depth: 4px;
+  --lk-ui-badge-size: 20px;
+  --lk-ui-badge-ring-width: 2px;
+  --lk-ui-badge-right: -4px;
+  --lk-ui-badge-bottom: -5px;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+}
+
+:global(html[data-next-build]) .scope.glyphCompact.glyphCheckpoint {
+  border-radius: 50%;
+}
+
+:global(html[data-next-build]) .scope.glyph > .glyphDrawing {
+  display: block;
+  flex: none;
+}
+
+:global(html[data-next-build]) .scope.glyph > .glyphBadge {
+  box-sizing: border-box;
+  position: absolute;
+  right: var(--lk-ui-badge-right);
+  bottom: var(--lk-ui-badge-bottom);
+  display: flex;
+  width: var(--lk-ui-badge-size);
+  height: var(--lk-ui-badge-size);
+  align-items: center;
+  justify-content: center;
+  border: var(--lk-ui-badge-ring-width) solid var(--lk-ui-badge-ring);
+  border-radius: 50%;
+  background: var(--lk-ui-badge-bg);
+  color: var(--lk-ui-on-badge);
+  pointer-events: none;
+}
+
+:global(html[data-next-build]) .scope.glyph > .glyphBadge.glyphBadgeLock {
+  --lk-ui-badge-bg: var(--lk-ui-on-locked);
+  --lk-ui-on-badge: var(--lk-ui-locked);
+}
+
+:global(html[data-next-build]) .scope.glyph > .glyphBadge > svg {
+  display: block;
+}
+
+/* Feedback primitives: entrances are opt-in classes, never base overrides. */
+:global(html[data-next-build]) .scope.feedbackMark {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark.feedbackMarkSmall {
+  width: 20px;
+  height: 20px;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark[data-mark="right"] circle {
+  fill: var(--lk-ui-correct);
+  stroke: none;
+  opacity: 1;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark[data-mark="wrong"] circle {
+  fill: var(--lk-ui-wrong);
+  stroke: none;
+  opacity: 1;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark[data-mark] path {
+  fill: none;
+  stroke: var(--lk-ui-paper);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark[data-mark="right"] path {
+  stroke-width: 1.9;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark[data-mark="wrong"] path {
+  stroke-width: 1.8;
+}
+
+:global(html[data-next-build]) .scope.feedbackMark.markPop {
+  transform-origin: center;
+  animation: lk-mark-pop 240ms ease-out both;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  vertical-align: middle;
+}
+
+:global(html[data-next-build]) .scope.feedbackCorrect {
+  color: var(--lk-ui-correct);
+}
+
+:global(html[data-next-build]) .scope.feedbackWrong {
+  color: var(--lk-ui-wrong);
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackLabel {
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > span:not(.feedbackLabel):not(.feedbackSpark) {
+  min-width: 0;
+  color: var(--lk-ui-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus.statusEntrance {
+  animation: lk-feedback-in var(--lk-mark-ease, 180ms) ease-out both;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus.feedbackBanner {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  border-radius: var(--lk-ui-card-radius) var(--lk-ui-card-radius) 0 0;
+  padding: 16px;
+  text-align: left;
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner.feedbackCorrect {
+  background: var(--lk-ui-correct-bg);
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner.feedbackWrong {
+  background: var(--lk-ui-wrong-bg);
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner > .feedbackMark {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner > .feedbackLabel {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner > :not(.feedbackMark):not(.feedbackSpark):not(.feedbackLabel) {
+  min-width: 0;
+  max-width: 100%;
+  grid-column: 1 / -1;
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner > span:not(.feedbackLabel):not(.feedbackSpark) {
+  color: var(--lk-ui-ink);
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus.bannerEntrance {
+  animation: lk-banner-in 180ms ease-out both;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+:global(html[data-next-build]) .scope.feedbackBanner > .feedbackSpark {
+  top: 16px;
+  left: 16px;
+  transform: none;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span {
+  position: absolute;
+  top: calc(50% - 2.5px);
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lk-ui-correct);
+  opacity: 0;
+  animation: lk-spark 520ms ease-out both;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span:nth-child(1) {
+  --lk-ui-spark-x: 0px;
+  --lk-ui-spark-y: -28px;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span:nth-child(2) {
+  --lk-ui-spark-x: 24px;
+  --lk-ui-spark-y: -14px;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span:nth-child(3) {
+  --lk-ui-spark-x: 24px;
+  --lk-ui-spark-y: 14px;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span:nth-child(4) {
+  --lk-ui-spark-x: 0px;
+  --lk-ui-spark-y: 28px;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span:nth-child(5) {
+  --lk-ui-spark-x: -24px;
+  --lk-ui-spark-y: 14px;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span:nth-child(6) {
+  --lk-ui-spark-x: -24px;
+  --lk-ui-spark-y: -14px;
+}
+
+:global(html[data-next-build]) .scope.trailNodeSpecimen {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 148px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+  color: var(--lk-ui-ink);
+  font-size: 0.8125rem;
+}
+
+:global(html[data-next-build]) .scope.feedbackStatus[data-ui869-restored],
+:global(html[data-next-build]) .scope.feedbackMark[data-ui869-restored] {
+  animation: none !important;
+}
+
+@keyframes lk-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lk-mark-pop {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes lk-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lk-spark {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--lk-ui-spark-x), var(--lk-ui-spark-y));
+  }
+}
+
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.feedbackStatus,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.feedbackMark,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.feedbackStatus > .feedbackSpark > span,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.trailNodeSpecimen,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.trailNodeSpecimen *,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.trailNodeSpecimen *::before,
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.trailNodeSpecimen *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.feedbackStatus > .feedbackSpark {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-next-build]) .scope.feedbackStatus,
+  :global(html[data-next-build]) .scope.feedbackMark,
+  :global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark > span,
+  :global(html[data-next-build]) .scope.trailNodeSpecimen,
+  :global(html[data-next-build]) .scope.trailNodeSpecimen *,
+  :global(html[data-next-build]) .scope.trailNodeSpecimen *::before,
+  :global(html[data-next-build]) .scope.trailNodeSpecimen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  :global(html[data-next-build]) .scope.feedbackStatus > .feedbackSpark {
+    display: none !important;
+  }
+}
+
+/* Reveal edges on production Choose (T7). */
+:global(html[data-next-build]) .scope [data-reveal="correct"]::before {
+  border-color: var(--lk-ui-correct);
+  box-shadow: inset 0 0 0 1px var(--lk-ui-correct);
+}
+
+:global(html[data-next-build]) .scope [data-reveal="picked"]::before {
+  border-color: var(--lk-ui-wrong);
+  box-shadow: inset 0 0 0 1px var(--lk-ui-wrong);
+}
+
+/* Status and Continue share the original 56 px slot, empty or answered. */
+:global(html[data-next-build]) .scope.choiceBanner {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 56px;
+  align-items: center;
+  gap: 0;
+  border-radius: 16px;
+  padding: 0;
+  text-align: start;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner[data-ui869-outcome="correct"] {
+  --lk-ui-choice-banner-bg: var(--lk-ui-correct-bg);
+}
+
+:global(html[data-next-build]) .scope.choiceBanner[data-ui869-outcome="wrong"] {
+  --lk-ui-choice-banner-bg: var(--lk-ui-wrong-bg);
+}
+
+:global(html[data-next-build]) .scope.choiceBanner[data-ui869-outcome]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lk-ui-choice-banner-bg);
+  pointer-events: none;
+  animation: lk-choice-banner-in var(--lk-mark-ease, 180ms) ease-out both;
+}
+
+@keyframes lk-choice-banner-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-check-row] {
+  box-sizing: border-box;
+  position: static;
+  inset: auto;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0 8px;
+  text-align: start;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-check-row] > .feedbackStatus {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-check-row] > .feedbackStatus > .feedbackLabel {
+  display: -webkit-box;
+  max-height: 2em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: clamp(0.8125rem, 15px, 0.9375rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Keep the restored notice accessible without adding a third visible item. */
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-check-row] > .feedbackStatus > span:not(.feedbackLabel):not(.feedbackSpark) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-action] {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  min-height: 56px;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-action] > .action {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 16px;
+  box-shadow: inset 0 calc(-1 * var(--lk-ui-edge)) 0 var(--lk-ui-action-edge);
+  font-size: clamp(0.8125rem, 17px, 1.0625rem);
+  line-height: 1;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-action] > .action.wrong {
+  box-shadow: inset 0 calc(-1 * var(--lk-ui-edge)) 0 var(--lk-ui-wrong-action-edge);
+}
+
+:global(html[data-next-build]) .scope.choiceBanner > [data-lk-action] > .action:active:enabled {
+  transform: none;
+  box-shadow: none;
+}
+
+:global(html[data-next-build]) .scope.choiceBanner[data-ui869-restored]::before {
+  animation: none;
+}
+
+:global(html[data-next-build]) :global([data-ui869-motion="reduced"]) .scope.choiceBanner::before {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-next-build]) .scope.choiceBanner::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Retro (app/appearance/look-retro.css): the raised edge is a hard offset
+   shadow down and to the right; a press moves the face onto it. */
+:global(html[data-look-family="retro"]) .scope.action,
+:global(html[data-look-family="retro"]) .scope.action.pressReplay::after {
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+}
+
+:global(html[data-look-family="retro"]) .scope.action.wrong {
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-wrong-action-edge);
+}
+
+:global(html[data-look-family="retro"]) .scope.action:active:enabled {
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+}
+
+:global(html[data-look-family="retro"]) .scope.action:active:enabled,
+:global(html[data-look-family="retro"]) .scope.action:disabled,
+:global(html[data-look-family="retro"]) .scope.action.pressReplay {
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .scope.glyph {
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-tile-edge);
+}

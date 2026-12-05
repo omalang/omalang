@@ -1,0 +1,1131 @@
+/*
+ * Lakeland styles for the library, lesson details and search. Layouts share the same type,
+ * spacing and motion tokens.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandBrowse");
+
+/* ── The page ───────────────────────────────────────────────────────────── */
+
+/* A phone-width column (430 px with its 24 px gutters) on the screen's own
+   ground, which reaches the window's edges. */
+.page {
+  --lk-browse-font: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100%;
+  padding: 16px max(24px, calc((100% - 382px) / 2)) calc(40px + env(safe-area-inset-bottom));
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--lk-browse-font);
+}
+
+.threshold {
+  background: var(--lk-canvas);
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* The whole window is the screen's ground, overscroll included; no grain. */
+:global(html[data-next-build]) :global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+:global(html[data-next-build]) :global(body):has(.threshold) {
+  background: var(--lk-canvas);
+}
+
+.page button,
+.page a,
+.page summary {
+  cursor: pointer;
+}
+
+/*
+ * Focus is the blue ring, never amber; the
+ * shell's skip link takes it too on these screens, as on Home.
+ */
+.page :is(a, button, input, summary, [role="button"]):focus-visible,
+:global(html[data-next-build]):has(.page) :global(.skip-link:focus-visible) {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── Headings: Home's eyebrow over the trail's title (§2) ─────────────── */
+
+.pageHeader {
+  display: block;
+}
+
+.searchHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.headerCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  letter-spacing: 0.01em;
+}
+
+.pageTitle {
+  margin: 4px 0 0;
+  color: var(--lk-ink);
+  font: 750 28px/34px var(--lk-browse-font);
+  letter-spacing: -0.028em;
+  overflow-wrap: anywhere;
+}
+
+.purpose {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  letter-spacing: 0.01em;
+}
+
+/* Back: the pathway screen's text button, its 44 px box hanging 8 px into
+   the gutter so the chevron sits on the margin. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 4px -8px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--lk-browse-font);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--lk-ink);
+}
+
+.backLink svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Fields (§3: 56 px, 14 px radius, a line-control edge on the sheet) ── */
+
+/* The library's way into Search, drawn as the field it opens. */
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin: 20px 0 0;
+  padding: 0 16px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink-2);
+  font: 500 16px/22px var(--lk-browse-font);
+  text-decoration: none;
+}
+
+.searchField:hover {
+  border-color: var(--lk-ink-2);
+  color: var(--lk-ink);
+}
+
+.searchField svg,
+.fieldIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--lk-ink-2);
+}
+
+.searchField svg *,
+.fieldIcon * {
+  stroke-width: 1.8;
+}
+
+.field {
+  position: relative;
+  margin: 20px 0 0;
+}
+
+.fieldIcon {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  pointer-events: none;
+}
+
+.searchInput {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 12px 0 48px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+  font: 500 17px/24px var(--lk-browse-font);
+  appearance: none;
+}
+
+.searchInput::placeholder {
+  color: var(--lk-ink-2);
+  opacity: 1;
+}
+
+.searchInput::-webkit-search-cancel-button {
+  width: 44px;
+  height: 44px;
+  margin: 0 -8px 0 4px;
+  cursor: pointer;
+  appearance: none;
+  background: var(--lk-ink-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7 7 17' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7 7 17' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+.searchInput::-webkit-search-cancel-button:hover {
+  background: var(--lk-ink);
+}
+
+/* ── Notices and states ─────────────────────────────────────────────────── */
+
+/* Home's notice: a hairline card round the text, its action lake-ink. */
+.notice {
+  margin: 20px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  color: var(--lk-ink);
+  font: 500 14px/20px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+.notice button {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 2px 0 -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lk-lake-ink);
+  font: 650 14px/18px var(--lk-browse-font);
+}
+
+.notice button + button {
+  margin-left: 20px;
+}
+
+/* A status line under the field: the dictionary loading, meanings being
+   found, no matches. */
+.state {
+  margin: 16px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-browse-font);
+}
+
+.emptyState {
+  margin-top: 24px;
+}
+
+/* A lesson not open yet: the pathway screen's closed line. */
+.lockedNote {
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-browse-font);
+}
+
+/* Loading: the rows' shape, still (Home's loading bars; nothing loops). */
+.loading {
+  margin: 24px 0 0;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.loadingRow {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.bar {
+  display: block;
+  height: 13px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lk-ink) 8%, transparent);
+}
+
+.barTitle {
+  width: 58%;
+  height: 17px;
+}
+
+.barLine {
+  width: 34%;
+}
+
+/* No lessons: LibraryEmptyState's words, as a plain line on the ground. */
+.empty {
+  margin: 24px 0 0;
+}
+
+.empty > div {
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.empty > div > div:first-child {
+  display: none;
+}
+
+.empty p {
+  max-width: none;
+  margin: 0;
+}
+
+.empty p:first-of-type {
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-browse-font);
+  letter-spacing: -0.012em;
+}
+
+.empty p:last-of-type {
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-browse-font);
+}
+
+/* ── The library: groups on hairlines, their progress lines lake blue ──── */
+
+.groupList {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+/* No groups listed (the empty state says so): no rule either. */
+.groupList:empty {
+  margin: 0;
+  border-bottom: 0;
+}
+
+.nestedList {
+  display: block;
+  margin: 0 0 12px;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+
+.sectionCard,
+.categoryCard,
+.themeCard {
+  min-width: 0;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+/* An opened group's progress line already rules it off from what it holds. */
+.nestedList > li:first-child,
+.nestedList > li:first-child > .lessonRow {
+  border-top: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.groupButton {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 14px 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--lk-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.themeCard > .groupButton,
+.categoryCard > .groupButton {
+  padding: 12px 0 14px;
+}
+
+/* Name over its count and progress; the chevron at the end turns to open. */
+.groupSummary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.groupLabel {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 650 17px/22px var(--lk-browse-font);
+  letter-spacing: -0.012em;
+}
+
+.themeCard .groupLabel,
+.categoryCard .groupLabel {
+  font: 600 15px/20px var(--lk-browse-font);
+  letter-spacing: 0;
+}
+
+.groupMeta {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  margin-top: 2px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.groupChevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 16px;
+  height: 16px;
+  color: var(--lk-ink-2);
+  transition: rotate var(--lk-dur-quick) var(--lk-ease-carry), transform var(--lk-dur-quick) var(--lk-ease-carry);
+}
+
+.groupChevron path {
+  stroke-width: 1.8;
+}
+
+/*
+ * Unit progress is lake blue on a faint lake track, so it
+ * never reads as a row's rule; the words say the same, so nothing rests on
+ * the colour.
+ */
+.groupMeterTrack {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: block;
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--lk-lake) 20%, transparent);
+}
+
+.themeCard .groupMeterTrack,
+.categoryCard .groupMeterTrack {
+  height: 2px;
+  margin-top: 8px;
+}
+
+.groupMeterFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lk-lake);
+}
+
+/* A text action in lake-ink: the shared essentials' Open trail, Search's
+   Open lesson. */
+.openTrail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 2px;
+  border-radius: 6px;
+  color: var(--lk-lake-ink);
+  font: 650 15px/20px var(--lk-browse-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sectionHeader .openTrail {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.openTrail:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* A lesson: the pathway screen's row (frame 3l). Its number, the title over
+   its words and progress, and what opening it offers. */
+.lessonRow {
+  display: grid;
+  width: 100%;
+  min-height: 60px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--lk-hairline);
+  border-radius: 0;
+  background: none;
+  color: var(--lk-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.lessonTitle {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 600 15px/20px var(--lk-browse-font);
+}
+
+.lessonRow:hover .lessonTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-underline-offset: 4px;
+}
+
+.lessonPurpose {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+}
+
+.lessonStats {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.lessonAction {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--lk-lake-ink);
+  font: 650 14px/18px var(--lk-browse-font);
+  white-space: nowrap;
+}
+
+.lessonRow:has(.lessonPurpose) .lessonStats {
+  grid-row: 3;
+}
+
+.lessonRow:has(.lessonPurpose) .lessonAction {
+  grid-row: 1 / span 3;
+}
+
+/* "N more pathways open at the lakes": the trail's footnote. */
+.libraryFootnote {
+  margin: 12px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+}
+
+/* ── A lesson's words ───────────────────────────────────────────────────── */
+
+.detailHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.detailTitle {
+  max-width: 100%;
+}
+
+.detailStats {
+  margin: 6px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-browse-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Learn (the primary, 56 px, as Continue) over Practice (secondary, 52). */
+.detailActions {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.learnAction,
+.practiceAction {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 0 16px;
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+.learnAction {
+  min-height: 56px;
+  border: 0;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/1.2 var(--lk-browse-font);
+}
+
+.practiceAction {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 17px/20px var(--lk-browse-font);
+}
+
+.learnAction:active {
+  opacity: 0.92;
+}
+
+@media (hover: hover) {
+  .practiceAction:hover {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+}
+
+/* The words: each on a hairline, as the session's words are. */
+.noteList {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.noteRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.noteCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.noteRow .noteTarget {
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-browse-font);
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.noteGloss {
+  color: var(--lk-ink-2);
+  font: 500 15px/20px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+.noteExtraGloss {
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+/* Chips beside the word (part of speech, register, Core): the learn card's
+   hairline pills. */
+.noteRow :global(.pos-chip),
+.resultTarget :global(.pos-chip) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--lk-line-control) !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: var(--lk-ink-2) !important;
+  font: 700 11.5px/1 var(--lk-browse-font);
+  letter-spacing: 0.02em;
+}
+
+.noteRow [title^="Register:"],
+.noteRow [title="Core essential"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lk-ink-2);
+  font: 700 11.5px/1 var(--lk-browse-font);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* The word's state, quiet, at the row's end; Due in lake blue with its dot,
+   as Home marks what is new. */
+.noteMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 1px;
+}
+
+.noteState {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  color: var(--lk-ink-2);
+  font: 650 12px/1 var(--lk-browse-font);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* New is most of a fresh lesson: plain words, no pill. */
+.stateNew {
+  border-color: transparent;
+  padding-right: 0;
+}
+
+.stateAlreadyKnew,
+.stateLearning,
+.stateReviewing,
+.stateMature {
+  background: transparent;
+}
+
+.dueBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lk-lake-ink);
+  font: 700 12px/1 var(--lk-browse-font);
+  letter-spacing: 0.02em;
+}
+
+.dueBadge::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--lk-lake);
+  content: "";
+}
+
+/* Core essentials: a group title on a hairline, like the lake moment's
+   (no lantern colour: amber is only ever the "you are here" point). */
+.coreDivider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--lk-hairline);
+  color: var(--lk-ink-2);
+  font: 600 13px/18px var(--lk-browse-font);
+  letter-spacing: 0.01em;
+}
+
+.coreDivider > span:first-child,
+.coreDivider > span:last-child {
+  display: none;
+}
+
+.coreDivider + li {
+  border-top: 0;
+}
+
+/* Advanced (the lesson's P, C, G, F): Home's quiet progress row, last. */
+.detailAdvanced {
+  margin: 28px 0 0;
+}
+
+.detailAdvanced details {
+  border: 0;
+  border-top: 1px solid var(--lk-hairline);
+  border-bottom: 1px solid var(--lk-hairline);
+  border-radius: 0;
+  background: none;
+}
+
+.detailAdvanced summary {
+  min-height: 48px;
+  padding: 0;
+  color: var(--lk-ink-2);
+  font: 600 14px/20px var(--lk-browse-font);
+}
+
+.detailAdvanced summary span {
+  color: var(--lk-ink-2);
+}
+
+.detailAdvanced details > div {
+  gap: 10px;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.detailAdvanced [aria-label] {
+  font: 500 13px/18px var(--lk-browse-font);
+}
+
+.detailAdvanced [aria-label] span {
+  color: var(--lk-ink-2);
+}
+
+.detailAdvanced [aria-label] > span:last-child {
+  color: var(--lk-ink);
+  font-weight: 650;
+}
+
+/* ── Search ─────────────────────────────────────────────────────────────── */
+
+/* Start Learn now: the primary, its count beside the words. */
+.stageButton {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 16px 0 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/1.2 var(--lk-browse-font);
+  letter-spacing: -0.005em;
+}
+
+.stageCount {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lk-on-primary) 16%, transparent);
+  font: 600 14px/18px var(--lk-browse-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.resultList {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.resultCard {
+  border-top: 1px solid var(--lk-hairline);
+}
+
+/* One row per word: the word and its gloss open it, Learn now at the end. */
+.resultHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.resultTrigger {
+  display: flex;
+  min-width: 0;
+  min-height: 64px;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--lk-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.resultCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resultTarget {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-browse-font);
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.resultTarget :global(.target-text) {
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.resultGloss {
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+.lockLine {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+}
+
+.lockLine :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.resultTrigger .groupChevron {
+  flex: none;
+  transition: transform var(--lk-dur-quick) var(--lk-ease-carry);
+}
+
+/* Learn now: a secondary button (§1.1 line-control edge); in Learn now it
+   is filled; unavailable, its edge is dashed and its words quiet. */
+.learnToggle {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 13px/18px var(--lk-browse-font);
+  white-space: nowrap;
+}
+
+.learnToggle:disabled {
+  border-style: dashed;
+  color: var(--lk-ink-2);
+  cursor: default;
+}
+
+.learnToggleActive {
+  border-color: var(--lk-primary);
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+}
+
+@media (hover: hover) {
+  .learnToggle:not(:disabled):not(.learnToggleActive):hover,
+  .locationButton:not(.locationButtonSelected):hover {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+}
+
+/* An opened word: where it is taught, then its card. */
+.preview {
+  padding: 0 0 16px;
+}
+
+.locationList {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.locationButton {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 14px/18px var(--lk-browse-font);
+  text-align: left;
+}
+
+/* The chosen lesson: an ink edge twice as strong (not colour alone). */
+.locationButtonSelected {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+}
+
+/* The word's card: the lake moment's card on the sheet (§1.1), one action. */
+.previewCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 16px 6px;
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  box-shadow: inset 0 0 0 1px var(--lk-hairline);
+}
+
+.previewCard > :last-child:not(a) {
+  margin-bottom: 10px;
+}
+
+.previewCard .previewTarget {
+  color: var(--lk-ink);
+  font: 650 26px/32px var(--lk-browse-font);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.previewGloss {
+  color: var(--lk-ink);
+  font: 500 17px/24px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+.locationMeta {
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+.previewGloss + .locationMeta {
+  margin-top: 6px;
+}
+
+.learnUnavailableNote {
+  margin: 0 0 12px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-browse-font);
+}
+
+/* Forms, as the learn card lists them: the label, then the word. */
+.forms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 8px 0 2px;
+}
+
+.form {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.formLabel {
+  color: var(--lk-ink-2);
+  font: 500 12.5px/18px var(--lk-browse-font);
+}
+
+.formValue {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 650 16px/22px var(--lk-browse-font);
+  overflow-wrap: anywhere;
+}
+
+.formValue :global(.target-text) {
+  line-height: inherit;
+}
+
+.also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 4px;
+}
+
+.alsoLabel {
+  color: var(--lk-ink-2);
+  font: 700 11px/16px var(--lk-browse-font);
+  letter-spacing: 0.08em;
+}
+
+.alsoValue {
+  color: var(--lk-ink);
+  font: 650 15px/20px var(--lk-browse-font);
+}
+
+.groupError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  color: var(--lk-ink);
+  font: 500 14px/20px var(--lk-browse-font);
+}
+
+.removeAction {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lk-lake-ink);
+  font: 650 14px/18px var(--lk-browse-font);
+}
+
+/* §4: with reduced motion nothing moves; a group opens at once either way. */
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ── From 1024 px: the content column is up to 720 px (look-storybook.css,
+   --content-max), beside the rail. ─────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .page {
+    padding-inline: max(32px, calc((100% - var(--content-max)) / 2));
+  }
+}

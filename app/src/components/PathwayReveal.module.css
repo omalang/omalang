@@ -1,0 +1,147 @@
+/* Unlock cascade reveal on the design-system v2 tokens: the lifted object of
+   its screen (surface-2, elevation 3, lantern light), rising in with the
+   unlock-rise keyframe, one amber light sweep across a frontier unlock.
+   Transform and opacity only; nothing moves under reduced motion. */
+.card {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--lantern) no-repeat center top / 100% 80%, var(--surface-2);
+  box-shadow: var(--elev-3);
+  color: var(--ink);
+  animation: unlock-rise var(--dur-slow) var(--ease-arrive) both;
+}
+
+/* The last beat of the completion screen: after the title, the count and the
+   next step (those end at about 320 ms). */
+.completion {
+  width: 100%;
+  margin: 8px 0 0;
+  text-align: left;
+  animation-delay: 480ms;
+}
+
+/* One sweep of amber light across a new pathway, after the card lands. */
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--forest-amber) 22%, transparent), transparent 70%);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-110%);
+  animation: light-sweep var(--dur-cinematic) var(--ease-arrive) 520ms both;
+}
+
+.completion.hero::after {
+  animation-delay: 900ms;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  animation: unlock-rise var(--dur-slow) var(--ease-arrive) both;
+  animation-delay: calc(200ms + var(--i, 0) * var(--stagger));
+}
+
+.completion .item {
+  animation-delay: calc(680ms + var(--i, 0) * var(--stagger));
+}
+
+.burst {
+  color: var(--ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.more {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 0 16px;
+  font-size: var(--text-caption);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--forest-green);
+  box-shadow: var(--shadow-primary);
+  color: var(--forest-on);
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--line-strong);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid var(--forest-amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .item,
+  .hero::after {
+    animation: none;
+  }
+
+  .hero::after {
+    display: none;
+  }
+}
+
+/* Local copies of the global motion keyframes: CSS Modules scope animation
+   names to this module (see moduleKeyframes.test.ts). */
+@keyframes unlock-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+@keyframes light-sweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}

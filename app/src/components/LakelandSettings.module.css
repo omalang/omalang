@@ -1,0 +1,1348 @@
+/* Shared Lakeland layout and controls for Settings and account screens. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandSettings");
+
+/* ── The page ────────────────────────────────────────────────────────────── */
+
+.page {
+  --lk-settings-font: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --lk-danger: var(--color-grade-again);
+
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--lk-settings-font);
+  line-height: 1.4;
+}
+
+/* A page behind Settings: the surface, as a pathway's screen. */
+.surface {
+  background: var(--lk-canvas);
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* The whole screen takes the ground, overscroll included; no film grain. */
+:global(html[data-next-build]) :global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+:global(html[data-next-build]) :global(body):has(.surface) {
+  background: var(--lk-canvas);
+}
+
+/* The phone margin is 24 px; wider screens keep a phone-width column. */
+.column {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 16px 24px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* Focus is the blue ring (§1.1 --focus: 2 px, 2 px off), never amber. A
+   heading or region focused by script keeps no ring, as everywhere. */
+.page :is(a, button, input, select, textarea, summary, [role="button"]):focus-visible,
+:global(html[data-next-build]):has(.page) :global(.skip-link:focus-visible) {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+.page :is(a, button, summary):not(:disabled) {
+  cursor: pointer;
+}
+
+/* ── The heading ─────────────────────────────────────────────────────────── */
+
+/* Back: the chevron alone (its label is the link's name), or with a word
+   where the page has one ("Settings"). A 44 px target; the chevron starts on
+   the gutter, as the trail's way back does. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 4px -8px;
+  padding: 0 8px;
+  border-radius: 12px;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--lk-settings-font);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--lk-ink);
+}
+
+.back svg,
+.chevron {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+  letter-spacing: 0.01em;
+}
+
+.title {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 750 28px/34px var(--lk-settings-font);
+  letter-spacing: -0.028em;
+  overflow-wrap: normal;
+}
+
+.eyebrow + .title {
+  margin-top: 4px;
+}
+
+/* A line under the title, and quiet page states (loading, empty). */
+.lead {
+  margin: 4px 0 0;
+  max-width: 38em;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-settings-font);
+}
+
+.lead + .lead {
+  margin-top: 12px;
+}
+
+/* A lead that opens the page's content, after its heading block. */
+.lead.leadGap {
+  margin-top: 20px;
+}
+
+/* ── Sections and rows ───────────────────────────────────────────────────── */
+
+.section {
+  margin-top: 32px;
+  /* A link to a section (/settings#study-preferences) lands below the
+     sticky header, not under it. */
+  scroll-margin-top: calc(var(--app-navigation-height, 56px) + 16px);
+}
+
+/* The trail's section title (§2: 20 / 26, 700). */
+.sectionTitle {
+  margin: 0 0 6px;
+  color: var(--lk-ink);
+  font: 700 20px/26px var(--lk-settings-font);
+  letter-spacing: -0.02em;
+}
+
+/* A small heading over a list (the lake moment's "What opened"). */
+.smallTitle {
+  margin: 0 0 8px;
+  color: var(--lk-ink-2);
+  font: 650 13px/18px var(--lk-settings-font);
+  letter-spacing: 0.01em;
+}
+
+/* A group of settings: Home v3's quiet rows, hairlines between, none round. */
+.group {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--lk-hairline);
+  list-style: none;
+}
+
+.setting {
+  display: block;
+  min-width: 0;
+  padding: 4px 0;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+/* A label and its control on one line, 52 px with the row's padding. */
+.settingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 44px;
+}
+
+/* A label over its control: the pickers and choices. */
+.stacked {
+  padding: 12px 0 14px;
+}
+
+.stacked > .label,
+.stacked > .settingRow {
+  margin-bottom: 10px;
+}
+
+.label {
+  display: block;
+  min-width: 0;
+  color: var(--lk-ink);
+  font: 600 15px/20px var(--lk-settings-font);
+}
+
+/* The label takes the row's room; its value or control keeps its own. */
+.settingRow > .label {
+  flex: 1 1 8rem;
+}
+
+.value {
+  min-width: 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/20px var(--lk-settings-font);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Identifiers: the device and the build, on the label's line; one that does
+   not fit is cut short with an ellipsis, as today. */
+.settingRow:has(> .code) {
+  flex-wrap: nowrap;
+}
+
+.settingRow:has(> .code) > .label {
+  flex: 0 0 auto;
+}
+
+.code {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upper {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* An identifier kept on one line: "acc5386 · 28 Sep 2026". */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* What a setting does, under it (§2 meta, 13 / 18). */
+.note {
+  margin: 0 0 10px;
+  max-width: 36em;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+.stacked > .note {
+  margin: 10px 0 0;
+}
+
+.settingRow + .note {
+  margin-top: -2px;
+}
+
+/* Directly under its label, when the label heads a block (a reset). */
+.stacked > .noteAfterLabel,
+.setAside > .noteAfterLabel {
+  margin-top: 4px;
+}
+
+/* A row that opens a page: the label, its value and a chevron. */
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  border-radius: 8px;
+}
+
+@media (hover: hover) {
+  .link:hover .label {
+    text-decoration: underline;
+    text-decoration-color: var(--lk-line-control);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--lk-ink-2);
+}
+
+/* A row with no chevron (its value already ends in an arrow). */
+.linkPlain {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* ── A switch ────────────────────────────────────────────────────────────── */
+/* Off: a 1.5 px --lk-line-control track (≥ 3:1) and an --lk-ink-2 knob at the
+   start; on: the primary's fill and the knob at the end. The knob's place
+   says the state as well as its colour. */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 52px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.switch > span:first-child {
+  width: 52px;
+  height: 32px;
+  border: 1.5px solid var(--lk-line-control);
+  border-radius: 16px;
+  background: transparent;
+}
+
+.switch > span:last-child {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--lk-ink-2);
+  transition: transform var(--lk-dur-quick) var(--lk-ease-carry);
+}
+
+.switch[aria-checked="true"] > span:first-child {
+  border-color: var(--lk-primary);
+  background: var(--lk-primary);
+}
+
+.switch[aria-checked="true"] > span:last-child {
+  background: var(--lk-on-primary);
+  transform: translateX(20px);
+}
+
+/* The ring goes round the track, not the 44 px target. */
+.page .switch:focus-visible {
+  outline: none;
+}
+
+.page .switch:focus-visible > span:first-child {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── Desired retention ───────────────────────────────────────────────────── */
+
+.rangeHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rangeValue {
+  color: var(--lk-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A 6 px track in --lk-line-control, filled in the primary up to the value
+   (--lk-range, set by the page), and a 24 px primary knob. */
+.range {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--lk-primary) 0 var(--lk-range, 50%), var(--lk-line-control) var(--lk-range, 50%) 100%);
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--lk-primary) 0 var(--lk-range, 50%), var(--lk-line-control) var(--lk-range, 50%) 100%);
+}
+
+.range::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 3px solid var(--lk-canvas);
+  border-radius: 50%;
+  background: var(--lk-primary);
+  box-shadow: 0 0 0 1px var(--lk-primary);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--lk-canvas);
+  border-radius: 50%;
+  background: var(--lk-primary);
+  box-shadow: 0 0 0 1px var(--lk-primary);
+}
+
+.page .range:focus-visible {
+  outline-offset: 0;
+  border-radius: 8px;
+}
+
+.rangeScale {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Choices: one of several, each with what it does (Already knew) ─────── */
+/* §3 choice: 58 px, a --lk-line-control edge, 14 px round; the chosen one is
+   edged in ink, its radio filled. */
+
+.choices {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: inherit;
+  text-align: left;
+}
+
+/* The chosen one: a 1.5 px ink ring on the sheet's white, as the segments. */
+.choice[aria-checked="true"],
+.choice[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  background: var(--lk-sheet);
+  box-shadow: inset 0 0 0 0.5px var(--lk-ink);
+}
+
+@media (hover: hover) {
+  .choice:hover:not([aria-checked="true"], [aria-pressed="true"]) {
+    background: color-mix(in srgb, var(--lk-ink) 5%, transparent);
+  }
+}
+
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--lk-line-control);
+  border-radius: 50%;
+}
+
+.choice[aria-checked="true"] .radio {
+  border-color: var(--lk-ink);
+  background: radial-gradient(circle, var(--lk-ink) 0 4.5px, transparent 5px);
+}
+
+.choiceText {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choiceLabel {
+  color: var(--lk-ink);
+  font: 600 15px/20px var(--lk-settings-font);
+}
+
+.choiceNote {
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+/* ── Actions ─────────────────────────────────────────────────────────────── */
+
+/* A quiet action in lake-blue text (the trail's "Try again", Home's rows). */
+.textAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--lk-lake-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+  text-align: left;
+  text-decoration: none;
+}
+
+.textAction:disabled {
+  color: var(--lk-ink-2);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .textAction:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* A secondary button (§1.1 --line-control edge), sized to its words. */
+.secondary,
+.danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 15px/20px var(--lk-settings-font);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+/* A destructive one: the danger colour, edge and words. */
+.danger {
+  border-color: var(--lk-danger);
+  color: var(--lk-danger);
+}
+
+.secondary:disabled,
+.danger:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  .secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+
+  .danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--lk-danger) 8%, transparent);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stacked > .danger,
+.stacked > .secondary {
+  margin-top: 12px;
+}
+
+/* ── Device: sync ────────────────────────────────────────────────────────── */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lk-ink-2);
+  font: 500 15px/20px var(--lk-settings-font);
+}
+
+.status::before {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.statusBusy {
+  color: var(--lk-lake-ink);
+}
+
+.statusError {
+  color: var(--lk-danger);
+}
+
+.syncNotice {
+  margin: 0 0 10px;
+  color: var(--lk-ink);
+  font: 650 13px/18px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+.syncError {
+  margin: 0 0 10px;
+  color: var(--lk-danger);
+  font: 600 13px/18px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+/* The sync backend's own words (SyncBackendDetails), set as a value; its
+   utility classes sit in a lower cascade layer than this module. */
+.syncValue,
+.syncValue * {
+  color: var(--lk-ink-2);
+  font: 500 15px/20px var(--lk-settings-font);
+  text-align: right;
+}
+
+/* Events the server set aside. */
+.setAside {
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.setAsideList {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lk-ink);
+  font: 500 13px/18px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+.setAsideList b {
+  font-weight: 650;
+}
+
+.setAsideList span {
+  color: var(--lk-ink-2);
+}
+
+/* ── Take a break (ModalitySuspensionControl, shared with the sessions) ──── */
+/* Its row reads as one of the settings: the words, then the action in
+   lake-blue text. */
+
+.break {
+  border-top: 1px solid var(--lk-hairline);
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.break:empty {
+  display: none;
+}
+
+.break > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 4px 0;
+  border-radius: 0;
+  background: none;
+}
+
+.break > div + div {
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.break > div > span {
+  flex: 1 1 12rem;
+  color: var(--lk-ink);
+  font: 500 15px/22px var(--lk-settings-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.break button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-lake-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+}
+
+/* ── Fine print: the affiliation notice, the licences ───────────────────── */
+
+.fine {
+  margin-top: 28px;
+}
+
+.fine p {
+  margin: 0;
+  max-width: 38em;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+.aboutTitle {
+  display: block;
+  margin: 0;
+  color: var(--lk-ink);
+  font: 600 15px/20px var(--lk-settings-font);
+}
+
+.aboutText {
+  margin: 4px 0 0;
+  max-width: 38em;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 4px 0 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--lk-lake-ink);
+  font: 650 14px/18px var(--lk-settings-font);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ── Testing (the owner's) ───────────────────────────────────────────────── */
+
+.testing {
+  margin-top: 40px;
+}
+
+.testingHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.testingDate {
+  display: block;
+  margin-top: 2px;
+  color: var(--lk-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+}
+
+.offset {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  color: var(--lk-ink);
+  font: 650 13px/18px var(--lk-settings-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── A confirmation (type RESET): a sheet above the page ─────────────────── */
+/* A native modal <dialog> (ResetConfirmDialog): the page behind is inert under
+   its ::backdrop. §1.1 --sheet with the toast's shadow; 22 px top corners,
+   rising from the bottom on a phone (§4 --dur-sheet, --ease-sheet); centred,
+   and round all over, on a wider screen. Reduced motion: it is simply there. */
+
+.dialog {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc(100dvh - 16px);
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+  color: var(--lk-ink);
+  font-family: var(--lk-settings-font);
+  animation: lk-settings-sheet-in var(--lk-dur-sheet) var(--lk-ease-sheet) both;
+}
+
+/* Closed, it is not drawn (the display above would otherwise show it). */
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+@media (min-width: 640px) {
+  .dialog {
+    inset: 0;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding-bottom: 24px;
+    border-radius: 22px;
+  }
+}
+
+@keyframes lk-settings-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.dialogTitle {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 700 20px/26px var(--lk-settings-font);
+  letter-spacing: -0.02em;
+}
+
+.dialogText {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+.dialogWord {
+  color: var(--lk-ink);
+  font-weight: 750;
+}
+
+/* The danger colour is 4.1:1 as text on the dark sheet, so the words are in
+   ink and the danger colour is the bar beside them (≥ 3:1 as a mark). */
+.dialogError {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--lk-danger);
+  color: var(--lk-ink);
+  font: 600 14px/20px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+/* §3 field: 56 px, 14 px round, a --lk-line-control edge. */
+.dialogInput {
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-settings-font);
+  letter-spacing: 0.04em;
+}
+
+.dialogInput::placeholder {
+  color: var(--lk-ink-2);
+  opacity: 1;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* Side by side when both labels fit on one line each; otherwise each takes a
+   full line, in the same order. A label never breaks. */
+.dialogActions > button {
+  flex: 1 1 auto;
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+/* The destructive step: the wrong-action fill and its paired label (4.5:1 in
+   every appearance; LakelandSettings.confirmContrast.test.ts). */
+.dialogConfirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: var(--lk-ui-wrong-action);
+  color: var(--lk-ui-on-wrong-action);
+  font: 650 17px/20px var(--lk-settings-font);
+}
+
+.dialogConfirm:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* ── Account (signed in) ─────────────────────────────────────────────────── */
+
+.account {
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--lk-hairline);
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.accountHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.accountIdentity {
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.accountEmail {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+.accountUsername {
+  margin: 2px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+  overflow-wrap: anywhere;
+}
+
+.accountBadge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  color: var(--lk-ink-2);
+  font: 700 11px/16px var(--lk-settings-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Delete account: a quiet action in the danger colour. */
+.dangerText {
+  color: var(--lk-danger);
+}
+
+.account + .note {
+  margin-top: 10px;
+}
+
+.accountDeletePanel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.accountWarning {
+  margin: 0;
+  color: var(--lk-danger);
+  font: 650 15px/22px var(--lk-settings-font);
+}
+
+.accountLabel {
+  display: block;
+  margin-top: 10px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+.accountInput {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 17px/22px var(--lk-settings-font);
+}
+
+.accountConfirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--lk-ui-wrong-action);
+  color: var(--lk-ui-on-wrong-action);
+  font: 650 15px/20px var(--lk-settings-font);
+}
+
+.accountConfirm:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.accountError {
+  margin: 10px 0 0;
+  color: var(--lk-danger);
+  font: 600 13px/18px var(--lk-settings-font);
+}
+
+/* ── Language ────────────────────────────────────────────────────────────── */
+
+.options {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.optionName {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-settings-font);
+  letter-spacing: -0.01em;
+}
+
+/* The language's code, and a check on the current one. */
+.optionCode {
+  flex: none;
+  color: var(--lk-ink-2);
+  font: 650 13px/18px var(--lk-settings-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.optionCheck {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Word lists: known words, reports ────────────────────────────────────── */
+
+.list {
+  margin: 20px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--lk-hairline);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 52px;
+  padding: 4px 0;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+/* A word in the language: the lake moment's list word (650, 17 / 22). */
+.word {
+  min-width: 0;
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-settings-font);
+  letter-spacing: -0.012em;
+}
+
+/* ── Known issues ────────────────────────────────────────────────────────── */
+
+.listSection {
+  margin-top: 28px;
+}
+
+.smallTitle + .list {
+  margin-top: 0;
+}
+
+.issue {
+  display: block;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.issueHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.issueTitle {
+  min-width: 0;
+  color: var(--lk-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+}
+
+.issueDetail {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 14px/20px var(--lk-settings-font);
+}
+
+/* A state, in words, in a hairline pill. */
+.chip {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  color: var(--lk-ink-2);
+  font: 650 12px/16px var(--lk-settings-font);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Something failed to load (Home's notice: a hairline box). */
+.alert {
+  margin: 20px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  color: var(--lk-ink);
+  font: 500 14px/20px var(--lk-settings-font);
+}
+
+/* ── Reported errors ─────────────────────────────────────────────────────── */
+
+.ownerTools {
+  margin-top: 24px;
+}
+
+.ownerTools .link {
+  min-height: 60px;
+}
+
+.ownerNote {
+  display: block;
+  margin-top: 2px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+.state {
+  margin-top: 24px;
+}
+
+.stateTitle {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 650 15px/20px var(--lk-settings-font);
+}
+
+.stateText {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--lk-settings-font);
+}
+
+.report {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.reportTop,
+.reportMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.reportSubject {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.gloss {
+  color: var(--lk-ink-2);
+  font: 500 15px/20px var(--lk-settings-font);
+}
+
+.reportKind {
+  min-width: 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+.kindLabel {
+  color: var(--lk-ink);
+  font-weight: 650;
+}
+
+.reportDate {
+  flex: none;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Its 44 px target overhangs the line above, so the row stays tight. */
+.report .textAction {
+  justify-self: start;
+  margin: -8px 0 -4px;
+}
+
+/* Hiding: in force, in ink; resolved or sent: done, in lake-blue (progress);
+   retracted or gone: quiet. The word says which. */
+.chipHiding {
+  border-color: var(--lk-ink-2);
+  color: var(--lk-ink);
+}
+
+.chipDone {
+  border-color: var(--lk-lake);
+  color: var(--lk-lake-ink);
+}
+
+.fineNote {
+  margin: 16px 0 0;
+  max-width: 38em;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--lk-settings-font);
+}
+
+/* ── Sources and credits ─────────────────────────────────────────────────── */
+
+.source {
+  display: block;
+  padding: 14px 0 6px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.sourceName {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 650 17px/22px var(--lk-settings-font);
+  letter-spacing: -0.01em;
+}
+
+.sourceText {
+  margin: 4px 0 0;
+  max-width: 38em;
+  color: var(--lk-ink-2);
+  font: 500 14px/20px var(--lk-settings-font);
+}
+
+.sourceCredit {
+  margin: 8px 0 0;
+  max-width: 38em;
+  color: var(--lk-ink);
+  font: 600 14px/20px var(--lk-settings-font);
+}
+
+/* ── Reduced motion: everything instant ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after,
+  .dialog {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Look families: the Settings page (design canvas) ─────────────────────
+   Section titles are small capital labels over their rows. */
+:global(html[data-look-family]) .page[data-lk-screen="settings"] .title {
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .page[data-lk-screen="settings"] .sectionTitle {
+  margin-bottom: 4px;
+  color: var(--lk-ink-2);
+  font: 800 0.8125rem/1rem var(--lk-settings-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:global(html[data-look-family]) .page[data-lk-screen="settings"] .label {
+  font-weight: 700;
+}
+
+/* ── From 1024 px: the content column is up to 720 px (look-storybook.css,
+   --content-max), beside the rail. ─────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .page .column {
+    max-width: calc(var(--content-max) + 48px);
+  }
+}

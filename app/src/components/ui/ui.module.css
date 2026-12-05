@@ -1,0 +1,72 @@
+/* Shared primitives on the design-system v2 tokens (design pass). New and
+   migrated surfaces use these instead of per-module copies. */
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0 16px;
+  font-size: var(--text-caption);
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--dur-quick) var(--ease-standard), border-color var(--dur-quick) var(--ease-standard), transform var(--dur-quick) var(--ease-standard);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--forest-green);
+  box-shadow: var(--shadow-primary);
+  color: var(--forest-on);
+}
+
+.secondary {
+  border-color: var(--line);
+  background: var(--surface-1);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--line-strong);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.quiet:hover {
+  background: var(--surface-1);
+  color: var(--ink);
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  color: var(--ink);
+}
+
+.level1 { box-shadow: var(--elev-1); }
+.level2 { background: var(--surface-2); box-shadow: var(--elev-2); }
+.level3 { background: var(--surface-2); box-shadow: var(--elev-3); }
+
+.eyebrow {
+  margin: 0;
+  color: var(--forest-green);
+  font-size: var(--text-micro);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

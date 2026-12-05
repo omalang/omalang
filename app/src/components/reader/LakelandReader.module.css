@@ -1,0 +1,1781 @@
+/* Lakeland styles for the Reader hub, contents, reading view, word sheet and reading settings. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?LakelandReader");
+
+/* ── Screens ──────────────────────────────────────────────────────────────── */
+
+.screen {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.screen *,
+.screen *::before,
+.screen *::after {
+  box-sizing: border-box;
+}
+
+.canvas {
+  background: var(--lk-canvas);
+}
+
+/* The whole window is the screen's ground, overscroll included; no grain. */
+:global(html[data-next-build] body):has(.screen) {
+  background: var(--lk-canvas);
+}
+
+:global(html[data-next-build] body):has(.canvas) {
+  background: var(--lk-canvas);
+}
+
+.column {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 16px 24px 40px;
+}
+
+/*
+ * Focus is the blue ring, never amber. A
+ * heading or region focused by script keeps none, as everywhere.
+ */
+.screen :focus-visible:not([tabindex="-1"]),
+.sheet :focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── Type ──────────────────────────────────────────────────── */
+
+.title {
+  margin: 0;
+  font: 750 28px/34px var(--font-manrope), sans-serif;
+  letter-spacing: -0.028em;
+  overflow-wrap: anywhere;
+}
+
+/* "Reader title": the text's own name, in the reading face. */
+.readerTitle {
+  margin: 4px 0 0;
+  font-family: var(--font-reader-text), Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Labels written in capitals for today's look read in sentence case here,
+   as round 4's eyebrows and section titles do; the words are the same. */
+.caps {
+  text-transform: lowercase;
+}
+
+.caps::first-letter {
+  text-transform: uppercase;
+}
+
+.small {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.sectionTitle {
+  margin: 36px 0 8px;
+  font: 700 20px/26px var(--font-manrope), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ── Controls ─────── */
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/22px var(--font-manrope), sans-serif;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    filter: brightness(1.06);
+  }
+
+  .secondary:hover,
+  .chip:hover,
+  .iconButton:hover {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+}
+
+/* A lake-blue text action, a 44 px target on its 18 px line. */
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--lk-lake-ink);
+  font: 650 14px/18px var(--font-manrope), sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.textButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The way back: the pathway screen's "‹ Trail", in ink-2. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin: 0 0 8px -8px;
+  padding: 0 8px 0 2px;
+  border-radius: 8px;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--lk-ink);
+}
+
+.back svg,
+.navLink svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* A choice that stays chosen (a filter, a setting): the line-control edge;
+   chosen, an ink edge, a tint and a check, so it never rests on colour. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink-2);
+  font: 600 14px/18px var(--font-manrope), sans-serif;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+  color: var(--lk-ink);
+}
+
+.chipCheck {
+  width: 16px;
+  height: 16px;
+  margin-left: -2px;
+  flex: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.iconButton {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.iconButton svg {
+  width: 22px;
+  height: 22px;
+}
+
+.iconButton:hover {
+  color: var(--lk-ink);
+}
+
+/* A notice: a hairline box, plain words (Home's). */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  color: var(--lk-ink);
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+}
+
+.notice svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex: none;
+  color: var(--lk-ink-2);
+}
+
+.status {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+}
+
+/* Reader list rows. */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.rows > li {
+  border-top: 1px solid var(--lk-hairline);
+}
+
+/* A place in the Reader: its glyph, its name (and a note), a chevron. */
+.linkRow {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 0;
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.linkRow:focus-visible {
+  border-radius: 8px;
+}
+
+.rowGlyph {
+  display: flex;
+  align-items: center;
+  color: var(--lk-ink-2);
+}
+
+.rowGlyph svg {
+  width: 22px;
+  height: 22px;
+}
+
+.rowName {
+  min-width: 0;
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+}
+
+.rowNote {
+  display: block;
+  margin-top: 2px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+.rowTag {
+  color: var(--lk-ink-2);
+  font: 700 12px/16px var(--font-manrope), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chevron {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--lk-ink-2);
+}
+
+/* ── The hub: the shelf of texts ─────────────────────────────────────────── */
+
+.shelf {
+  margin-top: 20px;
+}
+
+/* Import and the texts on this device: places in the Reader, as rows. */
+.places {
+  margin-top: 24px;
+}
+
+.sectionTitle + .places {
+  margin-top: 0;
+}
+
+/* One text, one link: its title's link covers the row; the way back into it
+   sits above that link. */
+.text {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  column-gap: 12px;
+  align-items: start;
+  padding: 14px 0;
+}
+
+.textTitle {
+  grid-column: 1;
+  margin: 0;
+  font: 650 17px/22px var(--font-manrope), sans-serif;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.textLink {
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.textLink::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  content: "";
+}
+
+.screen .textLink:focus-visible {
+  outline: none;
+}
+
+.textLink:focus-visible::after {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .text:hover .textLink {
+    text-decoration: underline;
+    text-decoration-color: var(--lk-line-control);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+}
+
+.text > .chevron {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 3px;
+}
+
+.textMeta {
+  grid-column: 1;
+  margin: 2px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.textSource {
+  grid-column: 1;
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: var(--lk-ink-2);
+  font: 500 12px/16px var(--font-manrope), sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.textReturn {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  justify-self: start;
+  margin: 2px 0 -10px;
+}
+
+/* The way back's line, held while its section is confirmed. */
+.textReturnHeld {
+  display: block;
+  height: 44px;
+}
+
+.empty {
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--lk-line-control);
+  border-radius: 14px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font: 650 15px/20px var(--font-manrope), sans-serif;
+}
+
+.empty .small {
+  margin-top: 2px;
+}
+
+/* ── A text's contents (a page, like a pathway's) ─────────────────────────── */
+
+.contentsMeta {
+  margin: 6px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.credit {
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.credit + .credit {
+  margin-top: 2px;
+}
+
+.resume {
+  margin-top: 20px;
+}
+
+.resume .small {
+  margin-top: 8px;
+}
+
+.sections {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.sections > li {
+  border-top: 1px solid var(--lk-hairline);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 61px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 0;
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.section:focus-visible {
+  border-radius: 8px;
+}
+
+.sectionNumber {
+  color: var(--lk-ink-2);
+  font: 600 13px/18px var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.sectionName {
+  display: block;
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .section:hover .sectionName {
+    text-decoration: underline;
+    text-decoration-color: var(--lk-line-control);
+    text-underline-offset: 4px;
+  }
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The last opened section: the screen's one "you are here" point. */
+.current .sectionNumber {
+  color: var(--lk-ink);
+  font-weight: 750;
+}
+
+.here {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lk-ink);
+  font-weight: 650;
+}
+
+.herePoint {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lk-lantern-point);
+  box-shadow: 0 0 0 3px var(--lk-lantern-halo);
+}
+
+/* ── The reading page: the reader's own page, the chrome in role tokens ─── */
+
+/* The window takes the page colour the screen publishes (usePageGround). */
+:global(html[data-next-build] body):has(.reading) {
+  background: var(--lk-page-ground, var(--lk-canvas));
+}
+
+.reading {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.reading *,
+.reading *::before,
+.reading *::after {
+  box-sizing: border-box;
+}
+
+.reading :focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+.readingColumn {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+}
+
+.readerNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin: 0 0 12px -8px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  text-decoration: none;
+}
+
+.navLink:first-child {
+  padding-left: 2px;
+}
+
+.navLink:hover {
+  color: var(--lk-ink);
+}
+
+.unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  color: var(--lk-ink);
+  font: 600 13px/18px var(--font-manrope), sans-serif;
+}
+
+.unsaved svg {
+  width: 15px;
+  height: 15px;
+}
+
+.docLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -4px 0 -8px;
+  color: var(--lk-ink);
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.readingMeta {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+/* Source and licence, and what is recorded: quiet, below a hairline. */
+.aside {
+  margin-top: 12px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  width: fit-content;
+  border-radius: 8px;
+  color: var(--lk-ink);
+  font: 600 14px/20px var(--font-manrope), sans-serif;
+  list-style: none;
+  cursor: pointer;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--lk-ink-2);
+  transition: transform var(--lk-dur-quick) var(--lk-ease-carry);
+}
+
+.disclosure[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.disclosure > p {
+  margin: 0 0 8px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.disclosure > p + p {
+  margin-top: -4px;
+}
+
+.recorded {
+  padding: 12px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+.disclosure + .recorded {
+  padding-top: 0;
+}
+
+.recorded p {
+  margin: 0;
+}
+
+.aside > .small {
+  padding: 12px 0 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tools .secondary {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.tools .secondary[aria-pressed="true"],
+.tools .secondary[aria-expanded="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+}
+
+.aa {
+  font: 650 15px/1 var(--font-reader-text), Georgia, serif;
+}
+
+.prose {
+  margin-top: 20px;
+}
+
+/* The passage's keyboard guidance (kept as the reader wrote it). */
+.instruction {
+  max-width: 42rem;
+  margin: 0 0 8px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+/*
+ * A looked-up word: the lake-fill tint of §1.2 and a 2 px lake
+ * underline, over any highlight while its sheet is open. Only paint: the
+ * tint's spread is a shadow, so no word moves.
+ */
+.lookedUp {
+  border-radius: 4px;
+  background-color: var(--lk-lake-fill);
+  box-shadow: 0 0 0 3px var(--lk-lake-fill);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--lk-lake);
+  text-decoration-thickness: 2px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 4px;
+}
+
+/* The end of a section: where it came from and where it goes, named. */
+.end {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.endNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.endLink {
+  display: flex;
+  flex-direction: column;
+  min-height: 44px;
+  padding: 8px 0;
+  border-radius: 8px;
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.endLink:last-child,
+.endNav > :last-child {
+  text-align: right;
+}
+
+.endLink .eyebrow {
+  display: block;
+}
+
+.endLabel {
+  margin-top: 2px;
+  color: var(--lk-lake-ink);
+  font: 650 15px/20px var(--font-manrope), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .endLink:hover .endLabel {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.endQuiet {
+  padding: 8px 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+.endBack {
+  margin-top: 8px;
+}
+
+.endNote {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+/* A section that could not open: on the surface, like the Reader's pages. */
+.readingState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 24px;
+}
+
+.readingState .status {
+  color: var(--lk-ink);
+}
+
+.readingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 12px;
+}
+
+.readingActions .primary {
+  width: auto;
+  min-width: 160px;
+}
+
+/* ── The knowledge colours' key (HighlightLegend) ─────────────────────────── */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 12.5px/18px var(--font-manrope), sans-serif;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.swatchKnown {
+  border: 1px solid var(--lk-line-control);
+}
+
+.swatchUntaught {
+  height: 8px;
+  border-bottom: 2px dotted var(--lk-ink-2);
+  border-radius: 0;
+}
+
+/* ── Sheets: the word lookup and the reading settings ─── */
+
+.sheet {
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.sheet *,
+.sheet *::before,
+.sheet *::after {
+  box-sizing: border-box;
+}
+
+/* A sheet from the bottom on a phone, above the tab bar; a card below the
+   header on a wider screen. */
+.wordSheet,
+.settingsSheet {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: var(--app-tabbar-height, 0px);
+  left: 0;
+  max-height: calc(100dvh - var(--app-navigation-height, 56px) - var(--app-tabbar-height, 0px) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 22px 22px 0 0;
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+  padding: 8px 24px 20px;
+}
+
+.settingsSheet {
+  z-index: 30;
+}
+
+/* Opens in --lk-dur-sheet; switching words inside an open sheet moves nothing. */
+.sheetEnter {
+  animation: lk-sheet-in var(--lk-dur-sheet) var(--lk-ease-sheet) both;
+}
+
+@keyframes lk-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetEnter {
+    animation: none;
+  }
+
+  .disclosure > summary svg {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .wordSheet,
+  .settingsSheet {
+    top: calc(var(--app-navigation-height, 56px) + 16px);
+    right: max(16px, calc((100vw - 768px) / 2 + 16px));
+    bottom: auto;
+    left: auto;
+    width: 320px;
+    max-height: calc(100dvh - var(--app-navigation-height, 56px) - 32px);
+    border-radius: 22px;
+    padding: 16px 20px 20px;
+  }
+
+  .handle {
+    display: none;
+  }
+}
+
+.handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--lk-ink) 18%, transparent);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-right: -12px;
+}
+
+.sheetHeadActions {
+  display: flex;
+  align-items: center;
+}
+
+.closeText {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-ink-2);
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+  cursor: pointer;
+}
+
+.closeText:hover {
+  color: var(--lk-ink);
+}
+
+.flag {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.flag:hover {
+  color: var(--lk-ink);
+}
+
+.flag svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The word looked up, as the lesson's word is set (Manrope), smaller. */
+.word {
+  margin: 2px 0 0;
+  font: 650 28px/34px var(--font-manrope), sans-serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.headword {
+  margin: 2px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+.meaningBlock {
+  margin-top: 10px;
+}
+
+.meaning {
+  margin: 0;
+  font: 500 18px/26px var(--font-manrope), sans-serif;
+  letter-spacing: -0.006em;
+  overflow-wrap: anywhere;
+}
+
+.meaningNone {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lk-ink);
+  font: 600 14px/20px var(--font-manrope), sans-serif;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.ask {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 14px/18px var(--font-manrope), sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+}
+
+/* An undecided compound part: a dashed edge says "choose". */
+.choicePart {
+  border-style: dashed;
+}
+
+.choiceGloss {
+  color: var(--lk-ink-2);
+  font-weight: 500;
+}
+
+.number {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lk-ink) 9%, transparent);
+  color: var(--lk-ink);
+  font: 700 11px/1 var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+}
+
+.part {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.partPlus {
+  color: var(--lk-ink-2);
+}
+
+/* A settled part of a compound: the lake-fill tint of a looked-up word. */
+.partSettled {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--lk-lake-fill);
+}
+
+.partLemma {
+  font-weight: 650;
+}
+
+.partGloss {
+  color: var(--lk-ink-2);
+}
+
+.note {
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+}
+
+.knowledge {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.knowledgeTitle {
+  font: 650 14px/20px var(--font-manrope), sans-serif;
+}
+
+/* The ladder, one row in climbing order: each rung wears the colour it gives
+   the word (the reader's own knowledge colours), its keyboard number above
+   its name; the word's rung has an ink edge and a check. */
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.rung {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 4px;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--lk-ink);
+  font: 650 13px/16px var(--font-manrope), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The number (and the check when chosen) on one line, the name on the next,
+   so choosing a rung changes nothing's size. */
+.rungName {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+.rung[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+}
+
+.rungCheck {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.partCard {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+}
+
+.partCard p {
+  margin: 0;
+}
+
+.partCard .secondary {
+  margin-top: 8px;
+}
+
+.formDisclosure {
+  margin-top: 12px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.formDisclosure > summary {
+  color: var(--lk-ink-2);
+}
+
+.morphology {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+}
+
+.occurrence {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ── The reading settings ─────────────────────────────────────────────────── */
+
+.settingsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -12px 4px 0;
+}
+
+.settingsTitle {
+  font: 650 17px/22px var(--font-manrope), sans-serif;
+  letter-spacing: -0.005em;
+}
+
+.settingLabel {
+  margin-top: 14px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.sizeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.sizeSmall,
+.sizeLarge {
+  color: var(--lk-ink-2);
+  font: 650 13px/1 var(--font-manrope), sans-serif;
+}
+
+.sizeLarge {
+  color: var(--lk-ink);
+  font-size: 20px;
+}
+
+.range {
+  min-width: 0;
+  min-height: 44px;
+  flex: 1;
+  accent-color: var(--lk-primary);
+  cursor: pointer;
+}
+
+.optionGrid {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.threeUp {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fourUp {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.option {
+  display: grid;
+  min-height: 52px;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.option[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+  color: var(--lk-ink);
+}
+
+.optionFace {
+  color: var(--lk-ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+.optionLabel {
+  font: 600 12px/16px var(--font-manrope), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* The page colours keep their own paint; the chosen one is ringed in ink and
+   checked in its own text colour. */
+.swatchOption {
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.swatchOption[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: 0 0 0 1px var(--lk-ink);
+}
+
+.swatchOption svg {
+  width: 18px;
+  height: 18px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.switchLabel {
+  flex: 1;
+  font: 600 15px/20px var(--font-manrope), sans-serif;
+}
+
+/* A 44 px target around a 44 x 24 track. */
+.switch {
+  position: relative;
+  width: 52px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.switch::before {
+  position: absolute;
+  top: 10px;
+  left: 4px;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--lk-ink) 22%, transparent);
+  content: "";
+}
+
+.switch::after {
+  position: absolute;
+  top: 13px;
+  left: 7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lk-sheet);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  content: "";
+  transition: transform var(--lk-dur-quick) var(--lk-ease-carry);
+}
+
+.switch[aria-checked="true"]::before {
+  background: var(--lk-primary);
+}
+
+.switch[aria-checked="true"]::after {
+  background: var(--lk-on-primary);
+  transform: translateX(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch::before,
+  .switch::after {
+    transition: none;
+  }
+}
+
+/* The reader's spoken/standard toggle: a secondary button whose pressed state shows. */
+.readerToggle {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.readerToggle[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+}
+
+/* ── Look families (app/appearance/look-*.css) ────────────────────────────
+   Appended rules only: canvas page 4 (StoryReader, StoryLookup) and page 5
+   (RetroReader, RetroLookup). Nothing above changes. */
+
+:global(html[data-look-family]) .title {
+  font-weight: 800;
+  letter-spacing: var(--c-tracking-title);
+}
+
+:global(html[data-look-family]) .legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:global(html[data-look-family]) .tools .secondary {
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* Highlights on: the amber tint and a full edge, not the edge alone. */
+:global(html[data-look-family]) .tools .secondary[aria-pressed="true"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--t-current);
+}
+
+/* The word whose sheet is open: the amber of "you are here". */
+:global(html[data-look-family]) .lookedUp {
+  background-color: var(--t-current);
+  color: var(--t-on-current);
+  text-decoration-line: none;
+}
+
+:global(html[data-look-family]) .word {
+  font-family: var(--font-target);
+  font-size: calc(40px * var(--font-target-k));
+  font-weight: var(--font-target-weight);
+  line-height: 48px;
+  letter-spacing: var(--font-target-tracking);
+}
+
+:global(html[data-look-family]) .meaning {
+  color: var(--c-meaning-ink);
+  font-family: var(--font-meaning);
+  font-size: calc(19px * var(--font-meaning-k));
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .knowledgeTitle {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .rung {
+  min-height: 64px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .rung .number {
+  background: var(--t-surface);
+}
+
+/* Storybook. */
+:global(html[data-look-family="storybook"]) .tools .secondary {
+  border-radius: 22px;
+}
+
+:global(html[data-look-family="storybook"]) .tools .secondary[aria-pressed="true"] {
+  border: 2px solid var(--lk-ink);
+  box-shadow: none;
+  background: var(--t-current-bg);
+}
+
+:global(html[data-look-family="storybook"]) .tools .secondary[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 1.5px var(--lk-ink);
+}
+
+:global(html[data-look-family="storybook"]) .swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+:global(html[data-look-family="storybook"]) .swatchUntaught {
+  height: 8px;
+  border-radius: 0;
+}
+
+:global(html[data-look-family="storybook"]) .lookedUp {
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 3px var(--t-current),
+    0 0 0 5px var(--lk-ink);
+}
+
+:global(html[data-look-family="storybook"]) .wordSheet,
+:global(html[data-look-family="storybook"]) .settingsSheet {
+  border-radius: var(--c-radius-card) var(--c-radius-card) 0 0;
+  background: var(--t-surface);
+  box-shadow: 0 -14px 40px -10px var(--c-shadow-tint);
+}
+
+:global(html[data-look-family="storybook"]) .handle {
+  width: 40px;
+  background: var(--lk-line-control);
+}
+
+:global(html[data-look-family="storybook"]) .closeText {
+  color: var(--lk-ink);
+  font-weight: 800;
+}
+
+:global(html[data-look-family="storybook"]) .ladder {
+  gap: 8px;
+}
+
+:global(html[data-look-family="storybook"]) .rung {
+  border-radius: var(--c-radius-control);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--lk-ink) 16%, transparent);
+}
+
+@media (min-width: 640px) {
+  :global(html[data-look-family="storybook"]) .wordSheet,
+  :global(html[data-look-family="storybook"]) .settingsSheet {
+    border-radius: var(--c-radius-card);
+  }
+}
+
+/* Retro. */
+:global(html[data-look-family="retro"]) .title {
+  font-size: 25px;
+  line-height: 32px;
+}
+
+:global(html[data-look-family="retro"]) .tools {
+  gap: 10px;
+}
+
+:global(html[data-look-family="retro"]) .tools .secondary {
+  border: 2px solid var(--t-border-strong);
+  background: var(--t-surface);
+  box-shadow: none;
+  font-size: 13px;
+}
+
+:global(html[data-look-family="retro"]) .tools .secondary[aria-pressed="true"] {
+  border-color: var(--t-warning);
+  color: var(--t-warning);
+}
+
+:global(html[data-look-family="retro"]) .aa {
+  color: var(--t-warning);
+  font-family: inherit;
+  font-weight: 800;
+}
+
+:global(html[data-look-family="retro"]) .swatchKnown {
+  border: 2px solid var(--t-text-secondary);
+}
+
+:global(html[data-look-family="retro"]) .prose :is(h2, h3) {
+  color: var(--t-warning);
+}
+
+:global(html[data-look-family="retro"]) .lookedUp {
+  box-shadow: 0 0 0 3px var(--t-current);
+  font-weight: 700;
+}
+
+/* The sheets are lined boxes that stand off the edges, with a hard shadow. */
+:global(html[data-look-family="retro"]) .wordSheet,
+:global(html[data-look-family="retro"]) .settingsSheet {
+  right: 14px;
+  bottom: calc(var(--app-tabbar-height, 0px) + 14px);
+  left: 10px;
+  max-height: calc(100dvh - var(--app-navigation-height, 56px) - var(--app-tabbar-height, 0px) - 30px);
+  padding: 6px 14px 12px;
+  border: 2px solid var(--t-warning);
+  background: var(--t-surface);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--t-current-edge);
+}
+
+:global(html[data-look-family="retro"]) .handle {
+  display: none;
+}
+
+:global(html[data-look-family="retro"]) .sheetHead .eyebrow {
+  color: var(--t-warning);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+:global(html[data-look-family="retro"]) .word {
+  font-size: calc(30px * var(--font-target-k));
+  line-height: 40px;
+}
+
+:global(html[data-look-family="retro"]) .meaning {
+  font-size: calc(16px * var(--font-meaning-k));
+  font-weight: 700;
+  line-height: 24px;
+}
+
+:global(html[data-look-family="retro"]) .knowledge {
+  border-top: 2px dashed var(--t-border-strong);
+}
+
+:global(html[data-look-family="retro"]) .knowledgeTitle {
+  font-size: 13px;
+}
+
+:global(html[data-look-family="retro"]) .ladder {
+  gap: 8px;
+}
+
+:global(html[data-look-family="retro"]) .rung {
+  min-height: 58px;
+  font-size: 13px;
+}
+
+:global(html[data-look-family="retro"]) .rung .number {
+  background: var(--t-bg);
+}
+
+@media (min-width: 640px) {
+  :global(html[data-look-family="retro"]) .wordSheet,
+  :global(html[data-look-family="retro"]) .settingsSheet {
+    right: max(16px, calc((100vw - 768px) / 2 + 16px));
+    bottom: auto;
+    left: auto;
+    max-height: calc(100dvh - var(--app-navigation-height, 56px) - 32px);
+    padding: 12px 14px 14px;
+  }
+}
+
+/* An amber fill can be pale on a light Retro ground (Nord): an edge in the
+   text colour carries the 3:1 (lib/appearance/audit.ts, the note on "current"). */
+:global(html[data-look-family="retro"]:not(.dark)) .lookedUp {
+  box-shadow:
+    0 0 0 3px var(--t-current),
+    0 0 0 5px var(--t-text);
+}
+
+/*
+ * Scenery above the text (the design hand-off's Reader): its own area, with
+ * no text on it. Storybook shows it as a band from edge to edge on a phone
+ * and a card when wider. Retro shows the pixel scene as a lined panel inside
+ * the page margin (look-retro.css), as the design draws it: the Reader joins
+ * Home, the Trail and the session end (follow-up of).
+ */
+:global(html[data-look-family]) .scenery {
+  margin: 0 0 12px;
+}
+
+:global(html[data-look-family="storybook"]) .scenery {
+  margin: -8px -24px 12px;
+}
+
+@media (min-width: 600px) {
+  :global(html[data-look-family="storybook"]) .readingColumn > .scenery {
+    margin: 8px 0 12px;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* ── From 1024 px: the content column is up to 720 px (look-storybook.css,
+   --content-max), beside the rail. ─────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .screen .column {
+    max-width: calc(var(--content-max) + 48px);
+  }
+}
+
+/* ── From 1024 px: the word lookup is a 360 px panel at the right of the text
+   (design hand-off, "Layout"; look-storybook.css, --lookup-panel). The text
+   and the panel's room are centred together beside the rail, and the room is
+   kept while no word is open, so opening one moves no text. ─────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .reading .readingColumn {
+    --reader-group: min(100% - 48px, 42rem + 24px + var(--lookup-panel, 360px));
+
+    max-width: calc(var(--reader-group) - var(--lookup-panel, 360px) - 24px);
+    margin-right: auto;
+    margin-left: calc((100% - var(--reader-group)) / 2);
+  }
+
+  :global(html[data-look-family]) .sheet.wordSheet {
+    --reader-area: calc(100vw - var(--rail-width, 240px));
+
+    right: calc((var(--reader-area) - min(var(--reader-area) - 48px, 42rem + 24px + var(--lookup-panel, 360px))) / 2);
+    width: var(--lookup-panel, 360px);
+  }
+}

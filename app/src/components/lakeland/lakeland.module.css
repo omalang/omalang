@@ -1,0 +1,255 @@
+/*
+ * Lakeland components. Tokens live in app/lakeland.css: the art's own names
+ * on .lk-art, the --lk-* role and motion tokens under [data-next-build].
+ * Everything here is decorative: no pointer events, no selection, no focus.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?lakeland");
+
+.art {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The sprite: zero size, but never display:none, which would break the
+   clipPath inside it. */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Full scene: the container's width, 390:200. */
+.scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 390 / 200;
+}
+
+/* Ring only the scene's amber core; its decorative halos stay unchanged. */
+:global(html[data-next-build]) .scene [data-a="dot"] > circle:last-child {
+  stroke: var(--lk-ui-on-current);
+  stroke-width: 1.5px;
+}
+
+/* Trail vignette: 220 x 70 unless the screen sizes it. */
+.vignette {
+  position: relative;
+  display: block;
+  width: 220px;
+  aspect-ratio: 390 / 124;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+.frame > svg,
+.marker > svg,
+.emblem > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.marker {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: 48px;
+  aspect-ratio: 2;
+}
+
+.emblem {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: 40px;
+  height: 40px;
+}
+
+/* The glint (light) and fireflies (dark), for a screen that has its two. */
+.noFx [data-a="fx"] {
+  display: none;
+}
+
+/*
+ * ── The lake moment's arrival ──────────────────────────
+ * The trail draws to the laituri and the amber point rides its tip, the
+ * sauna smoke fades up, then the fireflies or the glint shimmer once. Every
+ * piece rests in its final state; reduced motion shows that state at once.
+ */
+
+.arrive [data-a="trail"] {
+  animation: lk-trail-draw var(--lk-dur-trail) var(--lk-ease-trail) backwards;
+}
+
+.arrive [data-a="dot"] {
+  animation: lk-point-follow var(--lk-dur-trail) var(--lk-ease-trail) backwards;
+}
+
+.arrive [data-a="smoke"] {
+  animation: lk-smoke-rise var(--lk-dur-smoke) var(--lk-ease-arrive) var(--lk-delay-smoke) backwards;
+}
+
+/* Linear between keyframes placed where the design's overall ease
+   (cubic-bezier(.3, .1, .2, 1)) reaches 1/3 and 2/3 of its progress. */
+.arrive [data-a="fx"] {
+  animation: lk-fx-shimmer var(--lk-dur-fx) linear var(--lk-delay-fx) backwards;
+}
+
+/* pathLength="1" on the trail: a dash as long as the path, offset away. */
+@keyframes lk-trail-draw {
+  from {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.001;
+  }
+  to {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Only while it runs does the point ride the trail (the scene sets the path
+   and its end); at rest it sits where the design draws it. Without motion-path
+   support it simply waits at the laituri. */
+@keyframes lk-point-follow {
+  from {
+    offset-path: var(--lk-trail-path);
+    offset-anchor: var(--lk-trail-end);
+    offset-rotate: 0deg;
+    offset-distance: 0%;
+  }
+  to {
+    offset-path: var(--lk-trail-path);
+    offset-anchor: var(--lk-trail-end);
+    offset-rotate: 0deg;
+    offset-distance: 100%;
+  }
+}
+
+@keyframes lk-smoke-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lk-fx-shimmer {
+  0% {
+    opacity: 0;
+  }
+  22.7% {
+    opacity: 1;
+  }
+  38.2% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ── Steps between two lakes (ordinary session end) ────────────────────── */
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.stepsStart {
+  flex: none;
+  height: 24px;
+}
+
+.track {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.segment {
+  position: relative;
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lk-hairline);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lk-lake);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--lk-fill, 0));
+}
+
+/* Spans the segment; its left edge is the fill's front, where the point is. */
+.runner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateX(calc(var(--lk-fill, 0) * 100%));
+}
+
+.point {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--lk-lantern-point);
+  box-shadow: 0 0 0 4px var(--lk-lantern-halo);
+}
+
+.animate .fill {
+  animation: lk-step-fill var(--lk-dur-steps) var(--lk-ease-carry) var(--lk-delay-steps) backwards;
+}
+
+.animate .runner {
+  animation: lk-step-run var(--lk-dur-steps) var(--lk-ease-carry) var(--lk-delay-steps) backwards;
+}
+
+@keyframes lk-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lk-step-run {
+  from {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive [data-a],
+  .animate .fill,
+  .animate .runner {
+    animation: none !important;
+  }
+}
+
+/* ── Look family: Retro ───────────────────────────────────────────────────
+   The scene slot collapses: no art, no frame, no gap (r4 5.2, form 4). The
+   small art that stays (markers, emblems, the trail) takes the appearance's
+   colours through app/appearance/look-retro.css. */
+:global(html[data-look-family="retro"]) .scene {
+  display: none;
+}

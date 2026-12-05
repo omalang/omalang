@@ -1,0 +1,1598 @@
+/* Supporting Reader surfaces use the same compact forest frame as the rest
+   of the app. Knowledge colours remain owned by the Reader token ladder. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?ForestReaderSupport");
+.page {
+  --reader-bg: var(--forest-bg, #121f18);
+  --reader-panel: var(--forest-panel, #1d2e23);
+  --reader-raised: var(--forest-raised, #2a402e);
+  --reader-line: var(--forest-line, #3a503b);
+  --reader-ink: var(--forest-ink, #e8efdf);
+  --reader-muted: var(--forest-muted, #adbea7);
+  --reader-green: var(--forest-green, #a8c98d);
+  --reader-on: var(--forest-on, #192b17);
+  --reader-amber: var(--forest-amber, #e8bb7d);
+
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 48rem);
+  min-width: 0;
+  min-height: 100%;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.5vw, 2.375rem) clamp(1rem, 4vw, 2rem)
+    calc(2.5rem + env(safe-area-inset-bottom));
+  color: var(--reader-ink);
+  background: var(--reader-bg);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page :is(a, button, input, textarea, summary, [role="button"]):focus-visible {
+  outline: 3px solid var(--reader-amber);
+  outline-offset: 3px;
+}
+
+.page :is(a, button) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page :global(.header-action) {
+  min-height: 44px;
+  border: 1px solid var(--reader-line);
+  border-radius: 0.7rem;
+  background: var(--reader-panel);
+  box-shadow: none;
+  color: var(--reader-muted);
+}
+
+.page :global(.header-action:hover) {
+  border-color: var(--reader-green);
+  background: var(--reader-raised);
+  color: var(--reader-ink);
+}
+
+.pageHeader {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+
+.headerRow {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Import and review rows begin with a back control; keep their title beside
+   it. The imported shelf row has Settings on the other side and keeps the
+   default space-between layout. */
+.headerRow:has(> .backLink) {
+  justify-content: flex-start;
+}
+
+.headerCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--reader-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.pageTitle {
+  max-width: 28ch;
+  margin: 0.4rem 0 0;
+  color: var(--reader-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.pageIntro {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--reader-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.backLink {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  border: 1px solid var(--reader-line);
+  border-radius: 0.7rem;
+  background: var(--reader-panel);
+  color: var(--reader-muted);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  border-color: var(--reader-green);
+  background: var(--reader-raised);
+  color: var(--reader-ink);
+}
+
+.form,
+.contentStack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.fieldLabel,
+.sectionLabel {
+  color: var(--reader-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.textInput,
+.textArea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--reader-line);
+  border-radius: 0.9rem;
+  outline: 0;
+  background: var(--reader-panel);
+  color: var(--reader-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.textInput {
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+}
+
+.textArea {
+  min-height: 14rem;
+  resize: vertical;
+  padding: 0.9rem;
+  line-height: 1.55;
+}
+
+.textInput::placeholder,
+.textArea::placeholder {
+  color: var(--reader-muted);
+  opacity: 0.82;
+}
+
+.textInput:focus,
+.textArea:focus {
+  border-color: var(--reader-green);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--reader-green) 25%, transparent);
+}
+
+/*
+ * The size counter alone, where it stood beside the limit hint the copy
+ *  cut.
+ */
+.fieldMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem 1rem;
+  color: var(--reader-muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.languageGroup {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.choice,
+.secondaryAction,
+.primaryAction {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.8rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+}
+
+.choice {
+  flex: 1 1 8rem;
+  border: 1px solid var(--reader-line);
+  background: var(--reader-panel);
+  color: var(--reader-ink);
+}
+
+.choice:hover:not(.choiceActive),
+.secondaryAction:hover:not(:disabled) {
+  border-color: var(--reader-green);
+  background: var(--reader-raised);
+}
+
+.choiceActive,
+.primaryAction {
+  border: 1px solid var(--reader-green);
+  background: var(--reader-green);
+  color: var(--reader-on);
+}
+
+.choiceActive,
+.primaryAction {
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--reader-on) 70%, transparent);
+}
+
+.primaryAction:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.page button:is(.primaryAction, .secondaryAction):disabled {
+  box-shadow: none;
+  cursor: not-allowed;
+  filter: none;
+  opacity: 0.45;
+}
+
+.secondaryAction {
+  border: 1px solid var(--reader-line);
+  background: transparent;
+  color: var(--reader-ink);
+}
+
+.error,
+.warning {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-grade-again);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.actionRow > :is(a, button) {
+  flex: 1 1 12rem;
+}
+
+.summaryCard,
+.listCard,
+.emptyState,
+.statusState,
+.dialogCard,
+.promptCard {
+  min-width: 0;
+  border: 1px solid var(--reader-line);
+  border-radius: 1rem;
+  background: var(--reader-panel);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--reader-line) 48%, transparent);
+}
+
+.summaryCard {
+  display: flex;
+  min-height: 11rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+}
+
+.summaryTitle {
+  display: block;
+  min-width: 0;
+  margin: 0.35rem 0 0;
+  color: var(--reader-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.summaryGrid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.summaryStat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-top: 1px solid var(--reader-line);
+  padding-top: 0.55rem;
+}
+
+.summaryValue {
+  min-width: 0;
+  color: var(--reader-green);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.9rem;
+}
+
+.documentLink {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.documentLink:hover .documentTitle {
+  color: var(--reader-green);
+}
+
+.documentTitle {
+  min-width: 0;
+  color: var(--reader-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.documentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.55rem;
+  color: var(--reader-muted);
+  font-size: 0.69rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.documentMeta strong {
+  color: var(--reader-green);
+  font-weight: 800;
+}
+
+.deleteAction,
+.confirmAction,
+.cancelAction {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--reader-line);
+  border-radius: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.deleteAction,
+.cancelAction {
+  background: var(--reader-raised);
+  color: var(--reader-ink);
+}
+
+.deleteAction:hover,
+.cancelAction:hover {
+  border-color: var(--reader-green);
+}
+
+.deleteAction:hover {
+  color: var(--reader-amber);
+}
+
+.confirmAction {
+  border-color: var(--color-grade-again);
+  background: color-mix(in srgb, var(--color-grade-again) 16%, var(--reader-panel));
+  color: var(--color-grade-again);
+}
+
+.confirmAction:hover {
+  background: color-mix(in srgb, var(--color-grade-again) 25%, var(--reader-panel));
+}
+
+.deleteActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.emptyState,
+.statusState {
+  display: flex;
+  min-height: 10rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.emptyState p,
+.statusState p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--reader-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.emptyState p:first-child,
+.statusState p:first-child {
+  color: var(--reader-ink);
+  font-weight: 750;
+}
+
+.legend {
+  border: 1px solid var(--reader-line);
+  border-radius: 0.9rem;
+  background: var(--reader-panel);
+  padding: 0.75rem 0.9rem;
+}
+
+.proseHeader {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.proseHeader > .backLink {
+  align-self: flex-start;
+}
+
+.proseMeta {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dialogBackdrop {
+  background: color-mix(in srgb, var(--reader-bg) 78%, transparent);
+  padding: 0.75rem;
+}
+
+/* Native modal dialog: the browser owns inertness and keyboard containment. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  align-items: flex-end;
+  justify-content: center;
+  border: 0;
+  padding: 0.75rem;
+  background: transparent;
+  overflow: hidden;
+}
+
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--reader-bg) 78%, transparent);
+}
+
+.dialogCard {
+  width: min(100%, 30rem);
+  max-height: min(90vh, 48rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 1.4rem);
+}
+
+.dialogHeader {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dialogTitle {
+  color: var(--reader-ink);
+}
+
+.dialogClose {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--reader-line);
+  border-radius: 0.7rem;
+  background: var(--reader-raised);
+  color: var(--reader-ink);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.dialogClose:hover {
+  border-color: var(--reader-green);
+}
+
+.dialogSection,
+.promptCard {
+  margin-top: 1.1rem;
+}
+
+.dialogSection {
+  min-width: 0;
+}
+
+.promptCard {
+  padding: 0.9rem;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dialogActions > :is(a, button) {
+  flex: 1 1 100%;
+  min-width: 100%;
+}
+
+@media (min-width: 30rem) {
+  .dialogActions > :is(a, button) {
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+}
+
+.dialogButton {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--reader-line);
+  border-radius: 0.7rem;
+  background: var(--reader-raised);
+  color: var(--reader-ink);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.dialogButton:hover {
+  border-color: var(--reader-green);
+}
+
+.dialogPrimary {
+  border-color: var(--reader-green);
+  background: var(--reader-green);
+  color: var(--reader-on);
+}
+
+.dialogPrimary:hover {
+  filter: brightness(1.06);
+}
+
+.checkboxRow {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--reader-ink);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.checkboxRow input {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  accent-color: var(--reader-green);
+}
+
+.unavailable {
+  display: flex;
+  width: min(100%, 32rem);
+  min-height: 18rem;
+  margin: auto;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.unavailable .pageTitle {
+  max-width: 20ch;
+}
+
+.unavailableAction {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 639px) {
+  .page {
+    padding-top: 1.25rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .pageHeader {
+    margin-bottom: 1.35rem;
+  }
+
+  .headerRow {
+    gap: 0.7rem;
+  }
+
+  .listCard {
+    align-items: flex-start;
+  }
+
+  .deleteActions {
+    flex-direction: column;
+  }
+
+  .deleteAction,
+  .confirmAction,
+  .cancelAction {
+    min-width: 4.6rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .dialog {
+    align-items: center;
+  }
+}
+
+@media (max-width: 359px) {
+  .page {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .pageTitle {
+    font-size: 1.8rem;
+  }
+
+  .listCard {
+    gap: 0.55rem;
+    padding: 0.75rem;
+  }
+
+  .documentMeta {
+    gap: 0.2rem 0.4rem;
+  }
+
+  .deleteAction,
+  .confirmAction,
+  .cancelAction {
+    min-width: 4.25rem;
+    padding-right: 0.55rem;
+    padding-left: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * ── The Lakeland look (next build) ─────────────────────────────────────────
+ * Import, the texts on this device and an imported text's reader, in round
+ * 4's system extended. Everything here sits under html[data-next-build],
+ * so with the flag off the rules above are the whole look, and the markup is
+ * the same either way.
+ * - The --reader-* palette points at the role tokens: the page surface, the
+ * sheet for fields and dialogs, the line-control edge on every control,
+ * the primary fill, the blue focus ring (--reader-amber is only the ring).
+ * - Shapes follow §3: 14 px controls; primary 56, secondary 52,
+ * fields 56; rows between hairlines; sheets with 22 px top corners.
+ * - Type is Manrope as the built screens set it; an imported text reads in
+ * the reading face.
+ * - A phone-width column with the header's 24 px gutter; the text reader
+ * keeps the width prose reads well at.
+ */
+
+:global(html[data-next-build]) .page {
+  --reader-bg: var(--lk-canvas);
+  --reader-panel: var(--lk-sheet);
+  --reader-raised: var(--lk-sheet);
+  --reader-line: var(--lk-line-control);
+  --reader-ink: var(--lk-ink);
+  --reader-muted: var(--lk-ink-2);
+  --reader-green: var(--lk-primary);
+  --reader-on: var(--lk-on-primary);
+  --reader-amber: var(--lk-focus);
+  --reader-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6l-6 6 6 6'/%3E%3C/svg%3E");
+  --reader-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
+  --reader-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.4'/%3E%3C/svg%3E");
+  --reader-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5l8.5 15h-17z'/%3E%3Cpath d='M12 10v4.2M12 17.2v.1'/%3E%3C/svg%3E");
+
+  width: min(100%, 430px);
+  padding: 16px 24px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* An imported text reads at the width prose reads well at. */
+:global(html[data-next-build]) .page:has(> article) {
+  width: min(100%, 42rem);
+}
+
+/* The whole window is the page surface, overscroll included; no grain. */
+:global(html[data-next-build] body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+:global(html[data-next-build]) .page :is(a, button, input, textarea, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* The header's Settings (the texts on this device): its wrench and word,
+   bare, as the Lakeland header's buttons are; a 44 px target. */
+:global(html[data-next-build]) .page :global(.header-action) {
+  min-width: 44px;
+  min-height: 44px;
+  gap: 6px;
+  margin-right: -12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+:global(html[data-next-build]) .page :global(.header-action:hover) {
+  border: 0;
+  background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  color: var(--lk-ink);
+}
+
+/* ── Headers ── */
+
+:global(html[data-next-build]) .pageHeader {
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+:global(html[data-next-build]) .headerRow {
+  align-items: center;
+}
+
+/* The way back sits above the title, as on a pathway's screen. */
+:global(html[data-next-build]) .headerRow:has(> .backLink) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+:global(html[data-next-build]) .eyebrow {
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+  text-transform: none;
+}
+
+:global(html[data-next-build]) .pageTitle {
+  max-width: none;
+  margin: 2px 0 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 34px;
+}
+
+:global(html[data-next-build]) .pageIntro {
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+/* An icon-only way back ("‹", named by its label): a bare 44 px button with
+   the round-4 chevron in place of the character. */
+:global(html[data-next-build]) .backLink {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-ink-2);
+}
+
+:global(html[data-next-build]) .backLink:hover {
+  border: 0;
+  background: none;
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .headerRow > .backLink {
+  width: 44px;
+  margin-left: -12px;
+  padding: 0;
+  font-size: 0;
+}
+
+:global(html[data-next-build]) .headerRow > .backLink::before {
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  content: "";
+  -webkit-mask: var(--reader-chevron) center / contain no-repeat;
+  mask: var(--reader-chevron) center / contain no-repeat;
+}
+
+/* A way back with its words ("‹ Library"): the pathway screen's "‹ Trail". */
+:global(html[data-next-build]) .proseHeader > .backLink {
+  margin-left: -8px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* ── Fields and choices ── */
+
+:global(html[data-next-build]) .form,
+:global(html[data-next-build]) .contentStack {
+  gap: 16px;
+}
+
+:global(html[data-next-build]) .field,
+:global(html[data-next-build]) .languageGroup {
+  gap: 8px;
+}
+
+:global(html[data-next-build]) .fieldLabel,
+:global(html[data-next-build]) .sectionLabel {
+  color: var(--lk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 20px;
+  text-transform: none;
+}
+
+:global(html[data-next-build]) .textInput,
+:global(html[data-next-build]) .textArea {
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+:global(html[data-next-build]) .textInput {
+  min-height: 56px;
+  padding: 0 16px;
+}
+
+:global(html[data-next-build]) .textArea {
+  padding: 14px 16px;
+  line-height: 24px;
+}
+
+:global(html[data-next-build]) .textInput::placeholder,
+:global(html[data-next-build]) .textArea::placeholder {
+  color: var(--lk-ink-2);
+  opacity: 1;
+}
+
+:global(html[data-next-build]) .textInput:focus,
+:global(html[data-next-build]) .textArea:focus {
+  border-color: var(--lk-ink);
+  box-shadow: none;
+}
+
+:global(html[data-next-build]) .fieldMeta {
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:global(html[data-next-build]) .choiceRow {
+  gap: 8px;
+}
+
+:global(html[data-next-build]) .choice,
+:global(html[data-next-build]) .secondaryAction,
+:global(html[data-next-build]) .primaryAction {
+  gap: 6px;
+  border-radius: 14px;
+  letter-spacing: -0.005em;
+  line-height: 20px;
+  box-shadow: none;
+}
+
+:global(html[data-next-build]) .choice {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  background: transparent;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+:global(html[data-next-build]) .choice:hover:not(.choiceActive),
+:global(html[data-next-build]) .secondaryAction:hover:not(:disabled) {
+  border-color: var(--lk-line-control);
+  background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+}
+
+/* The chosen language: an ink edge, a tint and a check, never colour alone. */
+:global(html[data-next-build]) .choiceActive {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .choiceActive::before {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: currentColor;
+  content: "";
+  -webkit-mask: var(--reader-check) center / contain no-repeat;
+  mask: var(--reader-check) center / contain no-repeat;
+}
+
+:global(html[data-next-build]) .primaryAction {
+  min-height: 56px;
+  border: 0;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+:global(html[data-next-build]) .primaryAction:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+:global(html[data-next-build]) .secondaryAction {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  background: transparent;
+  color: var(--lk-ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+:global(html[data-next-build]) .page button:is(.primaryAction, .secondaryAction):disabled {
+  opacity: 0.5;
+}
+
+:global(html[data-next-build]) .actionRow {
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* An error: the app's own error colour, with a mark beside the words. */
+:global(html[data-next-build]) .error,
+:global(html[data-next-build]) .warning {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+:global(html[data-next-build]) p.error::before,
+:global(html[data-next-build]) .warning::before {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 6px -3px 0;
+  background: currentColor;
+  content: "";
+  -webkit-mask: var(--reader-alert) center / contain no-repeat;
+  mask: var(--reader-alert) center / contain no-repeat;
+}
+
+/* A warning is not an error: a notice, in ink (Home's). */
+:global(html[data-next-build]) .warning {
+  padding: 10px 14px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  color: var(--lk-ink);
+}
+
+/* ── The summary before an import ── */
+
+:global(html[data-next-build]) .summaryCard {
+  min-height: 0;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  box-shadow: none;
+}
+
+:global(html[data-next-build]) .summaryTitle {
+  margin-top: 0;
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 28px;
+}
+
+:global(html[data-next-build]) .summaryGrid {
+  gap: 12px 16px;
+}
+
+:global(html[data-next-build]) .summaryStat {
+  gap: 2px;
+  border-top: 1px solid var(--lk-hairline);
+  padding-top: 8px;
+}
+
+:global(html[data-next-build]) .summaryStat .fieldLabel {
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:global(html[data-next-build]) .summaryValue {
+  color: var(--lk-ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── The texts on this device: rows between hairlines ── */
+
+:global(html[data-next-build]) .list {
+  gap: 0;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+:global(html[data-next-build]) .listCard {
+  gap: 12px;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--lk-hairline);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:global(html[data-next-build]) .documentLink {
+  gap: 2px;
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+:global(html[data-next-build]) .documentLink:hover .documentTitle {
+  color: var(--lk-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-underline-offset: 4px;
+}
+
+:global(html[data-next-build]) .documentTitle {
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+:global(html[data-next-build]) .documentMeta {
+  gap: 0 6px;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:global(html[data-next-build]) .documentMeta strong {
+  color: var(--lk-ink-2);
+  font-weight: 500;
+}
+
+:global(html[data-next-build]) .deleteAction,
+:global(html[data-next-build]) .cancelAction,
+:global(html[data-next-build]) .confirmAction {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+:global(html[data-next-build]) .deleteAction:hover,
+:global(html[data-next-build]) .cancelAction:hover {
+  border-color: var(--lk-line-control);
+  background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  color: var(--lk-ink);
+}
+
+/* The delete that deletes: the app's error colour, on its own edge. */
+:global(html[data-next-build]) .confirmAction {
+  border-color: var(--color-grade-again);
+  color: var(--color-grade-again);
+}
+
+:global(html[data-next-build]) .confirmAction:hover {
+  background: color-mix(in srgb, var(--color-grade-again) 10%, transparent);
+}
+
+:global(html[data-next-build]) .deleteActions {
+  gap: 8px;
+}
+
+/* An empty shelf, and a wait: plain words, as the hub says them. */
+:global(html[data-next-build]) .emptyState {
+  min-height: 0;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px dashed var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+:global(html[data-next-build]) .statusState {
+  min-height: 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+:global(html[data-next-build]) .statusState:not(.page) {
+  padding: 0;
+}
+
+:global(html[data-next-build]) .emptyState p,
+:global(html[data-next-build]) .statusState p {
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+:global(html[data-next-build]) .emptyState p:first-child {
+  color: var(--lk-ink);
+  font-weight: 650;
+}
+
+/* Not available, not found: the words and the way back, left-aligned. */
+:global(html[data-next-build]) .unavailable {
+  min-height: 0;
+  margin: 0 auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+
+:global(html[data-next-build]) .unavailableAction,
+:global(html[data-next-build]) .unavailable > .secondaryAction {
+  margin-top: 12px;
+}
+
+/* ── An imported text: its header, key and prose ── */
+
+:global(html[data-next-build]) .proseHeader {
+  gap: 4px;
+}
+
+/* The text's own name: the reading face. */
+:global(html[data-next-build]) .proseHeader > .pageTitle {
+  font-family: var(--font-reader-text), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+:global(html[data-next-build]) .proseMeta {
+  gap: 0 6px;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:global(html[data-next-build]) .proseMeta > span {
+  color: var(--lk-ink-2);
+  text-transform: none;
+}
+
+/* The knowledge colours' key: the colours are the reader's own; the words
+   are plain ink-2, and it needs no box. */
+:global(html[data-next-build]) .legend {
+  gap: 6px 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lk-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 18px;
+  text-transform: none;
+}
+
+:global(html[data-next-build]) .page > article {
+  font-family: var(--font-reader-text), Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 31px;
+}
+
+:global(html[data-next-build]) .page > article h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+/* ── The word menu: a sheet ── */
+
+:global(html[data-next-build]) .dialog {
+  padding: 0;
+}
+
+:global(html[data-next-build]) .dialog::backdrop {
+  background: color-mix(in srgb, var(--lk-canvas) 72%, transparent);
+}
+
+:global(html[data-next-build]) .dialogCard {
+  width: 100%;
+  padding: 16px 24px calc(20px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+  color: var(--lk-ink);
+  animation: reader-sheet-in var(--lk-dur-sheet) var(--lk-ease-sheet) both;
+}
+
+@keyframes reader-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-next-build]) .dialogCard {
+    animation: none;
+  }
+}
+
+@media (min-width: 640px) {
+  :global(html[data-next-build]) .dialog {
+    padding: 16px;
+  }
+
+  :global(html[data-next-build]) .dialogCard {
+    width: min(100%, 26rem);
+    border-radius: 22px;
+    padding-bottom: 20px;
+  }
+}
+
+:global(html[data-next-build]) .dialogHeader {
+  align-items: flex-start;
+  gap: 8px;
+  margin-right: -12px;
+}
+
+:global(html[data-next-build]) .dialogTitle {
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 34px;
+}
+
+:global(html[data-next-build]) .dialogHeader > div:first-child > p + p {
+  margin-top: 2px;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+:global(html[data-next-build]) .dialogHeader :global(.header-action) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+}
+
+:global(html[data-next-build]) .dialogHeader :global(.header-action:hover) {
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .dialogClose {
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-ink-2);
+  font-size: 0;
+}
+
+:global(html[data-next-build]) .dialogClose:hover {
+  border: 0;
+  color: var(--lk-ink);
+}
+
+:global(html[data-next-build]) .dialogClose::before {
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  content: "";
+  -webkit-mask: var(--reader-cross) center / contain no-repeat;
+  mask: var(--reader-cross) center / contain no-repeat;
+}
+
+:global(html[data-next-build]) .dialogSection,
+:global(html[data-next-build]) .promptCard {
+  margin-top: 16px;
+}
+
+:global(html[data-next-build]) .dialogSection > p:first-child {
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+  text-transform: none;
+}
+
+:global(html[data-next-build]) .dialogButton {
+  gap: 6px;
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lk-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+:global(html[data-next-build]) .dialogButton:hover {
+  border-color: var(--lk-line-control);
+  background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+}
+
+:global(html[data-next-build]) .dialogPrimary {
+  min-height: 56px;
+  border-color: var(--lk-primary);
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+:global(html[data-next-build]) .dialogPrimary:hover {
+  background: var(--lk-primary);
+  filter: brightness(1.06);
+}
+
+/* One filled button in the sheet: while it asks about From reading, the
+   question's answer is the one, and "every document" steps back to a
+   secondary (Home's rule: the next step keeps the one filled button). */
+:global(html[data-next-build]) .dialogCard:has(.promptCard) > .dialogPrimary {
+  min-height: 52px;
+  border-color: var(--lk-line-control);
+  background: transparent;
+  color: var(--lk-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+:global(html[data-next-build]) .dialogCard:has(.promptCard) > .dialogPrimary:hover {
+  background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  filter: none;
+}
+
+/* The keyboard number on a choice (1, 2, 3). */
+:global(html[data-next-build]) .dialogButton > span[aria-hidden="true"] {
+  margin-right: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lk-ink) 9%, transparent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:global(html[data-next-build]) .dialogPrimary > span[aria-hidden="true"] {
+  background: color-mix(in srgb, var(--lk-on-primary) 18%, transparent);
+}
+
+:global(html[data-next-build]) .promptCard {
+  padding: 14px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+}
+
+:global(html[data-next-build]) .promptCard > p:first-child {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+:global(html[data-next-build]) .promptCard > p + p {
+  color: var(--lk-ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:global(html[data-next-build]) .dialogActions {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+:global(html[data-next-build]) .checkboxRow {
+  gap: 12px;
+  color: var(--lk-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+:global(html[data-next-build]) .checkboxRow input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--lk-primary);
+}
+
+@media (max-width: 639px) {
+  :global(html[data-next-build]) .page {
+    padding-top: 16px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  :global(html[data-next-build]) .pageHeader {
+    margin-bottom: 20px;
+  }
+
+  :global(html[data-next-build]) .listCard {
+    align-items: center;
+  }
+
+  :global(html[data-next-build]) .deleteActions {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 359px) {
+  :global(html[data-next-build]) .page {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  :global(html[data-next-build]) .pageTitle {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "$id": "https://polku.app/schema/cloze-pack.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deterministic learner-facing cloze pack. Stable entity, revision, occurrence, and external learning-item identities are explicit.",
+  "properties": {
+    "course_content_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "language": {
+      "$ref": "#/$defs/language"
+    },
+    "library_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "occurrences": {
+      "items": {
+        "$ref": "#/$defs/occurrence"
+      },
+      "type": "array"
+    },
+    "sentences": {
+      "items": {
+        "$ref": "#/$defs/sentence"
+      },
+      "type": "array"
+    },
+    "source_releases": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "version": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "version",
+    "language",
+    "course_content_version",
+    "library_sha256",
+    "source_releases",
+    "sentences",
+    "occurrences"
+  ],
+  "title": "Polku cloze pack",
+  "type": "object",
+  "$defs": {
+    "answer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "language": {
+      "maxLength": 32,
+      "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$",
+      "type": "string"
+    },
+    "learningItem": {
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "$ref": "#/$defs/language"
+        },
+        "nid": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "lang",
+        "nid"
+      ],
+      "type": "object"
+    },
+    "morphology": {
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        ]
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "type": "object"
+    },
+    "occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_answers": {
+          "items": {
+            "$ref": "#/$defs/answer"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "alternative_answers": {
+          "description": "also_ok: up to two other words that also fit the gap. The app counts them correct (recorded as accepted_variant) and names the target in feedback. Disjoint from surface_form, accepted_answers and diagnostic_forms. Absent on packs compiled before the field existed.",
+          "items": {
+            "$ref": "#/$defs/answer"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "construction_signature": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_learning_items": {
+          "items": {
+            "$ref": "#/$defs/learningItem"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "diagnostic_forms": {
+          "items": {
+            "$ref": "#/$defs/answer"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "learning_item": {
+          "$ref": "#/$defs/learningItem"
+        },
+        "morphology": {
+          "$ref": "#/$defs/morphology"
+        },
+        "optional_affix_variants": {
+          "description": "Subset of accepted_answers contributed by compile-time optional-affix expansion (Finnish enclitics). Marks provenance so the app can record an affix-only difference as its own evidence tier; it never widens what is accepted. Absent on packs compiled before the expander existed.",
+          "items": {
+            "$ref": "#/$defs/answer"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "occurrence_id": {
+          "maxLength": 256,
+          "pattern": "^occ_[A-Za-z0-9._:-]+$",
+          "type": "string"
+        },
+        "sentence_id": {
+          "$ref": "#/$defs/sentenceId"
+        },
+        "sentence_revision_id": {
+          "$ref": "#/$defs/sentenceRevisionId"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "surface_form": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "term_concept_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unresolved_content_spans": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "sentence_id",
+        "sentence_revision_id",
+        "span",
+        "learning_item",
+        "term_concept_id",
+        "surface_form",
+        "accepted_answers",
+        "diagnostic_forms",
+        "morphology",
+        "construction_signature",
+        "context_learning_items",
+        "unresolved_content_spans"
+      ],
+      "type": "object"
+    },
+    "sentence": {
+      "additionalProperties": false,
+      "properties": {
+        "display_text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "english_text": {
+          "description": "English translation shown alongside every cloze card. Absent on packs compiled before English context was shipped.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "rights_record_id": {
+          "maxLength": 256,
+          "pattern": "^rights_[A-Za-z0-9._:-]+$",
+          "type": "string"
+        },
+        "sentence_id": {
+          "$ref": "#/$defs/sentenceId"
+        },
+        "sentence_revision_id": {
+          "$ref": "#/$defs/sentenceRevisionId"
+        },
+        "spoken_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tokens": {
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "variety": {
+          "enum": [
+            "unknown",
+            "neutral",
+            "sv-FI",
+            "sv-SE",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "sentence_id",
+        "sentence_revision_id",
+        "display_text",
+        "spoken_text",
+        "variety",
+        "tokens",
+        "rights_record_id"
+      ],
+      "type": "object"
+    },
+    "sentenceId": {
+      "maxLength": 256,
+      "pattern": "^sent[_][A-Za-z0-9._:-]+$",
+      "type": "string"
+    },
+    "sentenceRevisionId": {
+      "maxLength": 256,
+      "pattern": "^srev_[A-Za-z0-9._:-]+$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "span": {
+      "additionalProperties": false,
+      "properties": {
+        "token_end": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "token_start": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "token_start",
+        "token_end"
+      ],
+      "type": "object"
+    },
+    "token": {
+      "additionalProperties": false,
+      "description": "Character offsets are half-open Unicode scalar indexes into the sentence's exact display_text, never UTF-8/UTF-16 byte units or normalized text.",
+      "properties": {
+        "char_end": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "char_start": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "display_surface": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "normalized_surface": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "space_after": {
+          "type": "boolean"
+        },
+        "token_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "token_kind": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "token_index",
+        "display_surface",
+        "normalized_surface",
+        "char_start",
+        "char_end",
+        "space_after",
+        "token_kind"
+      ],
+      "type": "object"
+    }
+  }
+}

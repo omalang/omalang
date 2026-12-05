@@ -1,0 +1,1036 @@
+/* Lakeland styles for sentence exercises and their answer states. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?ClozeLakeland");
+
+/* ── The page ───────────────────────────────────────────────────────────── */
+.page {
+  --cloze-font: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --cloze-pad-bottom: calc(30px + env(safe-area-inset-bottom));
+  /* The lesson's anchor (§3): 86 px under the header on a tall phone (844),
+     36 px on 375 × 667. The title row sits inside it. */
+  --cloze-anchor: max(24px, calc(clamp(36px, calc(36px + (100svh - 667px) * 0.2825), 86px) - 42px));
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: min(100%, 42rem);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 0 24px var(--cloze-pad-bottom);
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--cloze-font);
+}
+
+/* The surface reaches the window's edges on a wide screen too. */
+:global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+/* Focus is the blue ring (§1.1 --focus: 2 px, 2 px offset). */
+.page :is(a, button, input, summary, [role="switch"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* The header (SessionStageBar's Lakeland bar), the title and its notes. */
+.head {
+  display: flex;
+  flex-direction: column;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* §2 section title (20/26, 700): a quiet page title, so the sentence leads. */
+.title {
+  min-width: 0;
+  margin: 0;
+  color: var(--lk-ink);
+  font: 700 20px/26px var(--cloze-font);
+  letter-spacing: -0.02em;
+}
+
+/* The language, as the learn card's register pill. */
+.language {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  padding: 0 9px;
+  color: var(--lk-ink-2);
+  font: 700 11.5px/1 var(--cloze-font);
+  letter-spacing: 0.02em;
+}
+
+/* "Typing paused; using multiple choice." (§2 meta 13/18). */
+.note {
+  margin: 6px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--cloze-font);
+  letter-spacing: 0.01em;
+}
+
+/* ── The sentence ───────────────────────────────────────────────────────── */
+/* A new sentence fades in (§4 carry); nothing else moves. */
+.card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: var(--cloze-anchor);
+  animation: lk-cloze-fade var(--lk-dur-carry) var(--lk-ease-carry) both;
+}
+
+/* The eyebrow ("Finnish sentence") with the report flag at its right end,
+   as the learn card's step label and flag. */
+.eyebrowRow {
+  position: relative;
+}
+
+.eyebrow {
+  margin: 0;
+  padding-right: 56px;
+  color: var(--lk-ink-2);
+  font: 600 13px/18px var(--cloze-font);
+  letter-spacing: 0.01em;
+}
+
+.flag {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: -12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.flag:hover {
+  color: var(--lk-ink);
+}
+
+.flag svg {
+  width: 18px;
+  height: 18px;
+}
+
+.flag svg path {
+  stroke-width: 1.8;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sentenceBlock {
+  margin-top: 12px;
+}
+
+/* §2 cloze sentence: Source Serif 4, 30/40, 400 (the filled word 600). The
+   doubled class outranks globals' .target-text. */
+.sentence.sentence {
+  margin: 0;
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 40px;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* The open blank: a lake-fill tint with a lake line under it and 6 px top
+   corners (§1.2, §3), about 124 px wide at 30 px. Its placeholder text only
+   sizes it (two words, a wider blank) and stays unseen. */
+.blank {
+  display: inline-block;
+  min-width: 4.1em;
+  /* A blank of many words never pushes the line past the page. */
+  max-width: 100%;
+  height: 1.15em;
+  margin-inline: 0.06em;
+  border-bottom: 2px solid var(--lk-lake);
+  border-radius: 6px 6px 0 0;
+  padding: 0 0.12em;
+  background: color-mix(in srgb, var(--lk-lake-fill) 55%, transparent);
+  color: transparent;
+  line-height: 1.15em;
+  vertical-align: -0.27em;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Resolved in place: weight and a 2 px lake underline (§2 emphasis). */
+.filled {
+  margin-inline: 0.06em;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lk-lake);
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  animation: lk-cloze-fade var(--lk-dur-quick) var(--lk-ease-carry) both;
+}
+
+/*
+ * The English is the meaning, under the sentence:
+ * Manrope in --ink-2, so the sentence stays the hero.
+ */
+.translation {
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 17px/24px var(--cloze-font);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+/* The sentence's source, as its caption. SentenceAttribution keeps its own
+   markup; these rules (unlayered) outrank its utilities. */
+.caption {
+  margin-top: 8px;
+  color: var(--lk-ink-2);
+  font: 500 12.5px/18px var(--cloze-font);
+}
+
+.caption p,
+.caption details {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.caption a {
+  color: var(--lk-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.caption summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* ── Answering ──────────────────────────────────────────────────────────── */
+/* §2 meta, 600: the task above its field or choices. */
+.label {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 600 13px/18px var(--cloze-font);
+  letter-spacing: 0.01em;
+}
+
+/* Typed: the field, the hint and Check right under the sentence, above the
+   line where the keyboard opens (§3). */
+.form {
+  display: grid;
+  grid-template-areas:
+    "label label"
+    "field field"
+    "hint hint"
+    "more tries"
+    "check check";
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  margin-top: 28px;
+}
+
+.form > .label {
+  grid-area: label;
+  margin-bottom: 8px;
+}
+
+/* §3 field: 56 px, 14 px corners, a --line-control edge. */
+.field {
+  grid-area: field;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 18px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 18px/1 var(--cloze-font);
+  outline: none;
+}
+
+.field:focus-visible {
+  border-color: var(--lk-focus);
+}
+
+.field:disabled {
+  opacity: 0.6;
+}
+
+.hint {
+  grid-area: hint;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 14px 0 0;
+}
+
+.hintLabel {
+  color: var(--lk-ink-2);
+  font: 600 13px/18px var(--cloze-font);
+  letter-spacing: 0.01em;
+}
+
+.hintText.hintText {
+  color: var(--lk-ink);
+  font: 650 20px/28px var(--cloze-font);
+  letter-spacing: 0.18em;
+}
+
+/* "Hint: First letter": a quiet line with a 44 px target (§3), as "I
+   already know this word" on the learn card. */
+.more {
+  grid-area: more;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: start;
+  margin: 4px 0 0 -8px;
+  border: 0;
+  padding: 0 8px;
+  background: none;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font: 600 14px/20px var(--cloze-font);
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.more:hover {
+  text-decoration-color: currentColor;
+}
+
+.more:disabled {
+  opacity: 0.5;
+}
+
+/* Check keeps its own row; "Two tries." sits beside the hint line. */
+.formFoot {
+  display: contents;
+}
+
+.tries {
+  grid-area: tries;
+  align-self: center;
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--cloze-font);
+  letter-spacing: 0.01em;
+  text-align: right;
+}
+
+.form .primary {
+  grid-area: check;
+  margin-top: 12px;
+}
+
+/* Multiple choice: the choices wait in the thumb zone (§3: choices 58 px,
+   ending near the bottom), whatever the sentence's length. */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.choice {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font: 500 18px/24px var(--cloze-font);
+  letter-spacing: -0.005em;
+  text-align: left;
+}
+
+.choice:active {
+  background: color-mix(in srgb, var(--lk-ink) 8%, transparent);
+}
+
+.choice:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.choiceNumber {
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 7px;
+  color: var(--lk-ink-2);
+  font: 600 12px/1 var(--cloze-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.choiceText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── After an answer ────────────────────────────────────────────────────── */
+/* The correction under a hairline, as the design's form note: what the
+   blank needed, then the optional reason, then Continue at the thumb. */
+.correction {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-top: 26px;
+  border-top: 1px solid var(--lk-hairline);
+  padding-top: 18px;
+}
+
+.correctAnswer {
+  margin: 4px 0 0;
+  color: var(--lk-ink);
+  font: 650 24px/32px var(--cloze-font);
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.correctDetail {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 14px/21px var(--cloze-font);
+}
+
+/* "Tell us what was difficult (optional)": folded away, a secondary control
+   (§3: 52 px, --line-control) with a chevron. */
+.reason {
+  margin: 22px 0 28px;
+}
+
+.reasonSummary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 18px;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font: 600 15px/20px var(--cloze-font);
+  list-style: none;
+}
+
+.reasonSummary::-webkit-details-marker {
+  display: none;
+}
+
+.reasonSummary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.reason[open] > .reasonSummary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.reasonOptions {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin: 10px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.reasonNote {
+  margin: 0 0 2px;
+  color: var(--lk-ink-2);
+  font: 500 13px/18px var(--cloze-font);
+}
+
+.reasonOption {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 8px 16px;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font: 600 15px/20px var(--cloze-font);
+}
+
+.reasonOption:has(input:checked) {
+  border-color: var(--lk-primary);
+  box-shadow: inset 0 0 0 1px var(--lk-primary);
+}
+
+/* A drawn radio (--line-control ring, --primary dot): the browser's own
+   dark-scheme radio is a grey disc. The input keeps its role and keys. */
+.radio {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-content: center;
+  margin: 0;
+  border: 1.5px solid var(--lk-line-control);
+  border-radius: 50%;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.radio::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lk-primary);
+  transform: scale(0);
+}
+
+.radio:checked {
+  border-color: var(--lk-primary);
+}
+
+.radio:checked::before {
+  transform: scale(1);
+}
+
+/* Forced colours draw the system's own controls. */
+@media (forced-colors: active) {
+  .radio,
+  :global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+
+.reasonText {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.reasonLine {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.reasonNumber {
+  flex: none;
+  color: var(--lk-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Continue, Saving and the feedback wait at the thumb (§3). */
+.correction > .primary,
+.saving,
+.feedback {
+  margin-top: auto;
+}
+
+.saving {
+  padding-top: 28px;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--cloze-font);
+}
+
+/* AnswerFeedback keeps its behaviour and markup (shared with the lesson);
+   here it is the verdict line over one primary Continue. A correct answer
+   shows ✓ on the lake-fill disc (§1.4: --lake-ink on --lake-fill).
+   Its leading <style> is its first child, so the verdict div is :first-of-type. */
+.feedback {
+  display: flex;
+  flex-direction: column;
+  padding-top: 28px;
+}
+
+.feedback > section {
+  gap: 14px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  animation: lk-cloze-fade var(--lk-dur-quick) var(--lk-ease-carry) both;
+}
+
+.feedback > section:global(.answer-feedback-celebrate) {
+  background-image: none;
+  animation: lk-cloze-fade var(--lk-dur-quick) var(--lk-ease-carry) both;
+}
+
+.feedback > section > div:first-of-type {
+  gap: 10px;
+  color: var(--lk-ink);
+  font: 650 15px/22px var(--cloze-font);
+}
+
+.feedback > section > div:first-of-type > span {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.feedback > section > div:first-of-type > span:first-child {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: var(--lk-lake-fill);
+  box-shadow: none;
+  color: var(--lk-lake-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* A wrong verdict (not reached in sentences today): a ring, not a disc. */
+.feedback > section:not(:global(.answer-feedback-celebrate)) > div:first-of-type > span:first-child {
+  border: 1.5px solid var(--lk-line-control);
+  background: none;
+  color: var(--lk-ink);
+}
+
+.feedback > section > p {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font: 500 14px/20px var(--cloze-font);
+}
+
+.feedback > section > div:not(:first-of-type) {
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+
+.feedback > section > div:not(:first-of-type) > p {
+  color: var(--lk-ink-2);
+  font: 600 13px/18px var(--cloze-font);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.feedback > section > div:not(:first-of-type) > div {
+  color: var(--lk-ink);
+  font: 650 17px/24px var(--cloze-font);
+}
+
+/* Its Continue is the page's primary (§3: 56 px). */
+.feedback > section > button {
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 20px;
+  background: var(--lk-primary);
+  box-shadow: none;
+  color: var(--lk-on-primary);
+  font: 650 17px/1.2 var(--cloze-font);
+  letter-spacing: -0.005em;
+}
+
+.feedback > section > button:hover {
+  background: var(--lk-primary);
+}
+
+.feedback > section > button:active {
+  opacity: 0.92;
+}
+
+/* "Couldn't save this attempt. Try again." */
+.alert {
+  margin: 12px 0 0;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: var(--lk-ink);
+  font: 600 14px/20px var(--cloze-font);
+}
+
+/* ── Buttons (§3: primary 56, secondary 52; §2 button 17) ───────────────── */
+.primary,
+.secondary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary {
+  min-height: 56px;
+  border: 0;
+  padding: 0 20px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/1.2 var(--cloze-font);
+}
+
+.primary:active {
+  opacity: 0.92;
+}
+
+.primary:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.secondary {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  padding: 6px 20px;
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 17px/1.2 var(--cloze-font);
+}
+
+@media (hover: hover) {
+  .choice:hover,
+  .secondary:hover {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+}
+
+/* ── Waiting, and the states without a sentence ─────────────────────────── */
+.finding {
+  margin-top: var(--cloze-anchor);
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--cloze-font);
+}
+
+.finding p {
+  margin: 0;
+}
+
+/* Typing is off, no sentence ready, a failed load: the words at the anchor,
+   the way on at the thumb. */
+.state {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-top: var(--cloze-anchor);
+}
+
+.state > .primary,
+.stateActions {
+  margin-top: auto;
+}
+
+.stateActions {
+  display: grid;
+  gap: 12px;
+}
+
+.stateTitle {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 700 22px/28px var(--cloze-font);
+  letter-spacing: -0.02em;
+}
+
+.stateText {
+  margin: 8px 0 28px;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--cloze-font);
+  text-wrap: pretty;
+}
+
+/* The Sentences emblem (§7.3, stepping stones), as on Home's Sentences row. */
+.emblem {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+}
+
+/* ── The set's end ──────────────────────────────────────────────────────── */
+.summary {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-top: var(--cloze-anchor);
+}
+
+/* §2 page title (28/34, 750), as "Session complete". */
+.summaryTitle {
+  margin: 0;
+  color: var(--lk-ink);
+  font: 750 28px/34px var(--cloze-font);
+  letter-spacing: -0.028em;
+}
+
+.summarySub {
+  margin: 6px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 15px/22px var(--cloze-font);
+}
+
+.list {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--lk-hairline);
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  border-bottom: 1px solid var(--lk-hairline);
+  padding: 13px 0 14px;
+}
+
+/* Each sentence as it reads, completed: Source Serif 4 with the answer in
+   weight and the lake underline. */
+.rowSentence.rowSentence {
+  margin: 0;
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 27px;
+  overflow-wrap: break-word;
+}
+
+.rowAnswer {
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lk-lake);
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.rowEnglish {
+  margin: 2px 0 0;
+  color: var(--lk-ink-2);
+  font: 500 14px/20px var(--cloze-font);
+}
+
+/* "Comes back soon": its own 12 px line, as "already knew" at session end. */
+.rowNote {
+  margin: 4px 0 0;
+  color: var(--lk-ink);
+  font: 600 12px/16px var(--cloze-font);
+  letter-spacing: 0.01em;
+}
+
+/* Another set (56) over Done (52), pinned at the thumb under a surface fade,
+   so a long set scrolls beneath them (§3 "Session end dock"). */
+.dock {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: calc(-1 * var(--cloze-pad-bottom));
+  padding: 24px 0 var(--cloze-pad-bottom);
+  background: linear-gradient(180deg, transparent, var(--lk-canvas) 24px);
+}
+
+/* ── Report a problem with this sentence (the shared sheet, on this page) ── */
+/* The sheet floats on --lk-sheet with 22 px top corners (§1.1, §3). Its
+   markup is shared with every screen, so only this page's copy is restyled,
+   by element; inline and utility colours give way to the role tokens. It is
+   portaled to <body>, outside .page, so it names the font itself. */
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) {
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (min-width: 640px) {
+  :global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) {
+    border-radius: 22px;
+  }
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) > div:first-child {
+  background: var(--lk-hairline);
+}
+
+:global(body):has(.page) :global(#report-problem-title) {
+  font: 700 20px/26px var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) :is(p, legend, label, button[role="switch"]) {
+  color: var(--lk-ink);
+}
+
+:global(body):has(.page) :global(#report-problem-title) + div {
+  border: 1px solid var(--lk-hairline);
+  background: none;
+}
+
+:global(body):has(.page) :global(#report-problem-title) + div [lang="en"],
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) label > span {
+  color: var(--lk-ink-2);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) fieldset > label {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: none;
+  font-weight: 600;
+}
+
+/* Its checkboxes are drawn as the page's reason radios are (.radio). */
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) input[type="checkbox"] {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-content: center;
+  margin: 0;
+  border: 1.5px solid var(--lk-line-control);
+  border-radius: 5px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 5px;
+  border-bottom: 2px solid var(--lk-on-primary);
+  border-left: 2px solid var(--lk-on-primary);
+  opacity: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) input[type="checkbox"]:checked {
+  border-color: var(--lk-primary);
+  background: var(--lk-primary);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) input[type="checkbox"]:checked::before {
+  opacity: 1;
+}
+
+/* "This is an app problem": the switch's track and thumb in the role tokens. */
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) button[role="switch"] > span {
+  border-color: var(--lk-line-control);
+  background: transparent;
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) button[role="switch"] > span > span {
+  background: var(--lk-ink-2);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) button[role="switch"][aria-checked="true"] > span {
+  border-color: var(--lk-primary);
+  background: var(--lk-primary);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) button[role="switch"][aria-checked="true"] > span > span {
+  background: var(--lk-on-primary);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) textarea {
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: none;
+  color: var(--lk-ink);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) textarea:focus-visible,
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) :is(a, button, input):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) :is(button, a):is(:global(.primary-action), :global(.chunky-card)) {
+  min-height: 52px;
+  border-radius: 14px;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) :global(.primary-action) {
+  border: 0;
+  background: var(--lk-primary) !important;
+  color: var(--lk-on-primary);
+}
+
+:global(body):has(.page) :global(dialog[aria-labelledby="report-problem-title"]) :global(.chunky-card) {
+  border: 1px solid var(--lk-line-control);
+  background: none;
+  color: var(--lk-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .filled,
+  .feedback > section,
+  .feedback > section:global(.answer-feedback-celebrate) {
+    animation: none;
+  }
+}
+
+/* CSS Modules scope animation names, so the fade is local. */
+@keyframes lk-cloze-fade {
+  from {
+    opacity: 0;
+  }
+}

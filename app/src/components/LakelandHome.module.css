@@ -1,0 +1,938 @@
+/*
+ * Home uses shared Lakeland colour and type tokens. This module lays out the header, next
+ * lesson and practice rows.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandHome");
+
+.page {
+  --lk-home-width: 560px;
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* The whole screen is canvas, overscroll included; no film grain. */
+:global(html[data-next-build]) :global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+/* Anchored controls clear the sticky header. */
+:global(html[data-next-build]):has(.page) {
+  scroll-padding-top: calc(var(--app-navigation-height, 56px) + 8px);
+}
+
+/* Focus is the blue ring here, never amber: amber marks where the learner
+   is. A heading or region focused by script (tabindex -1) keeps no ring, as
+   everywhere. */
+.page :focus-visible:not([tabindex="-1"]),
+:global(html[data-next-build]):has(.page) :global(.skip-link:focus-visible) {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── The landscape header ─────────────────────────────────────────────── */
+
+.landscape {
+  position: relative;
+  width: 100%;
+  max-width: var(--lk-home-width);
+  margin: 0 auto;
+}
+
+/* The guest line lies over the sky, taking no height of its own. */
+.guest {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.column {
+  position: relative;
+  width: 100%;
+  max-width: var(--lk-home-width);
+  margin: 0 auto;
+  padding: 0 24px 32px;
+}
+
+.greetingRow {
+  margin: -4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.greeting {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 40px;
+}
+
+.greetingEnglish {
+  margin: 2px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+
+/* A notice, the lake card or a saved session: 16 px apart. */
+.slot {
+  margin-top: 16px;
+}
+
+.slot:empty,
+.resume:empty {
+  display: none;
+}
+
+.syncNotice {
+  margin-bottom: 20px;
+}
+
+.syncNotice a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.notice {
+  margin: 16px 0 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  color: var(--lk-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.noticeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 2px;
+}
+
+.noticeAction {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lk-lake-ink);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ── A lake reached: the way to its moment ─────────────────────────────── */
+
+.lakeCard {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--lk-lake) 35%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--lk-lake-fill) 55%, var(--lk-canvas));
+  color: var(--lk-ink);
+  text-decoration: none;
+}
+
+.lakeCardText {
+  min-width: 0;
+}
+
+.lakeCardTitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+.lakeCardAction {
+  display: block;
+  margin-top: 2px;
+  color: var(--lk-lake-ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 18px;
+}
+
+/* ── The next step ────────────────────────────────────────────────────── */
+
+.next {
+  position: relative;
+  margin-top: 12px;
+  margin-bottom: var(--lk-ui-edge);
+  padding: 16px;
+  border: 1px solid var(--lk-ui-line);
+  border-radius: var(--lk-ui-card-radius);
+  background: var(--lk-ui-paper);
+  color: var(--lk-ui-ink);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-line-edge);
+}
+
+.nextHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nextCopy {
+  flex: 1;
+  min-width: 0;
+}
+
+.homeGlyph {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid var(--lk-ui-line);
+  border-radius: 18px;
+  background: var(--lk-ui-paper);
+  color: var(--lk-ui-ink);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-line-edge);
+  vertical-align: middle;
+}
+
+.homeGlyphDrawing {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  margin: 4px 0 0;
+  color: var(--lk-ui-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: var(--lk-ui-target-min);
+  min-height: 56px;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 11px 19px;
+  border: 1px solid transparent;
+  border-radius: var(--lk-ui-radius);
+  background: var(--lk-ui-action);
+  color: var(--lk-ui-on-action);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-action-edge);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--lk-ui-press-ms) var(--lk-ui-ease);
+}
+
+.primary:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(var(--lk-ui-edge));
+  box-shadow: none;
+  transition-duration: var(--lk-ui-press-down-ms);
+}
+
+.primary:disabled {
+  background: var(--lk-ui-disabled);
+  color: var(--lk-ui-on-disabled);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+  opacity: 1;
+}
+
+/* A held action keeps its enabled colours and edge, and stays focusable. */
+.next [aria-disabled="true"] {
+  transform: none;
+}
+
+.next :focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--lk-ui-focus);
+  outline-offset: 2px;
+}
+
+.quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+  margin-top: 4px;
+  color: var(--lk-ui-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.quietStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+
+.quietSeparator {
+  flex: none;
+}
+
+.review {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: var(--lk-ui-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+button.review {
+  color: var(--lk-ui-action);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.choose {
+  display: flex;
+  justify-content: center;
+}
+
+.chooseLink {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 4px;
+  border-radius: var(--lk-ui-radius);
+  color: var(--lk-ui-action);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-ui-action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.chooseLink:hover {
+  text-decoration-color: var(--lk-ui-action);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary {
+    transition: none;
+  }
+
+  .primary:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+    box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-action-edge);
+    filter: brightness(0.92);
+  }
+}
+
+/* Loading: the next step's shape, still. */
+.bar {
+  display: block;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lk-ui-ink) 8%, transparent);
+}
+
+.barTitle {
+  width: 70%;
+  height: 56px;
+}
+
+.barLine {
+  width: 65%;
+  height: 22px;
+  margin-top: 4px;
+}
+
+.barButton {
+  height: 56px;
+  margin-top: 12px;
+  border-radius: var(--lk-ui-radius);
+}
+
+.barReview {
+  width: 100px;
+  height: 20px;
+}
+
+/* ── Quiet rows: Grammar, Sentences, Learn now, progress ────────────── */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--lk-hairline);
+  border-radius: 0;
+  background: none;
+  color: var(--lk-ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.row:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+
+.rowIcon {
+  display: flex;
+  align-items: center;
+  color: var(--lk-ink-2);
+}
+
+/* Keep row icons scoped to their direct children so the unlock emblem retains its own size. */
+.rowIcon > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.rowTitle {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.rowMeta {
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+.newMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lk-lake-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.newMark::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--lk-lake);
+  content: "";
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--lk-ink-2);
+}
+
+/* Progress counts, folded away under the last row. */
+.stats > summary {
+  list-style: none;
+}
+
+.stats > summary::-webkit-details-marker {
+  display: none;
+}
+
+.stats[open] .chevron {
+  transform: rotate(90deg);
+}
+
+.statsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+  padding: 4px 0 16px 38px;
+}
+
+.stat {
+  min-width: 0;
+}
+
+.stat dt {
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Short phones: the next step and the saved session fit above the tabs. Rules
+   here follow the base rules they override. */
+@media (max-height: 700px) {
+  .greetingRow {
+    margin: -12px 0 0;
+  }
+
+  .slot {
+    margin-top: 12px;
+  }
+
+  /*
+   * Remove only the decorative tile from flow and clip its paint.
+   * Text and actions retain their full sizes.
+   */
+  .homeGlyph {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .next {
+    margin-top: 8px;
+  }
+
+  .detail {
+    margin-top: 2px;
+  }
+
+  .primary {
+    margin-top: 8px;
+  }
+}
+
+/* ── Look families: Home (the design hand-off's home screen) ──────────────
+   Scenery is its own area at the top with no text on it: the guest line sits
+   above it, the greeting below it in the course text face. Storybook: the
+   next step on a soft card with an amber icon tile. Retro: the scene in a
+   lined panel, the greeting with a block cursor, the next step in a frame
+   lined in the "you are here" ink. The drawings of app/src/art are the
+   scenery, one place per course language (components/scene/Scene). */
+
+:global(html[data-look-family]) .guest {
+  position: static;
+}
+
+:global(html[data-look-family]) .scenery {
+  margin: 0;
+}
+
+:global(html[data-look-family]) .greetingRow {
+  margin: 16px 0 0;
+}
+
+/* Retro's panel lines up with the column. Wider than a phone, Storybook's
+   scene no longer touches the screen's edges, so it is a card, not a band. */
+:global(html[data-look-family="retro"]) .landscape {
+  padding: 12px 24px 0;
+}
+
+/* Retro on a phone: the guest line sits on the panel's 24 px inset, not a
+   second 24 px inside it, so the status starts where the column's text does;
+   and it grows with its text, so a wrapped status never runs into the scene's
+   top line (the scene follows it with no gap). One line keeps the 36 px row
+   and its 44 px links still overhang it by 4 px; a wrapped status keeps 4 px
+   above and below its text. */
+@media (max-width: 639px) {
+  :global(html[data-look-family="retro"]) .guest {
+    height: auto;
+    min-height: 36px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  :global(html[data-look-family="retro"]) .guest > p {
+    padding-block: 4px;
+  }
+
+  :global(html[data-look-family="retro"]) .guest a {
+    margin-block: -4px;
+  }
+}
+
+@media (min-width: 600px) {
+  :global(html[data-look-family="storybook"]) .landscape {
+    padding: 16px 24px 0;
+  }
+
+  :global(html[data-look-family="storybook"]) .scenery {
+    border-radius: var(--radius-card);
+  }
+}
+
+:global(html[data-look-family]) .greeting[lang] {
+  font-family: var(--font-target);
+  font-size: calc(35px * var(--font-target-k));
+  font-weight: var(--font-target-weight);
+  letter-spacing: var(--font-target-tracking);
+}
+
+:global(html[data-look-family]) .greetingEnglish {
+  margin-top: 0;
+  font-family: var(--font-meaning);
+  font-size: calc(14px * var(--font-meaning-k));
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* The next step: a soft card. */
+:global(html[data-look-family="storybook"]) .next {
+  margin-top: 8px;
+  padding: 18px 18px 8px;
+  border: 0;
+  box-shadow: var(--c-shadow-card);
+}
+
+:global(html[data-look-family="storybook"]) .nextHeading {
+  align-items: flex-start;
+  gap: 14px;
+}
+
+:global(html[data-look-family="storybook"]) .homeGlyph {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  background: var(--t-current-bg);
+  box-shadow: none;
+  color: var(--t-on-current-bg);
+}
+
+:global(html[data-look-family]) .next > [data-meter] {
+  margin-top: 14px;
+}
+
+:global(html[data-look-family]) .primary {
+  min-height: var(--c-action-h);
+  margin-top: 14px;
+}
+
+:global(html[data-look-family]) .row {
+  min-height: 52px;
+}
+
+:global(html[data-look-family]) .rowTitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Retro. */
+:global(html[data-look-family="retro"]) .greetingRow {
+  margin: 12px 0 0;
+}
+
+:global(html[data-look-family="retro"]) .greeting[lang] {
+  font-size: calc(25px * var(--font-target-k));
+  line-height: 32px;
+}
+
+:global(html[data-look-family="retro"]) .greetingEnglish {
+  font-size: calc(13px * var(--font-meaning-k));
+  font-weight: 500;
+}
+
+:global(html[data-look-family="retro"]) .next {
+  margin-bottom: 0;
+  padding: 14px 14px 6px;
+  border: 2px solid var(--t-warning);
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .nextHeading {
+  align-items: flex-start;
+}
+
+:global(html[data-look-family="retro"]) .homeGlyph {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--t-warning);
+  background: none;
+  box-shadow: none;
+  color: var(--t-warning);
+}
+
+:global(html[data-look-family="retro"]) .title {
+  font-size: 19px;
+  line-height: 24px;
+}
+
+:global(html[data-look-family="retro"]) .detail {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+:global(html[data-look-family="retro"]) .primary {
+  width: calc(100% - var(--c-edge-x));
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+  font-size: 0.9375rem;
+}
+
+:global(html[data-look-family="retro"]) .primary:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .primary:disabled {
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .quiet,
+:global(html[data-look-family="retro"]) .chooseLink {
+  font-size: 13px;
+}
+
+/* The quiet rows share one lined box. */
+:global(html[data-look-family="retro"]) .rows {
+  margin-top: 16px;
+  border: 2px solid var(--t-border);
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family="retro"]) .row {
+  min-height: 46px;
+  padding: 0 12px;
+  border-top: 0;
+}
+
+:global(html[data-look-family="retro"]) .rows > li + li {
+  border-top: 2px solid var(--t-border);
+}
+
+:global(html[data-look-family="retro"]) .rowTitle {
+  font-size: 14px;
+}
+
+/* Retro's block cursor after the greeting (reskin spec r4 5.2, form 5):
+   drawn by the stylesheet, so the heading's text is the greeting alone. */
+:global(html[data-look-family="retro"]) .greeting::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.2em;
+  vertical-align: -0.12em;
+  background: var(--t-text);
+  animation: lk-home-cursor 1.1s steps(1) infinite;
+}
+
+@keyframes lk-home-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-look-family="retro"]) .greeting::after {
+    animation: none;
+  }
+}
+
+/* Progress (canvas StoryProgress, RetroProgress): a tile for each state, in
+   the state's own ink, and the reviews count on one line under them. The
+   tiles are told apart by their place in PROGRESS_LABEL_ORDER (known,
+   learning, new, already knew), then reviews last; the markup is unchanged. */
+:global(html[data-look-family]) .statsList {
+  gap: 8px;
+  padding: 0 0 16px;
+}
+
+:global(html[data-look-family]) .stat {
+  --stat-ink: var(--lk-ink);
+  --stat-bg: var(--t-inset);
+  padding: 10px 14px 12px;
+  border-radius: 20px;
+  background: var(--stat-bg);
+}
+
+:global(html[data-look-family]) .stat:nth-child(1) {
+  --stat-ink: var(--t-correct);
+  --stat-bg: var(--t-correct-bg);
+}
+
+:global(html[data-look-family]) .stat:nth-child(2) {
+  --stat-ink: var(--t-on-current-bg);
+  --stat-bg: var(--t-current-bg);
+}
+
+:global(html[data-look-family]) .stat:nth-child(4) {
+  --stat-ink: var(--t-hint);
+  --stat-bg: var(--t-hint-bg);
+}
+
+:global(html[data-look-family]) .stat dt {
+  color: var(--stat-ink);
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .stat dt + dd {
+  color: var(--stat-ink);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 34px;
+  letter-spacing: -0.03em;
+}
+
+:global(html[data-look-family]) .stat:last-child {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--t-surface);
+  box-shadow: 0 1px 0 var(--t-card-edge);
+}
+
+:global(html[data-look-family]) .stat:last-child dt {
+  color: var(--lk-ink);
+}
+
+:global(html[data-look-family]) .stat:last-child dt + dd {
+  color: var(--lk-ink);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+:global(html[data-look-family="retro"]) .statsList {
+  gap: 10px;
+  padding-top: 10px;
+}
+
+:global(html[data-look-family="retro"]) .stat {
+  --stat-ink: var(--t-text-secondary);
+  --stat-line: var(--t-border-strong);
+  padding: 8px 10px 10px;
+  border: 2px solid var(--stat-line);
+  background: var(--t-surface);
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .stat:nth-child(1) {
+  --stat-ink: var(--t-correct);
+  --stat-line: var(--t-correct);
+}
+
+:global(html[data-look-family="retro"]) .stat:nth-child(2) {
+  --stat-ink: var(--t-warning);
+  --stat-line: var(--t-warning);
+}
+
+:global(html[data-look-family="retro"]) .stat:nth-child(4) {
+  --stat-ink: var(--t-hint);
+  --stat-line: var(--t-hint);
+}
+
+:global(html[data-look-family="retro"]) .stat dt {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:global(html[data-look-family="retro"]) .stat dt + dd {
+  color: var(--lk-ink);
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+:global(html[data-look-family="retro"]) .stat:last-child {
+  padding: 6px 10px;
+}
+
+:global(html[data-look-family="retro"]) .stat:last-child dt {
+  color: var(--t-text-secondary);
+}
+
+:global(html[data-look-family="retro"]) .stat:last-child dt + dd {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* ── From 1024 px: the content column is up to 720 px (look-storybook.css,
+   --content-max), beside the rail. ─────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .page {
+    --lk-home-width: calc(var(--content-max) + 48px);
+  }
+}

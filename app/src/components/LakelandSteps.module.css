@@ -1,0 +1,1662 @@
+/* Lakeland styles for study prompts, feedback, review ratings and session pauses. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandSteps");
+
+/* The self-contained lesson card rules share this existing lazy sheet.
+   The lesson's page and connecting selectors stay in LakelandLesson. */
+
+/* The flashcard (FlashFrame): the card answers a tap anywhere, as today; the
+   labelled button below is the control. It fills the space between the step
+   label and the pinned actions, in two equal halves (flex 1 1 0) split by a
+   quiet hairline, inset from the edges. Everything in it is centred. */
+.lessonCardAnchor {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* A half never shrinks below what is in it (the flex minimum is its
+   content), so a tall answer makes the step scroll in its column rather
+   than clip or overlap. */
+.lessonCardHalf {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+}
+
+.lessonCardAnswerMain {
+  min-width: 0;
+  flex: none;
+}
+
+.lessonCardAnswerMore {
+  min-width: 0;
+  flex: none;
+}
+
+/* The gap under the main line lives in the details (not the spring), so the
+   answer block stays centred while optional details fit. */
+.lessonCardAnswerMore > * {
+  padding-top: 14px;
+}
+
+/* An absent details block must not reserve the forms gap. */
+.lessonCardAnswerMore > [data-lk-details]:empty {
+  padding-top: 0;
+}
+
+.lessonCardWordSlot {
+  position: relative;
+  min-width: 0;
+}
+
+.lessonCardWord {
+  display: block;
+  height: auto;
+  min-height: 54px;
+  margin: 0;
+  color: var(--lk-ink);
+  text-align: center;
+  font-size: 37px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  white-space: normal;
+  /* Never inside a word (CARD-FIT): useCardFit sets the size to the longest
+     word (lib/cardFit.ts); a phrase wraps between its words only. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* One word, with its article if it has one ("ett namn"): it does not break. */
+.lessonCardWord .lessonCardUnit {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* The article sits beside its word, a little apart (as before). */
+.lessonCardWord .lessonCardUnit:has(> .lessonCardPrefix) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+}
+
+/* The last resort (lib/cardFit.ts): a word that would need less than the
+   minimum size, as a very long compound in a narrow column, breaks inside
+   itself rather than overflow the card. */
+.lessonCardWord[data-fit="break"] .lessonCardUnit {
+  display: inline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .lessonCardWord {
+    font-size: 46px;
+  }
+}
+
+/* A phrase past 36 breaks between its words, never inside one (heroWord.ts). */
+.lessonCardWordWrap {
+  height: auto;
+  min-height: 64px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lessonCardWordWrap .lessonCardUnit {
+  white-space: nowrap;
+}
+
+/* The last resort (heroWord.ts "anywhere"): a word too wide even at the 16 px
+   floor, as a long compound in a narrow column at 150-200% zoom, breaks
+   inside itself rather than overflow or be clipped. */
+.lessonCardWordWrap.lessonCardWordBreak .lessonCardUnit {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* An article or infinitive marker ("ett namn", "att tala"): a smaller,
+   quieter companion word, as on today's card. Its own line-height keeps the
+   word's 64 px line box. */
+.lessonCardPrefix {
+  color: var(--lk-ink-2);
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* A copy at 46 px (the card word's largest size), out of sight, that the size is measured from. Its box has
+   no size and clips it, so a long word's copy (928 px for the 34-letter
+   compound) never widens the page: a phone would scroll sideways into
+   nothing. Clipping doesn't change what the copy measures. */
+.lessonCardMeasureBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.lessonCardMeasure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 46px;
+  white-space: nowrap;
+}
+
+.lessonCardMeaningLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+/* The answer's main line on the back of the card. */
+.lessonCardMeaningText {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 2.25rem;
+  /* Never inside a word (CARD-FIT-2LINE): useCardFit sets the size so the meaning takes two
+     lines at most; only the last resort below breaks a word. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.lessonCardMeaningText[data-fit="break"] {
+  overflow-wrap: anywhere;
+}
+
+/* One sense of a meaning (SenseText): moves to the next line whole, and is
+   never wider than the column. */
+.lessonCardSenseUnit {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.lessonCardSense {
+  margin: 4px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.lessonCardConcealed {
+  visibility: hidden;
+}
+
+.lessonCardRegister {
+  display: inline-flex;
+  flex: none;
+  min-height: 1.5rem;
+  align-items: center;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  padding: 0 9px;
+  color: var(--lk-ink-2);
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* A choose step's rest: the hairline (inset like the flashcard's), the meta
+   line, then what the answer adds. */
+.lessonCardRest {
+  margin-top: 26px;
+  background: linear-gradient(var(--lk-hairline), var(--lk-hairline)) top center / calc(100% - 128px) 1px no-repeat;
+}
+
+/* §4: the meaning and the example arrive (opacity and at most 4 px). */
+.lessonCardArrive {
+  animation: lk-carry var(--lk-dur-carry) var(--lk-ease-carry) both;
+}
+
+/* Recall it: the word appears in its place without moving. */
+.lessonCardAppear {
+  animation: lk-fade var(--lk-dur-carry) var(--lk-ease-carry) both;
+}
+
+.lessonCardForms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  margin: 0;
+}
+
+.lessonCardForm {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.lessonCardFormLabel {
+  color: var(--lk-ink-2);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+}
+
+.lessonCardFormValue {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.lessonCardUsedAs {
+  margin-top: 22px;
+}
+
+.lessonCardAnswerMore > * > :first-child {
+  margin-top: 0;
+}
+
+.lessonCardUsedAsLabel {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.lessonCardFrame + .lessonCardFrame {
+  margin-top: 10px;
+}
+
+.lessonCardFrameText {
+  margin: 4px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.5rem;
+}
+
+.lessonCardFrameExample {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.lessonCardFrameEn {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+}
+
+/* The example sentence: Source Serif 4, 26/34, one string, no translation. */
+.lessonCardExample {
+  margin: 24px 0 0;
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 1.625rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 2.125rem;
+  /* Two lines at most, balanced, and never inside a word (CARD-FIT-2LINE): the page's
+     inherited wrap rule is set aside for this face. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.lessonCardExample[data-fit="break"] {
+  overflow-wrap: anywhere;
+}
+
+.lessonCardExample b {
+  font-weight: 600;
+}
+
+/* ── The thumb zone (§3) ──────────────────────────────────────────────────
+   Pinned to the bottom of the stage, so a long card scrolls under it and
+   "Show meaning" and "Continue" keep one place. The padding and negative
+   margin match the page's bottom padding, so pinned and unpinned agree. */
+.lessonCardActions {
+  position: sticky;
+  z-index: 3;
+  /* Above the on-screen keyboard while one is open (--lk-kb, see .page). */
+  bottom: var(--lk-kb, 0px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: calc(-1 * var(--study-pad-bottom));
+  padding: 12px 0 var(--study-pad-bottom);
+  background: var(--lk-canvas);
+  box-shadow: 0 0 0 100vmax var(--lk-canvas);
+  clip-path: inset(0 -100vmax);
+}
+
+.lessonCardActions[data-lk-learn-actions] {
+  padding-top: var(--lk-learn-action-pad, 12px);
+}
+
+.lessonCardPrimary {
+  display: inline-flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 16px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  cursor: pointer;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+.lessonCardPrimary:active {
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lessonCardArrive,
+  .lessonCardAppear {
+    animation: none;
+  }
+}
+
+@keyframes lk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lk-carry {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ── A step ───────────────────────────────────────────────────────────────
+   It starts where the step label (or a review's eyebrow row) ends, like the
+   See-it card: the check row and the report flag hang above it on the
+   label's line and the gap over it, so nothing in it moves when they show. */
+.step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  animation: lk-steps-in var(--lk-dur-step-in) ease-out both;
+}
+
+/* Audio mirrors LakelandLesson's .flag at the label's left end. */
+.audio {
+  position: absolute;
+  z-index: 4;
+  top: calc(-0.5625rem - 22px);
+  left: -12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+  animation: lk-steps-fade 120ms ease-out both;
+}
+
+.audio:hover {
+  color: var(--lk-ink);
+}
+
+.audio:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+.audio[data-lk-restored] {
+  animation: none;
+}
+
+/* The check row (§3): "✓ That's right" on graded steps, empty until
+   answered, in the gap between the header and the step label: 42 px under
+   the header on a tall phone (the frame's 142 against the label's 186), and
+   never closer than 4 px to it on a short one. */
+.checkRow {
+  position: absolute;
+  top: calc(-1.125rem - min(var(--lk-anchor-gap) - 4px, 44px));
+  /* Centred, with the step label's room on both sides. */
+  right: 56px;
+  left: 56px;
+  display: flex;
+  /* The mark's height: the row is the same box empty and answered. */
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+  color: var(--lk-ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.375rem;
+}
+
+.verdict {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  animation: lk-mark-in var(--lk-mark-ease) ease-out both;
+}
+
+.restored {
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* The check mark (§1.2 --lake-fill disc, --lake-ink check) and its
+   counterpart for a miss; states never rest on colour alone. */
+.mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  animation: lk-mark-in var(--lk-mark-ease) ease-out both;
+}
+
+/* The verdict already carries its mark through the same ease. */
+.verdict .mark {
+  animation: none;
+}
+
+.mark[data-mark="right"] circle {
+  fill: var(--lk-lake-fill);
+}
+
+.mark[data-mark="right"] path {
+  fill: none;
+  stroke: var(--lk-lake-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.mark[data-mark="wrong"] circle {
+  fill: none;
+  stroke: var(--lk-line-control);
+  stroke-width: 1.25;
+}
+
+.mark[data-mark="wrong"] path {
+  fill: none;
+  stroke: var(--lk-ink-2);
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+/* ── The word anchor on a graded step ─────────────────────────────────────
+   The See-it card's word, meaning slot, hairline and meta line; the gaps
+   under the slot close up on a short phone so the choices keep their
+   place in the thumb zone (26 → 14 px, 15 → 12 px from 844 to 667 tall). */
+.anchor {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  /* Centred, in the space above the choices. */
+  justify-content: center;
+  /* Air above and below on a tall phone; none on 375 × 667, where the anchor,
+     the choices and the pinned actions only just fit. */
+  padding: clamp(0px, calc((100svh - 667px) * 0.0678), 12px) 0;
+  text-align: center;
+}
+
+/* Choose the word's cue: one line at 375 × 667 (28 px), 40 px from 844 up. */
+.anchor .chooseCue {
+  font-size: min(10.5vw, clamp(1.75rem, calc(1.75rem + (100svh - 667px) * 0.0678), 2.5rem));
+}
+
+.step .restCompact {
+  margin-top: clamp(14px, calc(14px + (100svh - 667px) * 0.0678), 26px);
+  /* The answer's slot under the hairline. */
+  padding-top: clamp(10px, calc(10px + (100svh - 667px) * 0.0339), 16px);
+}
+
+.step .metaCompact {
+  margin-top: clamp(12px, calc(12px + (100svh - 667px) * 0.017), 15px);
+}
+
+/* "Used as", laid out from the start (unseen) so its arrival moves nothing. */
+.frames {
+  margin-top: 14px;
+}
+
+.framesLabel {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.frameText {
+  margin: 4px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.5rem;
+}
+
+.frameExample {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.frameEn {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+}
+
+.concealed {
+  visibility: hidden;
+}
+
+/* ── The thumb zone of a choose step ──────────────────────────────────────
+   Its hint and the choices, at the bottom of the step, directly above the
+   pinned action slot (LearnActions: Continue's 56 px slot, then "Already
+   knew" or "I already know this word"). The choices are compact (52 px, 8 px
+   apart; 46 on a short phone) so the stack sits low, in reach of the thumb;
+   the prompt is centred in the space above (.anchor). */
+.thumb {
+  display: grid;
+  gap: clamp(6px, calc(6px + (100svh - 667px) * 0.0113), 8px);
+  margin-top: auto;
+  padding-top: clamp(0px, calc((100svh - 667px) * 0.0452), 8px);
+}
+
+.label {
+  margin: 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.choices {
+  display: grid;
+  gap: clamp(6px, calc(6px + (100svh - 667px) * 0.0113), 8px);
+}
+
+.choices[data-columns="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choices[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Equal weight until one is chosen: a 1 px --line-control edge on the page,
+   none shaded or pre-highlighted. */
+.choice {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(44px, calc(44px + (100svh - 667px) * 0.0452), 52px);
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  /* The text is centred; the mark (right) and the key hint (left, wide
+     screens) hang at the edges in the room both sides keep for them. */
+  padding: 0 44px;
+  background: transparent;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.375rem;
+  text-align: center;
+}
+
+.choices[data-columns] .choice {
+  justify-content: center;
+  padding: 0 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Hover tints only where there is a pointer that hovers: on a phone a tap
+   would leave the tint behind on the next step's control. */
+@media (hover: hover) {
+  .choice:hover:enabled,
+  .grade:hover,
+  .secondary:hover {
+    background: color-mix(in srgb, var(--lk-ink) 5%, transparent);
+  }
+
+  .known:hover > span:first-child,
+  .quiet:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .switch:hover {
+    color: var(--lk-ink);
+  }
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+/* The chosen answer stays neutral while the mark beat runs. */
+.choice[data-lk-pressed] {
+  background: color-mix(in srgb, var(--lk-ink) 5%, transparent);
+}
+
+/* The answer rests to compare. The coloured edge is a separate layer:
+   only its opacity and transform animate, never its colour. */
+.choice[data-reveal="correct"],
+.choice[data-reveal="picked"] {
+  border-color: transparent;
+  color: var(--lk-ink);
+}
+
+.choice[data-reveal="correct"]::before,
+.choice[data-reveal="picked"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--lk-ink-2);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: lk-mark-in var(--lk-mark-ease) ease-out both;
+}
+
+.choice[data-reveal="correct"]::before {
+  border-color: var(--lk-lake);
+  box-shadow: inset 0 0 0 1px var(--lk-lake);
+}
+
+.choice[data-reveal="other"] {
+  border-color: var(--lk-hairline);
+  color: var(--lk-ink-2);
+}
+
+.choiceText {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.choices[data-columns] .choiceText {
+  flex: 0 1 auto;
+}
+
+.step[data-lk-step="choose"] .choices {
+  gap: clamp(
+    4px,
+    calc(4px + (100svh - 667px) * 0.0226),
+    8px
+  );
+}
+
+.step[data-lk-step="choose"] .choiceText {
+  padding: max(
+    calc(0.2em - 3.6px),
+    clamp(
+      0px,
+      calc((100svh - 667px) * 0.0226),
+      4px
+    )
+  ) 0;
+}
+
+.step[data-lk-step="choose"] .choiceText > span {
+  vertical-align: bottom;
+}
+
+/* The mark's place is kept from the start, so a long option never rewraps. */
+.choiceMark {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+}
+
+/* The article's columns are too narrow to keep room at the edges: the mark
+   follows the text there. */
+.choices[data-columns] .choiceMark {
+  position: static;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 0;
+}
+
+.choices[data-columns] .choiceMark .mark {
+  width: 20px;
+  height: 20px;
+}
+
+/* Keyboard numbers, on wide screens only (as the See-it card's Space). */
+.kbd {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  display: none;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  flex: none;
+  align-items: center;
+  transform: translateY(-50%);
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 0.35rem;
+  color: var(--lk-ink-2);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kbd kbd {
+  font: inherit;
+}
+
+@media (min-width: 768px) {
+  .kbd {
+    display: inline-flex;
+  }
+}
+
+/*
+ * A step's pinned actions (LearnActions, in LakelandLesson's.actions): the
+ * primary's 56 px slot, filled or not, then "I already know this word" in one
+ * place under it on every step.
+ */
+.primarySlot {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+}
+
+.primarySlot > button {
+  width: 100%;
+}
+
+.primarySlot > button[data-lk-held] {
+  animation: lk-steps-fade var(--lk-dur-quick) var(--lk-ease-carry) both;
+}
+
+.knownSlot {
+  display: grid;
+}
+
+/* The row is kept, empty, where the button is not offered (a review step
+   after its answer), so Continue keeps the learn steps' place. */
+.knownRoom {
+  min-height: 44px;
+}
+
+/* Before a choice the slot is empty. On a short phone, what runs under it (a
+   long word's last choice) stays in sight and can be tapped; only the
+   button's row covers what passes beneath it. Continue fills this slot
+   during a Pace pause, so the empty-slot treatment ends with the mark. */
+div.slotOpen {
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+div.slotOpen > .knownSlot {
+  position: relative;
+  pointer-events: auto;
+}
+
+div.slotOpen > .knownSlot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8px 0 calc(-1 * var(--study-pad-bottom, 30px));
+  background: var(--lk-canvas);
+  /* Full-bleed sideways without widening the page, as .actions does. */
+  box-shadow: 0 0 0 100vmax var(--lk-canvas);
+  clip-path: inset(0 -100vmax);
+}
+
+/* A choose step's actions follow its thumb zone directly: 12 px (the
+   group's own padding) under the last choice. */
+.step > .afterThumb {
+  margin-top: 0;
+}
+
+/* "Already knew", with its scheduling note under it: a quiet line with a
+   44 px target, not a card-sized button. */
+.known {
+  display: inline-grid;
+  min-height: 44px;
+  align-content: center;
+  justify-items: center;
+  row-gap: 1px;
+  border: 0;
+  padding: 0 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.known > span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* The key hint (kbd) shows on wide screens; the note stays one quiet line. */
+.known > span:nth-child(2) {
+  display: none;
+}
+
+.known > span:last-child {
+  color: var(--lk-ink-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+@media (min-width: 768px) {
+  .known {
+    grid-template-columns: auto auto;
+    column-gap: 8px;
+  }
+
+  .known > span:nth-child(2) {
+    display: inline-flex;
+    min-width: 1.35rem;
+    min-height: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 0.35rem;
+    font-size: 0.7rem;
+  }
+
+  .known > span:nth-child(2) kbd {
+    font: inherit;
+  }
+
+  .known > span:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Type it ──────────────────────────────────────────────────────────────
+   The flashcard frame (LakelandLesson's FlashFrame): the English cue is the
+   prompt, centred in the top half; the word is written into place in the
+   bottom half, centred, on one line at the word's size. Check, then Continue,
+   are in the pinned action slot. The answer shows in the same field; the
+   miss keeps its line under it. */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 74 px over the line, not the frame's 66: a descender at 54 px ("y" in
+   yrittää) reaches about 5 px under the 64 px line box, and a text field
+   clips what leaves its box. */
+.fieldBox {
+  position: relative;
+  display: flex;
+  height: 76px;
+  align-items: center;
+  border-bottom: 2px solid var(--lk-ink);
+}
+
+.fieldBox[data-answered] {
+  border-bottom-color: var(--lk-line-control);
+}
+
+/* Retro: a revealed answer may take two lines (card fit allows two; a
+   Pattern's answer is a sentence, and the mono runs wide), which a 76 px box
+   cannot hold: the second line ran under the underline. The box grows with
+   the answer instead. One line keeps the 76 px box and the 5 px under the
+   64 px line box that the box's height left for a descender. */
+:global(html[data-look-family="retro"]) .fieldBox[data-answered] {
+  height: auto;
+  min-height: 76px;
+  padding-block: 5px;
+}
+
+.fieldBox:has(input:focus-visible) {
+  border-bottom-color: var(--lk-focus);
+  box-shadow: 0 1px 0 var(--lk-focus);
+}
+
+.field {
+  width: 100%;
+  height: 74px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--lk-ink);
+  caret-color: var(--lk-lake);
+  font: inherit;
+  font-size: 46px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 64px;
+  /* What is typed is centred, as the word it becomes. */
+  text-align: center;
+}
+
+/* The field's own underline is its focus mark (a line, not a box). */
+.step .fieldBox .field:focus-visible {
+  outline: none;
+}
+
+.field::placeholder {
+  color: var(--lk-ink-2);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  opacity: 1;
+}
+
+/* The typed word measured at 46 px, out of sight, for the step-down rule.
+   Its box has no size and clips it, as the learn card's copy is
+   (LakelandLesson.module.css .measureBox), so a long answer's copy (1,081 px
+   for 40 letters) never widens the page: a phone would scroll sideways into
+   nothing while typing. Clipping doesn't change what the copy measures. */
+.fieldMeasureBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.fieldMeasure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 46px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  white-space: pre;
+}
+
+.fieldBox > [data-lk-word] {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.fieldBox[data-answered] > [data-lk-word],
+.answerLine > span,
+.answerLine > s {
+  animation: lk-mark-in var(--lk-mark-ease) ease-out both;
+}
+
+/* A miss keeps what was typed on its own line, struck, under the answer. */
+.answerLine {
+  display: flex;
+  /* Exactly one line, empty or not: the two sizes' baselines made it a pixel
+     taller at 150 % text, which moved Continue from where Check was. */
+  height: 1.375rem;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  white-space: nowrap;
+}
+
+.answerLine > span:first-child {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.answerLine s {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--lk-ink);
+  text-decoration-color: var(--lk-ink-2);
+  text-decoration-thickness: 1.5px;
+  text-overflow: ellipsis;
+}
+
+.primary:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* Under the field: the miss line, then Hint before the answer or "Used as"
+   after it, in one box (the two share a grid cell) so nothing moves. */
+.typeMore {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+/* The miss line shrinks to the column (its struck word ellipsises) instead of
+   pushing the page sideways. */
+.typeMore > .answerLine {
+  min-width: 0;
+}
+
+.typeUnder {
+  display: grid;
+  justify-items: center;
+}
+
+.typeUnder > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.typeHint {
+  align-self: start;
+}
+
+/* "Hint": a quiet text line with a 44 px target (§3). */
+.quiet {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0 12px;
+  background: none;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* After one hint the next counts as a miss: the line turns quiet and dashed. */
+.quiet[data-used] {
+  color: var(--lk-ink-2);
+  text-decoration-style: dashed;
+}
+
+/* ── A review's eyebrow row: the Quick review switch ──────────────────────
+   Where a lesson's step label stands, on its 18 px line, centred like it; the
+   switch's 44 px target reaches over it, and the report flag keeps the right
+   end (the same room on both sides). */
+.eyebrowRow {
+  display: flex;
+  min-height: 1.125rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--lk-anchor-gap);
+  padding: 0 56px;
+}
+
+.switch {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin: -13px 0;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 8px;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.track {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.thumbDot {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--lk-ink-2);
+  transition: transform var(--lk-dur-quick) var(--lk-ease-carry);
+}
+
+.switch[aria-checked="true"] {
+  color: var(--lk-ink);
+}
+
+.switch[aria-checked="true"] .track {
+  border-color: var(--lk-primary);
+  background: var(--lk-primary);
+}
+
+.switch[aria-checked="true"] .thumbDot {
+  background: var(--lk-on-primary);
+  transform: translateX(12px);
+}
+
+/* ── The review card's thumb zone ─────────────────────────────────────────
+   "Show meaning", then the four grades in its place: equal size and weight
+   (70), the interval small under each, and "Already knew" on the quiet line
+   under them, where the flip's hint stood. */
+.hintLine {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* The review card's pinned group keeps the grades' height in every state (a
+   hidden sizer and the live state share one grid cell, the live state at the
+   bottom), so what is above it never resizes. */
+.reviewActions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.actionsSizer,
+.actionsLive {
+  display: grid;
+  min-width: 0;
+  grid-area: 1 / 1;
+  justify-items: center;
+  gap: 8px;
+}
+
+.actionsSizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.actionsLive {
+  align-self: end;
+  width: 100%;
+}
+
+.gradesSizer {
+  width: 100%;
+  height: 70px;
+}
+
+.grades {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grade {
+  display: grid;
+  min-width: 0;
+  min-height: 70px;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 4px;
+  background: transparent;
+  color: var(--lk-ink);
+  cursor: pointer;
+}
+
+.grade b {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.grade span {
+  color: var(--lk-ink-2);
+  font-size: 0.78125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.grade .kbd {
+  display: none;
+}
+
+/* The rating guide, until "Got it" (Paja 512): a screen of its own before
+   the first card turns. The title where a step label stands, then one row
+   per grade, the name in a column of its own and its meaning beside it, so
+   each reads whole on a short phone and with larger text; Got it is pinned
+   in the primary's place below. */
+.guide {
+  margin-top: var(--lk-anchor-gap);
+}
+
+/* Quick review waits for the first card: on the guide's screen the guide
+   starts where a step label does. */
+.eyebrowRow:has(+ [data-lk-review-guide]) {
+  display: none;
+}
+
+.guideTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.75rem;
+  text-align: center;
+}
+
+.guideList {
+  margin: 16px 0 0;
+  border-top: 1px solid var(--lk-hairline);
+}
+
+.guideList > div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--lk-hairline);
+  padding: 10px 0;
+}
+
+.guideList dt {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.375rem;
+}
+
+.guideList dd {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.guideNote {
+  margin: 16px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+@media (max-height: 700px) {
+  .guide {
+    margin-top: 12px;
+  }
+
+  .guideList {
+    margin-top: 12px;
+  }
+
+  .guideList > div {
+    column-gap: 12px;
+    padding: 6px 0;
+  }
+
+  .guideNote {
+    margin-top: 8px;
+  }
+}
+
+/* A secondary button (§3: 52, --line-control edge). */
+.secondary {
+  display: inline-flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+
+/* ── The Daily pause and the session's states ─────────────────────────────
+   A heading where the step label stands (§2 page title 28/34), a line of
+   text, and the actions pinned in the thumb zone as the session end's are:
+   the primary (56), then the secondary (52). */
+.state {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin-top: var(--lk-anchor-gap);
+  /* Its text blocks are centred. */
+  text-align: center;
+}
+
+.stateBare {
+  margin-top: calc(56px + var(--lk-anchor-gap));
+}
+
+.stateEyebrow {
+  margin: 0 0 6px;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 2.125rem;
+  overflow-wrap: anywhere;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.text {
+  margin: 12px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.message {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.note {
+  margin: 10px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+}
+
+.alert {
+  margin: 14px 0 0;
+  color: var(--lk-ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.375rem;
+}
+
+.glyph {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 18px;
+}
+
+/* Other unfinished sessions to discard (CheckpointStorageRecovery). */
+.extra {
+  display: grid;
+  margin-top: 16px;
+  color: var(--lk-ink-2);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.extra :global(.chunky-card) {
+  min-height: 52px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lk-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dock {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.dock > .primary,
+.dock > a,
+.dock > button {
+  width: 100%;
+}
+
+.dockNote {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.primary {
+  display: inline-flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 16px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  cursor: pointer;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+
+.primary:active {
+  opacity: 0.92;
+}
+
+.step :is(a, button, summary, [role="button"], [role="switch"]):focus-visible,
+.state ~ .dock :is(a, button):focus-visible,
+.state :is(a, button):focus-visible,
+.eyebrowRow :is(button, [role="switch"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* Resumed answers have neither an entry animation nor a mark animation. */
+.step[data-lk-restored],
+.step[data-lk-restored] *,
+.step[data-lk-restored] *::before {
+  animation: none;
+}
+
+.step[data-lk-restored] .fieldBox[data-answered] > [data-lk-word] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .audio,
+  .verdict,
+  .mark,
+  .choice[data-reveal]::before,
+  .fieldBox[data-answered] > [data-lk-word],
+  .answerLine > span,
+  .answerLine > s,
+  .track,
+  .thumbDot,
+  .primarySlot > button[data-lk-held] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes lk-mark-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lk-steps-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lk-steps-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Look families (app/appearance/look-*.css) ────────────────────────────
+   The word takes the face chosen for text in the course language; the
+   meaning takes the meanings' face and the look's meaning ink. The primary
+   is the look's action: a pill on a raised edge (Storybook) or a square on a
+   hard offset shadow (Retro). */
+:global(html[data-look-family]) .lessonCardWord {
+  font-family: var(--font-target);
+  font-weight: var(--font-target-weight);
+  letter-spacing: var(--font-target-tracking);
+}
+
+:global(html[data-look-family]) .lessonCardMeaningText {
+  color: var(--c-meaning-ink);
+  font-family: var(--font-meaning);
+  font-size: calc(clamp(1.75rem, 9vw, 2.375rem) * var(--font-meaning-k));
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+:global(html[data-look-family]) .lessonCardSense {
+  font-family: var(--font-meaning);
+  font-size: calc(1.0625rem * var(--font-meaning-k));
+  line-height: 1.5rem;
+}
+
+:global(html[data-look-family]) .lessonCardPrimary {
+  min-height: var(--c-action-h);
+  border-radius: var(--c-radius-action);
+  background: var(--lk-ui-action);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+  color: var(--lk-ui-on-action);
+  font-weight: 800;
+  transition: transform var(--lk-ui-press-ms) var(--lk-ui-ease);
+}
+
+:global(html[data-look-family]) .lessonCardPrimary:active {
+  box-shadow: none;
+  opacity: 1;
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+}
+
+:global(html[data-look-family="retro"]) .lessonCardPrimary {
+  width: calc(100% - var(--c-edge-x));
+  justify-self: start;
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-look-family]) .lessonCardPrimary {
+    transition: none;
+  }
+
+  :global(html[data-look-family]) .lessonCardPrimary:active {
+    transform: none;
+  }
+}
+
+/* The choices' label keeps clear of the prompt card above it. */
+:global(html[data-look-family]) .label {
+  padding-top: 8px;
+}

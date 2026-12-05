@@ -1,0 +1,631 @@
+/* Lakeland styles for the lesson view. Colour comes from the shared Lakeland tokens. */
+
+/* ── The page ─────────────────────────────────────────────────────────────
+   --lk-surface, and no illustration on a lesson page. The --study-* variables
+   are ForestStudy.module.css's own: pointing them at the role tokens gives the
+   steps this module does not redraw (choose, type) the new colours, borders,
+   primary and focus without new markup. */
+.page {
+  --study-bg: var(--lk-canvas);
+  --study-panel: var(--lk-sheet);
+  --study-raised: var(--lk-sheet);
+  --study-line: var(--lk-line-control);
+  --study-ink: var(--lk-ink);
+  --study-muted: var(--lk-ink-2);
+  --study-green: var(--lk-primary);
+  --study-on: var(--lk-on-primary);
+  --study-amber: var(--lk-focus);
+  /* The action group ends 30 px above the bottom edge (§3, thumb zone). */
+  --study-pad-bottom: calc(30px + env(safe-area-inset-bottom));
+  /* §3: the step label sits 86 px below the header on a tall phone (844) and
+     36 px on 375 × 667, and the word follows it. */
+  --lk-anchor-gap: clamp(36px, calc(36px + (100svh - 667px) * 0.2825), 86px);
+
+  display: flex;
+  width: min(100%, 42rem);
+  /* --lk-kb is the on-screen keyboard's height while one is open (set on the
+     root by useKeyboardInset, Type it): the page ends where the keyboard
+     starts, so its pinned actions ride just above it. */
+  min-height: calc(100dvh - var(--app-banner-height, 0px) - var(--lk-kb, 0px));
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-inline: auto;
+  padding: 0 24px var(--study-pad-bottom);
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+}
+
+/* With the on-screen keyboard open (Type it) the step label moves up under the
+   header, so the cue and the field both stay above the pinned Check. */
+:global(html[data-lk-keyboard]) .page {
+  --lk-anchor-gap: 12px;
+  /* It ends where the keyboard starts (min-height above), not at the body's
+     bottom: the step's halves share what is between. */
+  flex-grow: 0;
+}
+
+/* And the prompt is compact while typing: a long cue (three senses) and its
+   meta line would otherwise push the field down behind Check. */
+:global(html[data-lk-keyboard]) .cue {
+  font-size: 1.75rem;
+}
+
+:global(html[data-lk-keyboard]) .promptHalf .meta {
+  display: none;
+}
+
+/* The page's surface reaches the window's edges on a wide screen too. */
+:global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+/* The offline chip takes the same place by moving, not by growing: padding
+   made it a 170 px block over the lesson's buttons. */
+:global(body):has(.page) [data-testid="offline-chip"] {
+  bottom: calc(150px + env(safe-area-inset-bottom));
+}
+
+.page :is(a, button, input, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* The prompt heading takes focus when a step mounts (useFocusPromptOnMount),
+   so keyboard and screen-reader users land on the card. It is not a control:
+   a ring round the word would read as an answer field. */
+.page h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ── Choose and type: today's layout in the new colours ──────────────── */
+/* The card is a sheet on the page, edged by a hairline; nothing is chunky. */
+.page :global(.chunky-card) {
+  box-shadow: none;
+}
+
+.page :global(.chunky-card):not(button) {
+  border-color: var(--lk-hairline) !important;
+  background: var(--lk-sheet);
+}
+
+.page :global(.session-choice-grid) > button,
+.page :global(.review-action-row) > button {
+  box-shadow: none;
+}
+
+/* A secondary button (§1.1 --line-control): the feedback's Continue. */
+.page section > button:global(.chunky-card) {
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+}
+
+.page :global(.pos-chip) {
+  border: 1px solid var(--lk-line-control) !important;
+  background: transparent !important;
+  color: var(--lk-ink-2) !important;
+}
+
+/*
+ * Choices are 52 px on a tall phone and 44 on a short one (the stack sits lower, nearer the thumb, above the action slot);
+ * a long option wraps and grows, never clipped. The review grades keep their
+ * own height (LakelandSteps).
+ */
+.page [data-numbered-choices]:not([aria-label="Review grades"]) > [data-choice-number] {
+  min-height: clamp(44px, calc(44px + (100svh - 667px) * 0.0452), 52px) !important;
+}
+
+.page :global(.primary-action) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The card flag on choose and type (the See-it flag is .flag). */
+.page :global(.header-action) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+}
+
+.page :global(.header-action):hover {
+  color: var(--lk-ink);
+}
+
+/* ── The step label (the eyebrow) ────────────────────────────────────── */
+.steps {
+  margin-top: var(--lk-anchor-gap);
+}
+
+.eyebrow {
+  margin: 0;
+  /*
+   * Centred; the
+   * same room on both sides, so it stays centred and never meets the report
+   * flag at its right end.
+   */
+  padding: 0 56px;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+/* A choose or type card keeps a little air under the label (today's card,
+   should the Lakeland steps not load; theirs start right under it). */
+.steps + :not(.flip):not([data-lk-step]) {
+  margin-top: 16px;
+}
+
+/* ── The session around the steps (redraw/session) ────────────────────────
+   A state's header block, and its one quiet line where the step label
+   stands while the session loads. */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.loading {
+  margin: var(--lk-anchor-gap) 0 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.loadingBare {
+  margin-top: calc(56px + var(--lk-anchor-gap));
+}
+
+/* A note under the header (practice, the typing step kept) and a save that
+   failed: quiet text, and an alert on the sheet. */
+.page header > p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+}
+
+.page header > [role="alert"] {
+  text-align: center;
+  border: 1px solid var(--lk-line-control) !important;
+  border-radius: 14px !important;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+}
+
+.page header > [role="alert"] p {
+  color: var(--lk-ink) !important;
+}
+
+.page header > [role="alert"] button {
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lk-ink);
+  font-weight: 600;
+}
+
+/* ── See it / Recall it: the word anchor ─────────────────────────────── */
+.flip {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  /* A new step fades in with an 8 px rise (595, amendment A4). */
+  animation: lk-step-in var(--lk-dur-step-in) ease-out both;
+}
+
+/* The report flag, 44 × 44 at the label's right end (y 173–217 against the
+   label at 186 in the frame): centred on the label (18 px tall at the default
+   text size), 12 px from the screen's edge. */
+.flag {
+  position: absolute;
+  z-index: 4;
+  top: calc(-0.5625rem - 22px);
+  right: -12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.flag:hover {
+  color: var(--lk-ink);
+}
+
+.flag svg {
+  width: 18px;
+  height: 18px;
+}
+
+.flag svg path {
+  stroke-width: 1.8;
+}
+
+/* The prompt, and the meta line right under it, centred in the top half. */
+.promptHalf {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.rule {
+  height: 1px;
+  flex: none;
+  margin: 0 64px;
+  background: var(--lk-hairline);
+}
+
+/* The answer block is centred in the bottom half as one unit: equal springs
+   above and below the main line plus its details. The lower spring extends
+   through the action group's 12 px top padding, so the block is centred
+   against the actual primary control. */
+.answerHalf {
+  padding: 8px 0;
+}
+
+.answerHalf::before,
+.answerHalf::after {
+  content: "";
+  flex: 1 1 0;
+}
+
+.answerHalf::after {
+  margin-bottom: -12px;
+}
+
+/* The meaning slot: reserved before the reveal and left empty, with nothing
+   drawn in it. What arrives is laid out, unseen, from the start, so the slot
+   already has its height and nothing below it moves. */
+.meaning {
+  display: grid;
+  min-height: 2.25rem;
+  margin-top: 4px;
+}
+
+.meaning > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* The English cue when it is the prompt (Recall it, Choose the word, Type
+   it): the same scale as the word, 44 px on a phone from 380 up. */
+.cue {
+  margin: 0;
+  font-size: clamp(1.75rem, 10.5vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  /* Never inside a word (CARD-FIT-2LINE): useCardFit sets the size so the cue takes two
+     lines at most; only the last resort below breaks a word. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.cue[data-fit="break"] {
+  overflow-wrap: anywhere;
+}
+
+/* Choose the word: the word's slot under the cue, a little apart from it. */
+.cue + .meaning {
+  margin-top: 12px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.page:has([data-lk-learn-actions]) {
+  --study-pad-bottom: calc(
+    clamp(8px, calc(8px + (100svh - 667px) * 0.1243), 30px)
+    + env(safe-area-inset-bottom)
+  );
+  --lk-learn-action-pad: clamp(
+    4px,
+    calc(4px + (100svh - 667px) * 0.0452),
+    12px
+  );
+}
+
+.page:has([data-lk-learn-actions]) .answerHalf::after {
+  margin-bottom: calc(-1 * var(--lk-learn-action-pad, 12px));
+}
+
+/* "I already know this word": a quiet line with a 44 px target. */
+.known {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  padding: 0 12px;
+  background: none;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.known:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Keyboard hints, on wide screens only (as today). */
+.kbd {
+  display: none;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kbd kbd {
+  font: inherit;
+}
+
+@media (min-width: 768px) {
+  .kbd {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip {
+    animation: none;
+  }
+}
+
+@keyframes lk-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Look families: the prompt card (design canvas pages 4 and 5) ─────────
+   The step label and the prompt under it are one card: the label block is
+   its top, the prompt frame its body. Storybook draws a white card with a
+   bar per step; Retro draws a lined frame with the label as a legend on its
+   border and a cell per step (reskin spec r4 5.2, forms 1 and 2). The DOM
+   and the accessibility tree are the same in both. */
+:global(html[data-look-family]) .page {
+  /* The card starts 12 px under the header. */
+  --lk-anchor-gap: 12px;
+}
+
+:global(html[data-look-family]) .steps {
+  position: relative;
+  margin-inline: -8px;
+  padding: 14px 52px 10px 24px;
+  border-radius: var(--c-radius-stage) var(--c-radius-stage) 0 0;
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family]) .eyebrow {
+  padding: 0;
+  text-align: left;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.steps > [data-look-meter] {
+  display: none;
+}
+
+:global(html[data-look-family]) .steps > [data-look-meter] {
+  display: flex;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+:global(html[data-look-family]) .steps > [data-look-meter] > span {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--t-progress-track);
+}
+
+:global(html[data-look-family]) .steps > [data-look-meter] > span[data-on] {
+  background: var(--t-progress);
+  /* Amber is bright by design: an edge keeps it 3:1 on a light card. */
+  box-shadow: inset 0 0 0 1px var(--t-current-edge);
+}
+
+/* The card's body: the flashcard frame (See it, Recall it) or a step's
+   prompt (choose, type). */
+:global(html[data-look-family]) .flip > [data-lk-frame],
+:global(html[data-look-family]) .steps + [data-lk-step] > div:first-of-type {
+  margin-inline: -8px;
+  padding: 0 24px 20px;
+  border-radius: 0 0 var(--c-radius-stage) var(--c-radius-stage);
+  background: var(--t-surface);
+  box-shadow: var(--c-shadow-card);
+}
+
+/* The report flag sits in the card's top right corner. */
+:global(html[data-look-family]) .flag {
+  top: calc(-1rem - 28px);
+  right: -6px;
+}
+
+/* The rule between the halves: a hairline with a small diamond. */
+:global(html[data-look-family="storybook"]) .rule {
+  position: relative;
+  margin: 0 20px;
+}
+
+:global(html[data-look-family="storybook"]) .rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--lk-ui-line-edge);
+  box-shadow: 0 0 0 7px var(--t-surface);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Give the display word of See it room to wrap. */
+:global(html[data-look-family]) .page [data-lk-word-display] > [data-lk-word-size] {
+  font-size: 61px;
+  height: auto;
+  min-height: 85px;
+  line-height: 1.15;
+}
+
+@media (min-width: 640px) {
+  :global(html[data-look-family]) .page [data-lk-word-display] > [data-lk-word-size] {
+    font-size: 76px;
+  }
+}
+
+/* The English cue and the meaning take the meanings' face. */
+:global(html[data-look-family]) .cue {
+  font-family: var(--font-meaning);
+  font-size: calc(clamp(1.75rem, 10.5vw, 2.5rem) * var(--font-meaning-k));
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .known {
+  color: var(--lk-ink-2);
+  font-weight: 700;
+}
+
+/* Retro: a lined frame, the label a legend on its top border. */
+:global(html[data-look-family="retro"]) .steps {
+  margin-top: calc(var(--lk-anchor-gap) + 8px);
+  padding: 16px 52px 6px 16px;
+  border: 2px solid var(--t-warning);
+  border-bottom: 0;
+}
+
+:global(html[data-look-family="retro"]) .eyebrow {
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 0 6px;
+  overflow: hidden;
+  background: linear-gradient(var(--lk-canvas) 50%, var(--t-surface) 50%);
+  color: var(--t-warning);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global(html[data-look-family="retro"]) .steps > [data-look-meter] {
+  width: 126px;
+  margin-top: 0;
+}
+
+:global(html[data-look-family="retro"]) .steps > [data-look-meter] > span {
+  flex: 1 1 0;
+  width: auto;
+  height: 5px;
+}
+
+:global(html[data-look-family="retro"]) .steps > [data-look-meter] > span[data-on] {
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .flip > [data-lk-frame],
+:global(html[data-look-family="retro"]) .steps + [data-lk-step] > div:first-of-type {
+  padding: 0 16px 16px;
+  border: 2px solid var(--t-warning);
+  border-top: 0;
+}
+
+/* Retro: the check row ("x Not quite") hangs 26 px above its step
+   (LakelandSteps .checkRow), which lands on whatever precedes the step. It
+   moves onto a strip at the top of the step's own body instead.
+   Learn (Type it after the label block): the strip is 28 px, the row at
+   2 px, under the label and the step meter whether the label is drawn or
+   not. */
+:global(html[data-look-family="retro"]) .steps + [data-lk-step="type"] > div:first-of-type {
+  padding-top: 28px;
+}
+
+:global(html[data-look-family="retro"]) .steps + [data-lk-step="type"] > [data-lk-check-row] {
+  top: 2px;
+}
+
+/* Review (the article question, only ever drawn after the Quick review
+   row): the switch's 44 px target overhangs the 18 px row by 13 px, so the
+   strip is 42 px and the row sits at 16 px, clear of the row and of the
+   target. */
+:global(html[data-look-family="retro"]) [data-lk-eyebrow-row] + [data-lk-step="article"] > div:first-of-type {
+  padding-top: 42px;
+}
+
+:global(html[data-look-family="retro"]) [data-lk-eyebrow-row] + [data-lk-step="article"] > [data-lk-check-row] {
+  top: 16px;
+}
+
+:global(html[data-look-family="retro"]) .flag {
+  top: calc(-5px - 28px);
+}
+
+:global(html[data-look-family="retro"]) .rule {
+  height: 0;
+  margin: 0 24px;
+  border-top: 2px dashed var(--lk-hairline);
+  background: none;
+}
+
+/* ── From 1024 px: a lesson is a centred column of at most 640 px (design
+   hand-off, "Layout"; look-storybook.css, --lesson-max). ───────────────── */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .page {
+    width: min(100%, calc(var(--lesson-max, 640px) + 48px));
+  }
+}

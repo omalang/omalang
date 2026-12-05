@@ -1,0 +1,47 @@
+/*
+ * The Undo toast in the Lakeland look. The
+ * Toaster is app-wide, so the toast looks the same on every screen, a lesson
+ * handing over to its lake included; each screen only moves it (its dock).
+ *
+ * Every rule is keyed on <html data-next-build> and on the Toaster's own
+ * markup, so the kill switch keeps today's toast as it is, markup and look.
+ * Unlayered, these rules outrank the markup's Tailwind utilities.
+ */
+
+/* On --lk-sheet with the toast's shadow, 14 px corners (§3 controls). The
+   padding gives way to the action's 44 px target: the toast stays 60 px. */
+:root[data-next-build] div[role="status"].fixed.inset-x-0.top-0 > div {
+  padding-block: 8px;
+  border-color: transparent;
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+}
+
+/* The message: 14/20, 600, in ink. */
+:root[data-next-build] div[role="status"].fixed.inset-x-0.top-0 > div > span {
+  color: var(--lk-ink);
+  font-weight: 600;
+}
+
+/* The action: lake blue, 700, a 44 px target. */
+:root[data-next-build] div[role="status"].fixed.inset-x-0.top-0 > div > button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  color: var(--lk-lake-ink);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  :root[data-next-build] div[role="status"].fixed.inset-x-0.top-0 > div > button:hover {
+    background-color: var(--lk-lake-fill);
+  }
+}
+
+/* The blue focus ring every Lakeland control has. */
+:root[data-next-build] div[role="status"].fixed.inset-x-0.top-0 > div > button:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+  border-radius: 14px;
+}

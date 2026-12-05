@@ -1,0 +1,836 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Turn 17 Finnish-nature tokens. Dark remains the product default; the
+ * existing `.dark` class and localStorage theme mechanism are unchanged. */
+
+:root {
+  color-scheme: dark;
+  /* The next build is always on, so the forest palette has exactly one
+     definition, on :root[data-next-build] below. The amber primitive has no
+     next-build twin and stays. */
+  --forest-amber: #e8bb7d;
+
+  /* Semantic aliases used by existing routes and components. */
+  --color-bg: var(--forest-bg);
+  --color-header: var(--forest-bg);
+  --color-surface: var(--forest-panel);
+  --color-surface-elevated: var(--surface-2);
+  --color-surface-raised: var(--forest-raised);
+  --color-surface-sunken: var(--forest-raised);
+  --color-surface-sunken-alt: var(--forest-panel);
+  --color-border-hairline: var(--forest-line);
+  --color-border: var(--forest-line);
+  --color-card-border: var(--forest-line);
+
+  --color-accent: var(--forest-green);
+  --color-accent-pop: var(--forest-green);
+  --color-accent-gradient: linear-gradient(90deg, var(--forest-green), var(--forest-green));
+  --color-accent-gradient-rev: linear-gradient(90deg, var(--forest-green), var(--forest-green));
+  --color-moss: var(--forest-green);
+  --color-cloudberry: var(--forest-amber);
+  --color-card-accent: linear-gradient(90deg, var(--forest-green), var(--forest-green));
+
+  --color-text: var(--forest-ink);
+  --color-text-mid: var(--forest-muted);
+  --color-text-dim: var(--forest-muted);
+  --color-text-faint: var(--ink-soft);
+  --color-text-faintest: var(--ink-soft);
+  --color-on-accent: var(--forest-on);
+  --color-on-pop: var(--forest-on);
+
+  --shadow-card: 0 4px 0 rgba(0, 0, 0, 0.4);
+  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-chunky: 0 3px 0 rgba(0, 0, 0, 0.4);
+
+  /* Grades (FSRS 1-4) retain independent status meanings and contrast. */
+  --color-grade-again: #ff4d6d;
+  --color-grade-again-bg: #2a1620;
+  --color-grade-hard: #d98a45;
+  --color-grade-hard-bg: #2a2214;
+  --color-grade-good: #8fbf6a;
+  --color-grade-good-bg: #14271d;
+  --color-grade-good-fg: #0d2417;
+  --color-grade-easy: #45a38c;
+  --color-grade-easy-bg: #14251f;
+
+
+  /* Spacing / radii (Turn 1m + Turn 2g deltas). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-chip: 9px;
+  --radius-button: 14px;
+  --radius-card-inner: 18px;
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion. */
+  --ease-flip: cubic-bezier(0.34, 1.35, 0.4, 1);
+  --duration-flip: 340ms;
+  --duration-press: 80ms;
+  --duration-advance: 240ms;
+
+  /*
+   * ── Design system v2 ─────────────────────────
+   * One semantic layer over the nine forest primitives. Surfaces step up in
+   * three levels; depth comes from elevation, not from new colours.
+   */
+  --surface-0: var(--forest-bg);
+  --surface-1: var(--forest-panel);
+  --line: var(--forest-line);
+  --ink: var(--forest-ink);
+  --ink-muted: var(--forest-muted);
+  --elev-1: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --elev-2: inset 0 1px 0 rgba(232, 239, 223, 0.05), 0 14px 32px -16px rgba(0, 0, 0, 0.65);
+  --elev-3: inset 0 1px 0 rgba(232, 239, 223, 0.07), 0 26px 52px -22px rgba(0, 0, 0, 0.78);
+  --lantern: radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--forest-amber) 13%, transparent), transparent 72%);
+  --lantern-stage: radial-gradient(60% 45% at 50% 42%, color-mix(in srgb, var(--forest-amber) 13%, transparent), transparent 72%);
+
+  /* Shape and type scale (theme-independent). */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --text-micro: 0.6875rem;
+  --text-caption: 0.8125rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-title: 1.375rem;
+  --text-h1: clamp(1.75rem, 6vw, 2.5rem);
+  --text-display: clamp(2.5rem, 11vw, 4rem);
+  --z-sticky: 10;
+  --z-nav: 30;
+  --z-toast: 40;
+  --z-overlay: 50;
+
+  /* Motion language: compositor-only (transform, opacity), one hero moment
+     per screen, everything collapses to an instant change under reduced
+     motion. Unifies the two audits' proposals. */
+  --dur-quick: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --dur-cinematic: 720ms;
+  --stagger: 70ms;
+  --ease-arrive: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-leave: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-land: var(--ease-flip);
+
+  /* Back-compat aliases used by existing markup. */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-accent: var(--color-accent);
+  --color-accent-pop: var(--color-accent-pop);
+  --color-text: var(--color-text);
+  --color-text-mid: var(--color-text-mid);
+  --color-text-dim: var(--color-text-dim);
+  --color-text-faint: var(--color-text-faint);
+  --color-text-faintest: var(--color-text-faintest);
+
+  --color-grade-again: var(--color-grade-again);
+  --color-grade-hard: var(--color-grade-hard);
+  --color-grade-good: var(--color-grade-good);
+  --color-grade-easy: var(--color-grade-easy);
+
+  /* Bundle B: Manrope-only. IBM Plex Sans (--font-plex) and Golos Text were
+     dropped from layout.tsx; every UI/body/sans role now resolves to Manrope
+     so nothing references a face that no longer loads. */
+  --font-display: var(--font-manrope);
+  --font-ui: var(--font-manrope);
+  --font-sans: var(--font-manrope);
+}
+
+/* Light mode follows the Settings toggle, never OS preference alone.
+ * Shared text, selected options and grade labels are measured on pale
+ * surfaces and their tinted variants; see docs/ux/evidence/contrast-current.json.
+ * The forest palette is shared globally so every route follows Pathways. */
+:root:not(.dark) {
+  color-scheme: light;
+  /* Daylight forest palette: the live values live on
+     :root[data-next-build]:not(.dark) below. The amber primitive has no
+     next-build twin and stays. */
+  --forest-amber: #85551f;
+  --elev-1: 0 1px 0 rgba(38, 51, 46, 0.08);
+  --elev-2: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(38, 51, 46, 0.06), 0 14px 32px -18px rgba(38, 51, 46, 0.3);
+  --elev-3: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(38, 51, 46, 0.06), 0 28px 52px -24px rgba(38, 51, 46, 0.38);
+  --lantern: radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--forest-amber) 10%, transparent), transparent 72%);
+  --lantern-stage: radial-gradient(60% 45% at 50% 42%, color-mix(in srgb, var(--forest-amber) 10%, transparent), transparent 72%);
+
+  --color-bg: var(--forest-bg);
+  --color-header: var(--forest-bg);
+  --color-surface: var(--forest-panel);
+  --color-surface-elevated: var(--surface-2);
+  --color-surface-raised: var(--forest-raised);
+  --color-surface-sunken: var(--forest-raised);
+  --color-surface-sunken-alt: var(--forest-panel);
+  --color-border-hairline: var(--forest-line);
+  --color-border: var(--forest-line);
+  --color-card-border: var(--forest-line);
+
+  --color-accent: var(--forest-green);
+  --color-accent-pop: var(--forest-green);
+  --color-accent-gradient: linear-gradient(90deg, var(--forest-green), var(--forest-green));
+  --color-accent-gradient-rev: linear-gradient(90deg, var(--forest-green), var(--forest-green));
+  --color-moss: var(--forest-green);
+  --color-cloudberry: var(--forest-amber);
+  --color-card-accent: linear-gradient(90deg, var(--forest-green), var(--forest-green));
+
+  --color-text: var(--forest-ink);
+  --color-text-mid: var(--forest-muted);
+  --color-text-dim: var(--forest-muted);
+  --color-text-faint: var(--ink-soft);
+  --color-text-faintest: var(--ink-soft);
+  --color-on-accent: var(--forest-on);
+  --color-on-pop: var(--forest-on);
+
+  --shadow-card: 0 4px 14px rgba(38, 51, 46, 0.1);
+  --shadow-sheet: 0 -6px 24px rgba(38, 51, 46, 0.14);
+  --shadow-chunky: 0 3px 0 rgba(38, 51, 46, 0.08);
+
+  --color-grade-again: #bb2045;
+  --color-grade-again-bg: #f9e2e9;
+  --color-grade-hard: #8d4a11;
+  --color-grade-hard-bg: #f6ecd9;
+  --color-grade-good: #3f6b36;
+  --color-grade-good-bg: #dcf3e6;
+  --color-grade-good-fg: #ffffff;
+  --color-grade-easy: #246656;
+  --color-grade-easy-bg: #e4eee6;
+
+}
+
+/*
+ * r3: the next-build palette. The switch is always on, so this is
+ * the only palette; there is no classic branch to fall back to.
+ */
+:root[data-next-build].dark {
+  --forest-bg: #0e1a14;
+  --forest-panel: #17271e;
+  --forest-raised: #24352b;
+  --forest-line: #2a3d32;
+  --forest-ink: #eef5e8;
+  --forest-muted: #a9bbad;
+  --forest-green: #3ccf7e;
+  --forest-on: #062414;
+  --surface-2: #1f3429;
+  --line-strong: #6a8370;
+  --ink-soft: #a9bbad;
+  --shadow-primary: 0 4px 0 #1f8a4e;
+
+  --lk-ui-canvas: #0e1a14;
+  --lk-ui-paper: #17271e;
+  --lk-ui-ink: #eef5e8;
+  --lk-ui-muted: #a9bbad;
+  --lk-ui-line: #2a3d32;
+  --lk-ui-line-edge: #13211a;
+  --lk-ui-line-control: #6a8370;
+  --lk-ui-action: #3ccf7e;
+  --lk-ui-on-action: #062414;
+  --lk-ui-action-edge: #1f8a4e;
+  --lk-ui-wrong-action: #ff9f7c;
+  --lk-ui-on-wrong-action: #3e2018;
+  --lk-ui-wrong-action-edge: #a8381a;
+  --lk-ui-disabled: #24352b;
+  --lk-ui-on-disabled: #9aa89d;
+  --lk-ui-locked: #24352b;
+  --lk-ui-on-locked: #9aa89d;
+  --lk-ui-locked-edge: #13211a;
+  --lk-ui-current: #ffc247;
+  --lk-ui-on-current: #2a1900;
+  --lk-ui-current-edge: #b9850f;
+  --lk-ui-lake-fill: #5cb8f0;
+  --lk-ui-on-lake-fill: #04263d;
+  --lk-ui-lake-edge: #2c7fb3;
+  --lk-ui-lake: #9fd6f7;
+  --lk-ui-lake-bg: #12324a;
+  --lk-ui-correct: #7fe3a3;
+  --lk-ui-correct-bg: #13361f;
+  --lk-ui-wrong: #ff9f7c;
+  --lk-ui-wrong-bg: #3e2018;
+  --lk-ui-focus: #9fd6f7;
+
+  --lk-ui-text-small: 0.8125rem;
+  --lk-ui-text-small-leading: 1.125rem;
+  --lk-ui-text-body: 1rem;
+  --lk-ui-text-body-leading: 1.5rem;
+  --lk-ui-target-min: 44px;
+  --lk-ui-action-min: 56px;
+  --lk-ui-press-ms: 120ms;
+  --lk-ui-ease: cubic-bezier(0.2, 0, 0, 1);
+  --lk-ui-radius: 16px;
+  --lk-ui-card-radius: 20px;
+  --lk-ui-edge: 4px;
+  --lk-ui-node-edge: 6px;
+  --lk-ui-press-down-ms: 90ms;
+}
+
+:root[data-next-build]:not(.dark) {
+  --forest-bg: #f3f6ec;
+  --forest-panel: #ffffff;
+  --forest-raised: #e4e9df;
+  --forest-line: #d5ddcf;
+  --forest-ink: #10291d;
+  --forest-muted: #4a5d50;
+  --forest-green: #0f7f47;
+  --forest-on: #ffffff;
+  --surface-2: #ffffff;
+  --line-strong: #7e8f80;
+  --ink-soft: #4a5d50;
+  --shadow-primary: 0 4px 0 #0a5a32;
+
+  --lk-ui-canvas: #f3f6ec;
+  --lk-ui-paper: #ffffff;
+  --lk-ui-ink: #10291d;
+  --lk-ui-muted: #4a5d50;
+  --lk-ui-line: #d5ddcf;
+  --lk-ui-line-edge: #c3ccbd;
+  --lk-ui-line-control: #7e8f80;
+  --lk-ui-action: #0f7f47;
+  --lk-ui-on-action: #ffffff;
+  --lk-ui-action-edge: #0a5a32;
+  --lk-ui-wrong-action: #c4502b;
+  --lk-ui-on-wrong-action: #ffffff;
+  --lk-ui-wrong-action-edge: #8e3518;
+  --lk-ui-disabled: #e4e9df;
+  --lk-ui-on-disabled: #56655b;
+  --lk-ui-locked: #e4e9df;
+  --lk-ui-on-locked: #56655b;
+  --lk-ui-locked-edge: #c3ccbd;
+  --lk-ui-current: #ffb627;
+  --lk-ui-on-current: #3a2400;
+  --lk-ui-current-edge: #c7820a;
+  --lk-ui-lake-fill: #1b78c2;
+  --lk-ui-on-lake-fill: #ffffff;
+  --lk-ui-lake-edge: #11568e;
+  --lk-ui-lake: #0b4f80;
+  --lk-ui-lake-bg: #d9eefb;
+  --lk-ui-correct: #0c6b37;
+  --lk-ui-correct-bg: #dbf5e3;
+  --lk-ui-wrong: #a8381a;
+  --lk-ui-wrong-bg: #fde5da;
+  --lk-ui-focus: #1b78c2;
+
+  --lk-ui-text-small: 0.8125rem;
+  --lk-ui-text-small-leading: 1.125rem;
+  --lk-ui-text-body: 1rem;
+  --lk-ui-text-body-leading: 1.5rem;
+  --lk-ui-target-min: 44px;
+  --lk-ui-action-min: 56px;
+  --lk-ui-press-ms: 120ms;
+  --lk-ui-ease: cubic-bezier(0.2, 0, 0, 1);
+  --lk-ui-radius: 16px;
+  --lk-ui-card-radius: 20px;
+  --lk-ui-edge: 4px;
+  --lk-ui-node-edge: 6px;
+  --lk-ui-press-down-ms: 90ms;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+/* Film grain (elevate): a static 2% texture on the page ground, behind every
+   surface, so large flat fields read as paper and glows band less. One small
+   SVG, rasterised once; nothing animates. */
+html body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+}
+
+/* One canvas, no grain: the next build drops the film grain. */
+html[data-next-build] body {
+  background-image: none;
+}
+
+.chunky-card {
+  border: 2px solid var(--color-card-border);
+  background: var(--color-surface);
+  box-shadow: var(--elev-2);
+}
+
+.primary-action {
+  background: var(--color-accent-gradient);
+  box-shadow: var(--shadow-primary);
+}
+
+.header-action {
+  border: 2px solid var(--color-card-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-chunky);
+}
+
+.stat-tile {
+  border: 2px solid color-mix(in srgb, var(--color-card-border) 85%, transparent);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-chunky);
+}
+
+.review-grade-grid > button,
+.session-choice-grid > button,
+.review-action-row > button,
+.completion-actions a,
+.report-error-options > button {
+  border: 2px solid var(--color-card-border);
+  box-shadow: var(--shadow-chunky);
+}
+
+.nature-card-scenery {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nature-card > :not(.nature-card-scenery) {
+  position: relative;
+  z-index: 1;
+}
+
+.nature-card-scenery__dawn {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: min(78%, 380px);
+  height: 150px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(224, 150, 74, 0.16), transparent);
+}
+
+.nature-card-scenery__trees {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  color: #2e7d6e;
+  opacity: 0.14;
+}
+
+.nature-card-scenery__night {
+  display: none;
+}
+
+.dark .nature-card-scenery__dawn {
+  display: none;
+}
+
+.dark .nature-card-scenery__trees {
+  color: #131f18;
+  opacity: 0.52;
+}
+
+.dark .nature-card-scenery__night {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+}
+
+.nature-card-scenery__moon {
+  top: 18px;
+  left: 18%;
+  width: 11px;
+  height: 11px;
+  background: #e6e9dc;
+  box-shadow: 0 0 12px rgba(230, 233, 220, 0.5);
+}
+
+.nature-card-scenery__star-one,
+.nature-card-scenery__star-two,
+.nature-card-scenery__star-three {
+  width: 2px;
+  height: 2px;
+  background: #c9d6e2;
+}
+
+.nature-card-scenery__star-one { top: 40px; left: 30%; opacity: 0.7; }
+.nature-card-scenery__star-two { top: 22px; right: 25%; opacity: 0.6; }
+.nature-card-scenery__star-three { top: 52px; right: 39%; opacity: 0.5; }
+
+.nature-card-scenery__firefly {
+  right: 18%;
+  bottom: 18px;
+  width: 3px;
+  height: 3px;
+  background: #f2c97e;
+  box-shadow: 0 0 7px rgba(242, 201, 126, 0.9);
+}
+
+.review-word-card::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 6px;
+  content: "";
+  background: var(--color-card-accent);
+}
+
+.pos-chip {
+  border: 2px solid rgba(69, 163, 140, 0.35);
+  background: #14251f;
+  color: var(--color-accent-pop);
+}
+
+:root:not(.dark) .pos-chip {
+  border-color: rgba(46, 125, 110, 0.3);
+  background: #e4eee6;
+}
+
+/*
+ * Target-language text (Finnish/Swedish/Russian) always renders in
+ * Manrope — the only one of the three design-export fonts explicitly
+ * validated against combining acute-accent Russian stress marks
+ * (а́ е́ о́ ё) at display sizes ("Pulse" direction, Turn 2/2c). See
+ * DESIGN-TOKENS.md "Typography" for the full font-role mapping.
+ */
+.target-text {
+  font-family: var(--font-display), sans-serif;
+  font-feature-settings: "kern" 1;
+  line-height: 1.15;
+}
+
+@keyframes answer-feedback-celebrate {
+  0% {
+    opacity: 0.72;
+    transform: translateY(3px) scale(0.98);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.015);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.answer-feedback-celebrate {
+  animation: answer-feedback-celebrate 420ms cubic-bezier(0.2, 0.85, 0.3, 1)
+    both;
+  background-image: linear-gradient(
+    110deg,
+    var(--color-grade-good-bg),
+    color-mix(in srgb, var(--color-accent-pop) 13%, var(--color-surface-elevated))
+  );
+}
+
+@keyframes pathway-carousel-swap {
+  from {
+    opacity: 0.72;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pathway-carousel-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.pathway-carousel-enter {
+  animation: pathway-carousel-swap var(--duration-advance) ease-out both;
+}
+
+.pathway-carousel-peek {
+  position: absolute;
+  z-index: 2;
+  width: 58px;
+  opacity: 0.42;
+  transform: scale(0.88);
+  transition:
+    opacity var(--duration-advance) ease,
+    transform var(--duration-advance) ease;
+}
+
+.pathway-carousel-peek:hover {
+  opacity: 0.72;
+  transform: scale(0.91);
+}
+
+.pathway-carousel-peek-left {
+  left: -30px;
+}
+
+.pathway-carousel-peek-right {
+  right: -30px;
+}
+
+@media (min-width: 640px) {
+  .pathway-carousel-grid {
+    grid-template-columns:
+      minmax(72px, 0.22fr)
+      minmax(0, 680px)
+      minmax(72px, 0.22fr);
+    gap: clamp(8px, 2vw, 22px);
+  }
+
+  .pathway-carousel-peek {
+    position: sticky;
+    width: auto;
+  }
+}
+
+/*
+ * Accessibility (Bundle B; UX-FLOWS.md ACCESSIBILITY SPEC).
+ *
+ * Visible keyboard focus: the app relied on UA defaults, which several
+ * surfaces suppressed via rounded fills. A consistent 2px accent ring on
+ * :focus-visible (keyboard/AT only — never on mouse press) makes the focused
+ * control unmistakable in both themes. Applied to every genuinely interactive
+ * element, including div-as-button (role="button") library rungs.
+ */
+:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--forest-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+:root[data-next-build] :focus-visible,
+:root[data-next-build] [role="button"]:focus-visible {
+  outline-color: var(--lk-ui-focus);
+}
+
+/* Skip link: first focusable element, visible only when focused. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--forest-panel);
+  color: var(--forest-ink);
+  font-weight: 800;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Headings and regions focused by script (tabindex="-1") are not controls. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+.keyboard-numbered-instruction {
+  margin-top: 0.5rem;
+  color: var(--color-text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+
+/*
+ * Reduced motion: gate the card flip/press transitions, the sync pulse, and
+ * every other transition/animation behind prefers-reduced-motion. Collapses
+ * them to instant (near-zero duration) rather than removing them outright, so
+ * state still updates but nothing moves/scales/pulses for motion-sensitive
+ * users. The active:scale presses become imperceptible at ~0 duration.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .answer-feedback-celebrate {
+    animation: none !important;
+  }
+  .pathway-carousel-enter {
+    animation: none !important;
+  }
+  .pathway-carousel-peek {
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Kill the press-scale outright (the app's `active:scale-[.9x]` presses):
+     no transform, not just an instant one. */
+  *:active {
+    transform: none !important;
+  }
+}
+
+/* ---- Reader: the knowledge ladder ----------------------------------------
+   The reader's chrome reuses the app palette, which already IS the forest
+   palette -- canvas, surface, accent and every text tone match the redesign
+   exactly. Only two things are genuinely new: the highlight ladder, and the
+   green that means "known".
+
+   THE LADDER IS SEMANTIC. Level 4 has no fill because known words should read
+   as plain prose -- that is the fluency reward, and a page you can read ought
+   to look like a page rather than a highlighter accident. Level 0 is a dotted
+   underline and never a fill: those words cannot be marked known, so a colour
+   inviting the gesture sets up an action that does not exist, while leaving
+   them unstyled makes them identical to level 4 -- backwards for exactly the
+   words needing the most help. */
+:root {
+  --reader-new: rgba(99, 158, 180, 0.28);
+  --reader-seen: rgba(224, 150, 74, 0.22);
+  --reader-learning: rgba(224, 150, 74, 0.42);
+  --reader-almost: rgba(196, 113, 48, 0.45);
+  --reader-known: #8fbf6a;
+  --reader-learning-solid: #d98a45;
+}
+:root:not(.dark) {
+  /* Denser on the pale canvas: the same alpha reads lighter on cream. */
+  --reader-new: rgba(99, 158, 180, 0.3);
+  --reader-seen: rgba(224, 150, 74, 0.24);
+  --reader-learning: rgba(224, 150, 74, 0.44);
+  --reader-almost: rgba(196, 113, 48, 0.47);
+  --reader-known: #5b8c4e;
+  --reader-learning-solid: #c47130;
+}
+
+/* Reading text is a serif and the app is not. The switch marks "this is the
+   book" against "this is the interface", which is why it applies only inside
+   the prose and never to chrome. */
+.reader-prose {
+  font-family: var(--font-reader-text), Georgia, "Times New Roman", serif;
+  line-height: 2.05;
+}
+
+/* Reflow text and reserve the actual navigation height, including safe areas. */
+.app-content { overflow-wrap: anywhere; }
+html { scroll-padding-bottom: calc(var(--app-tabbar-height, 0px) + 16px); }
+
+.review-action-row { flex-wrap: wrap; }
+.review-action-row > button { flex-basis: auto; overflow-wrap: normal; }
+
+
+/* ── Motion vocabulary (design pass) ───────────────────────────────────────
+   Transform and opacity only. Utilities are opt-in classes; the reduced-motion
+   block below turns every one of them into an instant state change. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+}
+
+@keyframes card-turn {
+  from { opacity: 0.35; transform: perspective(1100px) rotateY(-80deg); }
+  60% { opacity: 1; }
+}
+
+@keyframes unlock-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+@keyframes light-sweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+
+.motion-rise {
+  animation: rise-in var(--dur-slow) var(--ease-arrive) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.motion-stage {
+  animation: stage-in var(--dur-slow) var(--ease-arrive) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise,
+  .motion-stage {
+    animation: none !important;
+  }
+}
+
+/* Boot shell (PERF-1): static chrome painted from the server HTML while the
+   account namespace resolves. Quiet shapes on the page's own tokens. */
+.boot-main {
+  width: min(100%, 1072px);
+  margin: 0 auto;
+  padding: 38px 24px 52px;
+  display: grid;
+  gap: 22px;
+}
+
+.boot-stage {
+  min-height: 100vh;
+}
+
+.boot-skeleton {
+  min-height: 136px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  opacity: 0.72;
+}
+
+.boot-skeleton-hero {
+  min-height: 270px;
+  opacity: 1;
+}
+
+.boot-skeleton-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/*
+ * View transitions. A tab switch
+ * is a short crossfade: the old page fades out in 100 ms, the new one fades
+ * in with a 4 px rise in 150 ms, ease-out, no delay; the navigation is
+ * anchored and the rest of the document does not animate. The page's group
+ * never morphs its box (width, height and backdrop-filter are not the
+ * compositor's): both pages span the column, so it takes the new page's box
+ * at once. Taps pass through the transition to the new page, live under it.
+ * Reduced motion: an instant swap.
+ */
+::view-transition { pointer-events: none; }
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-group(app-navigation) { animation: none; z-index: 100; }
+::view-transition-old(app-navigation) { display: none; }
+::view-transition-new(app-navigation) { animation: none; }
+::view-transition-group(.page-change) { animation: none; }
+::view-transition-old(.page-change) {
+  animation: vt-page-leave 100ms var(--ease-standard) both;
+}
+::view-transition-new(.page-change) {
+  animation: vt-page-arrive 150ms var(--ease-standard) both;
+}
+@keyframes vt-page-leave { to { opacity: 0; } }
+@keyframes vt-page-arrive { from { opacity: 0; transform: translateY(4px); } }
+::view-transition-group(*) { animation-duration: 150ms; animation-timing-function: var(--ease-standard); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

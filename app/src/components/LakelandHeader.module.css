@@ -1,0 +1,282 @@
+/*
+ * The Lakeland lesson header: one 56 px row of
+ * × · the mini trail with the word count · the ⋯ menu. Only the next build
+ * renders these classes, and every colour is a role token (app/lakeland.css).
+ */
+
+.bar {
+  position: sticky;
+  z-index: var(--z-sticky, 10);
+  top: 0;
+  display: grid;
+  height: 56px;
+  grid-template-columns: 1fr auto 1fr;
+  /* Only felt when the row is full (zoom, larger text): the trail stays clear
+     of × and ⋯ and their focus rings. With room, the 1fr columns take it up
+     on both sides alike, so the trail keeps its place. */
+  column-gap: 4px;
+  align-items: center;
+  /* The page keeps a 24 px margin; the header's buttons sit 12 px in. */
+  margin-inline: -12px;
+  background: var(--lk-canvas);
+}
+
+.exit {
+  display: flex;
+  justify-self: start;
+}
+
+.progress {
+  min-width: 0;
+}
+
+.spacer {
+  width: 44px;
+  justify-self: end;
+}
+
+.menu {
+  position: relative;
+  justify-self: end;
+}
+
+.iconButton,
+.menu > summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.iconButton svg,
+.menu > summary svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.iconButton:hover,
+.menu > summary:hover,
+.menu[open] > summary {
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent);
+}
+
+.iconButton:focus-visible,
+.menu > summary:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+.iconButton[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.busy {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+/*
+ * The ⋯ menu: a sheet above the page. It opens
+ * leftward from ⋯, so it is never wider than the screen less 12 px on each
+ * side: zoomed to 200 % or with larger text, a 15rem sheet would start past
+ * the left edge, its items cut off where nothing scrolls to them.
+ */
+.menuPanel {
+  position: absolute;
+  z-index: var(--z-overlay, 50);
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  min-width: min(15rem, 100vw - 24px);
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--lk-hairline);
+  border-radius: 14px;
+  padding: 6px;
+  background: var(--lk-sheet);
+  box-shadow: var(--lk-shadow-toast);
+  color: var(--lk-ink);
+  text-align: left;
+  transform-origin: top right;
+  animation: lk-menu-in var(--lk-dur-sheet) var(--lk-ease-sheet) both;
+}
+
+.menuPanel :global(.header-action),
+.menuPanel button:not([data-pace-option]) {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+  border: 0 !important;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--lk-ink) !important;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.menuPanel :global(.header-action):hover,
+.menuPanel button:not([data-pace-option]):hover {
+  background: color-mix(in srgb, var(--lk-ink) 7%, transparent) !important;
+}
+
+.menuPanel :global(.header-action):focus-visible,
+.menuPanel button:not([data-pace-option]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: -2px;
+}
+
+.menuPanel [data-pace-menu] {
+  display: grid;
+  gap: 6px;
+  padding: 4px 6px 8px;
+}
+
+.menuPanel [data-pace-menu] > span {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--lk-ink-2);
+}
+
+.menuPanel [data-pace-menu] [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.menuPanel [data-pace-option] {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.menuPanel [data-pace-option][aria-checked="true"] {
+  border-color: var(--accent, currentColor);
+}
+
+/* "Typing off · 2 h left" */
+.menuPanel [aria-live] {
+  padding-inline: 12px;
+  color: var(--lk-ink-2);
+}
+
+/* The mini trail: one node per word, the one amber point where the learner
+   stands, and the word count beside it ("0/5 words").
+
+   It fits between × and ⋯ at any zoom or text size, nothing past the edge or
+   into ⋯. The header's middle column is the trail's own width when it has
+   room (at 100 % on a phone, as drawn) and what is left when it hasn't. The trail is one line tall and clips what wraps under it, so the
+   unit word, which comes last, wraps out of sight as a whole, leaving "0/5".
+   Only then does the strip give way: the lead (strip and number) shrinks,
+   the number whole, the strip drawn smaller. The line keeps the count's
+   glyphs clear of the clip at any text size, and never less than the
+   strip's 18 px. */
+.trail {
+  display: flex;
+  height: max(18px, 1.25 * 0.8125rem);
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  justify-content: center;
+  row-gap: 8px;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+/* The strip and the number, which stays whole. Its height is the line's, so
+   what wraps starts below the clip. */
+.lead {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.strip {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.trail svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.count,
+.unit {
+  flex: none;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* " words": the space that parts it from the number stays with it. */
+.unit {
+  white-space: pre;
+}
+
+.lineDone {
+  stroke: var(--lk-lake);
+  stroke-width: 1.25;
+}
+
+.lineAhead {
+  stroke: var(--lk-hairline);
+  stroke-width: 1.25;
+}
+
+.nodeDone {
+  fill: var(--lk-lake);
+}
+
+.nodeAhead {
+  fill: var(--lk-canvas);
+  stroke: var(--lk-line-control);
+  stroke-width: 1.25;
+}
+
+.halo {
+  fill: var(--lk-lantern-halo);
+}
+
+.point {
+  fill: var(--lk-lantern-point);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel {
+    animation: none;
+  }
+}
+
+@keyframes lk-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

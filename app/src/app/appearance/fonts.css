@@ -1,0 +1,93 @@
+/* Font roles use faces installed on the learner's device. */
+
+:root {
+  --font-face-sans: system-ui, sans-serif;
+  --font-face-serif: Georgia, "Times New Roman", serif;
+  --font-face-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* 3. Text roles: the Storybook defaults, also the fallback with no attributes. */
+  --font-ui: var(--font-face-sans);
+  --font-target: var(--font-face-serif);
+  --font-target-k: 1;
+  --font-target-weight: 600;
+  --font-target-tracking: -0.02em;
+  --font-meaning: var(--font-face-sans);
+  --font-meaning-k: 1;
+
+  /* The names the existing styles read. --font-manrope is the interface face
+     (it becomes the mono face in the Retro family); the Reader's prose is text
+     in the course language. */
+  --font-manrope: var(--font-ui);
+  --font-reader-text: var(--font-target);
+}
+
+/* ── 3. Text roles by look family and font choice ──────────────────────── */
+
+/* Storybook: the interface is the sans. */
+:root[data-look-family="storybook"][data-font-target="serif"] {
+  --font-target: var(--font-face-serif);
+  --font-target-k: 1;
+  --font-target-weight: 600;
+  --font-target-tracking: -0.02em;
+}
+:root[data-look-family="storybook"][data-font-target="sans"] {
+  --font-target: var(--font-face-sans);
+  --font-target-k: 0.95;
+  --font-target-weight: 800;
+  --font-target-tracking: -0.035em;
+}
+:root[data-look-family="storybook"][data-font-target="mono"] {
+  --font-target: var(--font-face-mono);
+  --font-target-k: 0.82;
+  --font-target-weight: 800;
+  --font-target-tracking: -0.045em;
+}
+:root[data-look-family="storybook"][data-font-meaning="sans"] {
+  --font-meaning: var(--font-face-sans);
+  --font-meaning-k: 1;
+}
+:root[data-look-family="storybook"][data-font-meaning="serif"] {
+  --font-meaning: var(--font-face-serif);
+  --font-meaning-k: 1.04;
+}
+:root[data-look-family="storybook"][data-font-meaning="mono"] {
+  --font-meaning: var(--font-face-mono);
+  --font-meaning-k: 0.86;
+}
+
+/* Retro: the interface is the mono, whatever the text fonts are. */
+:root[data-look-family="retro"] {
+  --font-ui: var(--font-face-mono);
+  --font-target-weight: 800;
+  --font-target-tracking: -0.02em;
+}
+:root[data-look-family="retro"][data-font-target="mono"] {
+  --font-target: var(--font-face-mono);
+  --font-target-k: 1;
+}
+:root[data-look-family="retro"][data-font-target="sans"] {
+  --font-target: var(--font-face-sans);
+  --font-target-k: 1.12;
+}
+:root[data-look-family="retro"][data-font-target="serif"] {
+  --font-target: var(--font-face-serif);
+  --font-target-k: 1.16;
+}
+:root[data-look-family="retro"][data-font-meaning="mono"] {
+  --font-meaning: var(--font-face-mono);
+  --font-meaning-k: 1;
+}
+:root[data-look-family="retro"][data-font-meaning="sans"] {
+  --font-meaning: var(--font-face-sans);
+  --font-meaning-k: 1.12;
+}
+:root[data-look-family="retro"][data-font-meaning="serif"] {
+  --font-meaning: var(--font-face-serif);
+  --font-meaning-k: 1.16;
+}
+
+/* Text in the course language (globals.css .target-text) takes the target
+   face. Size and weight stay the component's own. */
+:root[data-appearance] .target-text {
+  font-family: var(--font-target);
+}

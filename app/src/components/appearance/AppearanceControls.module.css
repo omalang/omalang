@@ -1,0 +1,202 @@
+/*
+ * The theme and font pickers of Settings (design canvas, StorySettings and
+ * RetroSettings). Colours are roles (app/appearance/roles-*.css); corners,
+ * line widths and the raised edge are the look family's (look-*.css), so the
+ * same cards are soft in Storybook and square in Retro.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?AppearanceControls");
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+/* One option: a card with a sample over its name. 2.5 px of border room is
+   reserved, so choosing an option moves nothing. */
+.pick {
+  box-sizing: border-box;
+  display: flex;
+  min-width: 0;
+  min-height: 60px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  border: 1.5px solid var(--t-border-strong);
+  border-radius: 14px;
+  background: var(--t-surface);
+  color: var(--t-text);
+  font: 600 0.8125rem/1.125rem var(--font-ui), system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* The chosen option: a thicker accent border, a tint, a raised edge and a
+   heavier name. Never colour alone. */
+.pick[aria-checked="true"] {
+  padding: 5px;
+  border: 2.5px solid var(--t-accent);
+  background: var(--t-accent-bg);
+  box-shadow: var(--c-edge-x, 0px) 3px 0 var(--t-accent-edge);
+  font-weight: 800;
+}
+
+@media (hover: hover) {
+  .pick:hover:not([aria-checked="true"]) {
+    border-color: var(--t-text);
+  }
+}
+
+.pick:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
+}
+
+/* A theme's sample: its ground, with its action, current, hint and wrong
+   colours as four bars. */
+.swatch {
+  display: flex;
+  height: 32px;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--t-border);
+  border-radius: 9px;
+}
+
+.swatch > span {
+  height: 8px;
+  flex: 1 1 0;
+  border-radius: 4px;
+}
+
+
+/* A font's sample: two letters in that face. */
+.font {
+  align-items: center;
+  gap: 1px;
+}
+
+.letter {
+  display: block;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+}
+
+.serif {
+  font-family: var(--font-face-serif);
+}
+
+.sans {
+  font-family: var(--font-face-sans);
+}
+
+.mono {
+  font-family: var(--font-face-mono);
+}
+
+/* Retro: lined cards; the chosen one is ringed in the accent with a hard
+   offset shadow. */
+:global(html[data-look-family="retro"]) .pick {
+  border-width: 2px;
+  border-color: var(--t-border);
+}
+
+:global(html[data-look-family="retro"]) .pick[aria-checked="true"] {
+  padding: 6px;
+  border: 2px solid var(--t-accent);
+  background: var(--t-surface);
+  box-shadow: 3px 3px 0 var(--t-accent-edge);
+}
+
+:global(html[data-look-family="retro"]) .swatch {
+  border-width: 2px;
+}
+
+/* ── Settings as drawn (design hand-off: settings, settings-advanced, reset) ── */
+
+/* "Language theme": the course language's first motif as its sample. */
+.motif {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 2px auto;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.motif > :global(svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:global(html[data-look-family="retro"]) .motif > :global(svg) {
+  image-rendering: pixelated;
+}
+
+/* "Use the default": a quiet button under the list, at the start of the row. */
+.quiet {
+  margin-top: 10px;
+}
+
+/* A row's name that is also the way to its page (Advanced mode). */
+.rowLink {
+  color: var(--t-text);
+  text-decoration: underline;
+  text-decoration-color: var(--t-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* The reset page's two lists: what is cleared, what stays. */
+.plainList {
+  margin: 0;
+  padding: 0 0 0 1.25em;
+  list-style: disc;
+  color: var(--t-text);
+  font: 500 0.9375rem/1.5rem var(--font-ui), system-ui, sans-serif;
+}
+
+.resetActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* The one filled action: the accent, with its raised edge. */
+.action {
+  display: inline-flex;
+  min-height: var(--lk-ui-action-min, 48px);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--c-radius-action, 999px);
+  background: var(--t-accent);
+  box-shadow: var(--c-edge-x, 0px) 3px 0 var(--t-accent-edge);
+  color: var(--t-on-accent);
+  font: 800 0.9375rem/1.25rem var(--font-ui), system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
+}
+
+.resetStatus {
+  min-height: 1.25rem;
+  margin: 12px 0 0;
+  color: var(--t-text);
+  font: 600 0.875rem/1.25rem var(--font-ui), system-ui, sans-serif;
+}

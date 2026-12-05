@@ -1,0 +1,397 @@
+/*
+ * The lake moment (round-4 "Phone Lake Moment", frames 3f–3k). A threshold
+ * stage on --lk-canvas with no tab bar; only the --lk-* role tokens, which
+ * exist under the next-build flag alone (app/lakeland.css). Sizes are the
+ * frame's at 390 x 844.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?LakeMoment");
+
+.stage {
+  flex: 1 0 auto;
+  min-height: 100dvh;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 440px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* The full scene, 390:200 at the column's width; its last 16px fade into the
+   canvas, as the frame's gradient does. */
+.scene {
+  position: relative;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  background: linear-gradient(180deg, transparent, var(--lk-canvas));
+  pointer-events: none;
+}
+
+/* Another device's lake: the trail vignette, still (frame 3i). */
+.vignette {
+  padding: 16px 24px 0;
+}
+
+.content {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: start;
+  padding: 6px 24px 0;
+}
+
+.contentCompact {
+  padding-top: 14px;
+}
+
+.eyebrow {
+  margin: 0;
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--lk-ink-2);
+}
+
+.heading {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  font: 750 34px/40px var(--font-manrope), sans-serif;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+
+.headingEnglish {
+  font: 600 17px/22px var(--font-manrope), sans-serif;
+  letter-spacing: 0;
+  color: var(--lk-ink-2);
+}
+
+.headingCompact {
+  margin: 4px 0 0;
+  font: 750 26px/32px var(--font-manrope), sans-serif;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+  outline: none;
+}
+
+.summary {
+  margin: 4px 0 0;
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-wrap: pretty;
+}
+
+/* A count holds the width of its final value while it counts up. */
+.count {
+  display: inline-grid;
+  font-weight: 750;
+  color: var(--lk-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.countGhost,
+.countValue {
+  grid-area: 1 / 1;
+}
+
+.countGhost {
+  visibility: hidden;
+}
+
+.countValue {
+  text-align: right;
+}
+
+.textButton {
+  justify-self: start;
+  margin: 0 0 0 -8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  font: 600 14px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--lk-line-control);
+  text-underline-offset: 5px;
+}
+
+/* ── See all words ───────────────────────────────────────────────────── */
+
+.words {
+  margin-top: 2px;
+  padding: 0 0 10px;
+  border-top: 1px solid var(--lk-hairline);
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+.words[hidden] {
+  display: none;
+}
+
+.groupTitle {
+  margin: 10px 0 0;
+  font: 600 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.wordList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wordRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 34px;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+/* A word is never shrunk or broken; its meaning wraps instead. */
+.word {
+  flex: none;
+  max-width: 100%;
+  font: 650 17px/22px var(--font-manrope), sans-serif;
+  letter-spacing: -0.012em;
+}
+
+/* A dotted leader, at least 24px, between a word and its meaning. */
+.leader {
+  flex: 1 1 24px;
+  min-width: 24px;
+  height: 1px;
+  border-bottom: 1.5px dotted var(--lk-line-control);
+  opacity: 0.7;
+  transform: translateY(-5px);
+}
+
+.meaning {
+  flex: 0 1 auto;
+  min-width: 0;
+  font: 500 15px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-align: right;
+}
+
+/* A meaning still being read (the list reads its chunks once it is opened):
+   a still, quiet bar inside the meaning's own 20px line, so the row keeps its
+   height and nothing below it moves when the words arrive. */
+.pending {
+  display: inline-block;
+  width: 56px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--lk-hairline);
+  vertical-align: middle;
+}
+
+/* ── What opened ─────────────────────────────────────────────────────── */
+
+.sectionTitle {
+  margin: 12px 0 8px;
+  font: 650 13px/18px var(--font-manrope), sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--lk-ink);
+}
+
+.cards {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 14px 14px 2px;
+  border-radius: 14px;
+  background: var(--lk-surface);
+  box-shadow: inset 0 0 0 1px var(--lk-hairline);
+}
+
+.cardEmblem {
+  display: block;
+  padding-top: 2px;
+}
+
+.cardBody {
+  min-width: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  font: 650 16px/22px var(--font-manrope), sans-serif;
+}
+
+.cardText {
+  margin: 2px 0 0;
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-wrap: pretty;
+}
+
+/* A card with nothing to open yet ends on its text: it takes the action's
+   12px, so the card keeps 14px below as above. */
+.cardText:last-child {
+  margin-bottom: 12px;
+}
+
+/* The action's label wraps as text, and its chevron stays with the last
+   word. The 44px target comes from the padding around a 20px line. */
+.cardAction {
+  display: inline-block;
+  margin: 0 0 0 -8px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  font: 650 15px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-lake-ink);
+  text-decoration: none;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.chevron {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 4px;
+  vertical-align: -2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .cardAction:hover .label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* A reward lake opens nothing new: one milestone from its stored total. */
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 4px 0 0;
+  font: 650 14px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-lake-ink);
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--lk-hairline);
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.next b {
+  font-weight: 650;
+  color: var(--lk-ink);
+}
+
+/* ── Continue ────────────────────────────────────────────────────────── */
+
+/* Pinned 30px above the bottom under a canvas fade, so it is always in view
+   and a long words list scrolls beneath it. */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  flex: none;
+  height: calc(112px + env(safe-area-inset-bottom, 0px));
+  margin-top: auto;
+  background: linear-gradient(180deg, transparent, var(--lk-canvas) 26px);
+  pointer-events: none;
+}
+
+.primary {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 14px;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/1 var(--font-manrope), sans-serif;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.textButton:focus-visible,
+.cardAction:focus-visible,
+.primary:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/*
+ * ── Arrival ───────────────────────────────────────────
+ * The unlock cards arrive together with the scene, eased out, 200 ms each,
+ * from 150 ms and 40 ms apart; past the sixth they arrive with it, so a
+ * batch is in place by 550 ms. Reduced motion
+ * shows them at once.
+ */
+
+.animate .card {
+  animation: lk-moment-card var(--lk-dur-unlock) var(--lk-ease-carry) backwards;
+  animation-delay: calc(var(--lk-delay-unlock) + min(var(--i, 0), 5) * var(--lk-stagger-unlock));
+}
+
+@keyframes lk-moment-card {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate .card {
+    animation: none;
+  }
+}

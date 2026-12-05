@@ -1,0 +1,96 @@
+{
+  "$id": "https://polku.app/schema/cloze-pack-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Polku cloze pack v2",
+  "description": "Card-keyed in-house cloze pack. Every occurrence carries the revision-free cloze_item_key the scheduling lane replays.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "version",
+    "language",
+    "course_content_version",
+    "course_inventory_sha256",
+    "build_inputs",
+    "source_releases",
+    "sentences",
+    "occurrences"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "version": {
+      "$ref": "#/$defs/sha256"
+    },
+    "language": {
+      "enum": [
+        "fi",
+        "sv"
+      ]
+    },
+    "course_content_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "course_inventory_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "build_inputs": {
+      "type": "object"
+    },
+    "source_releases": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sentences": {
+      "type": "array"
+    },
+    "occurrences": {
+      "items": {
+        "$ref": "#/$defs/occurrence"
+      },
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "clozeItemKey": {
+      "maxLength": 256,
+      "pattern": "^clz_[A-Za-z0-9._:-]+$",
+      "type": "string"
+    },
+    "occurrence": {
+      "required": [
+        "occurrence_id",
+        "cloze_item_key",
+        "sentence_id",
+        "sentence_revision_id",
+        "span",
+        "learning_item",
+        "lemma",
+        "surface_form",
+        "accepted_answers",
+        "diagnostic_forms",
+        "morphology"
+      ],
+      "type": "object",
+      "properties": {
+        "occurrence_id": {
+          "pattern": "^occ_[A-Za-z0-9._:-]+$",
+          "type": "string"
+        },
+        "cloze_item_key": {
+          "$ref": "#/$defs/clozeItemKey"
+        }
+      }
+    }
+  }
+}

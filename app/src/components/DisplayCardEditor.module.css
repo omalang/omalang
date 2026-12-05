@@ -1,0 +1,212 @@
+/*
+ * The display card editor sheet (admin only), in the Lakeland look: the same
+ * sheet as the study preferences (LakelandSheet.module.css). The --lk-* tokens
+ * exist only under <html data-next-build>, so each carries the classic
+ * token as its fallback and the sheet reads in either look.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?DisplayCardEditor");
+
+.sheet {
+  --e-sheet: var(--lk-sheet, var(--color-surface-elevated, #fff));
+  --e-ink: var(--lk-ink, var(--color-text, #233b2c));
+  --e-ink2: var(--lk-ink-2, var(--color-text-dim, #5a6b5c));
+  --e-line: var(--lk-hairline, var(--color-border-hairline, #cad3c4));
+  --e-control: var(--lk-line-control, var(--color-card-border, #7e8f80));
+  --e-primary: var(--lk-primary, var(--color-accent-pop, #2b4c39));
+  --e-on-primary: var(--lk-on-primary, var(--color-on-accent, #f7f9f2));
+  --e-focus: var(--lk-focus, #2e6883);
+  --e-danger: var(--color-grade-again, #b3402f);
+  position: fixed;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: 28rem;
+  max-height: calc(100dvh - 1rem);
+  margin: 0 auto;
+  padding: 8px 20px max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--e-sheet);
+  box-shadow: var(--lk-shadow-toast, 0 10px 28px rgb(0 0 0 / 0.3));
+  color: var(--e-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  animation: e-rise var(--lk-dur-sheet, 200ms) var(--lk-ease-sheet, ease-out) both;
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+@keyframes e-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@media (min-width: 640px) {
+  .sheet { top: 0; margin: auto; padding-top: 24px; border-radius: 22px; }
+  .grabber { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+}
+
+.grabber {
+  width: 36px;
+  height: 5px;
+  margin: 0 auto 12px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--e-ink) 22%, transparent);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--e-ink2);
+  font: 600 12px/16px var(--font-manrope), sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 2px 0 0;
+  font: 700 24px/30px var(--font-manrope), sans-serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.pos {
+  margin-left: 8px;
+  color: var(--e-ink2);
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+  letter-spacing: 0;
+}
+
+.course {
+  margin: 6px 0 0;
+  color: var(--e-ink2);
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.course b { font-weight: 650; color: var(--e-ink); }
+
+.rows { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+
+.row {
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--e-line);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.rowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.legend { padding: 0; font: 650 14px/20px var(--font-manrope), sans-serif; }
+
+.tools { display: flex; gap: 2px; }
+
+.entries { display: grid; gap: 8px; margin-top: 4px; }
+
+.entry { display: flex; gap: 6px; align-items: center; }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--e-control);
+  border-radius: 12px;
+  background: var(--e-sheet);
+  color: var(--e-ink);
+  font: 500 16px/22px var(--font-manrope), sans-serif;
+}
+
+.input[aria-invalid="true"] { border-color: var(--e-danger); }
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--e-ink2);
+  font: 600 18px/20px var(--font-manrope), sans-serif;
+  cursor: pointer;
+}
+
+.icon:disabled { opacity: 0.35; cursor: default; }
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--lk-lake-ink, var(--e-primary));
+  font: 650 14px/20px var(--font-manrope), sans-serif;
+  cursor: pointer;
+}
+
+.text:disabled { opacity: 0.45; cursor: default; }
+
+.previewLabel { margin: 14px 0 6px; color: var(--e-ink2); font: 600 12px/16px var(--font-manrope), sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Drawn as the See it reveal draws the card: lines stacked, centred. */
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 72px;
+  justify-content: center;
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px solid var(--e-line);
+  border-radius: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.preview p { margin: 0; }
+.previewMain { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 2rem; text-wrap: balance; }
+.previewSense { color: var(--e-ink2); font-size: 0.9375rem; font-weight: 500; line-height: 1.375rem; }
+
+.problems { margin: 10px 0 0; padding: 0; list-style: none; color: var(--e-danger); font: 600 13px/18px var(--font-manrope), sans-serif; }
+.error { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--e-danger); border-radius: 12px; font: 500 14px/20px var(--font-manrope), sans-serif; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+.primary, .secondary {
+  min-height: 48px;
+  border-radius: 14px;
+  font: 650 16px/20px var(--font-manrope), sans-serif;
+  cursor: pointer;
+}
+.primary { border: 0; background: var(--e-primary); color: var(--e-on-primary); }
+.primary:disabled { opacity: 0.45; cursor: default; }
+.secondary { border: 1px solid var(--e-control); background: transparent; color: var(--e-ink); }
+
+.reset { display: flex; margin: 4px auto 0; }
+
+.sheet :is(button, input, a):focus-visible {
+  outline: 2px solid var(--e-focus);
+  outline-offset: 2px;
+}

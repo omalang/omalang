@@ -1,0 +1,105 @@
+"use client";
+
+import Link from "next/link";
+import { SOURCE_CREDITS } from "@/lib/attributions";
+import { useNextBuild } from "@/hooks/useNextBuild";
+import { BackChevron } from "@/components/LakelandSettingsIcons";
+import styles from "@/components/ForestUtility.module.css";
+import lk from "@/components/LakelandSettings.module.css";
+
+/** Render the credits for the sample included with Omalang. */
+export function AttributionsView() {
+  const nextBuild = useNextBuild();
+
+  // The Lakeland look (next build): a page behind Settings, on the surface;
+  // each source a quiet block, its credit and licence word for word, its links
+  // in lake-blue text.
+  if (nextBuild) {
+    return (
+      <main className={`${lk.page} ${lk.surface}`} data-lk-screen="attributions">
+        <div className={lk.column}>
+          <header>
+            <Link href="/settings" className={lk.back}>
+              <BackChevron />
+              Settings
+            </Link>
+            <p className={lk.eyebrow}>About</p>
+            <h1 className={lk.title}>Sources and credits</h1>
+            <p className={lk.lead}>
+              Credits for the synthetic lesson included with Omalang.
+            </p>
+          </header>
+          <ul className={lk.list}>
+            {SOURCE_CREDITS.map((source) => (
+              <li key={source.id} data-source-credit={source.id} className={lk.source}>
+                <h2 className={lk.sourceName}>{source.name}</h2>
+                <p className={lk.sourceText}>{source.use}</p>
+                <p className={lk.sourceCredit}>{source.credit}</p>
+                {source.modified && <p className={lk.sourceText}>{source.modified}</p>}
+                <p className={lk.links}>
+                  <a href={source.sourceUrl} rel="noopener">
+                    Source
+                  </a>
+                  <a href={source.licenceUrl} rel="noopener">
+                    Licence: {source.licence}
+                  </a>
+                  {source.links?.map((link) => (
+                    <a key={link.href} href={link.href} rel="noopener">
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className={lk.fine}>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className="mb-4">
+        <Link href="/settings" className="inline-flex min-h-[44px] items-center text-sm font-extrabold text-(--color-accent)">
+          ← Settings
+        </Link>
+        <p className={styles.eyebrow}>About</p>
+        <h1 className={styles.pageTitle}>Sources and credits</h1>
+        <p className="mt-2 max-w-prose text-sm text-(--color-text-dim)">
+          Credits for the synthetic lesson included with Omalang.
+        </p>
+      </header>
+      <ul className="flex max-w-prose flex-col gap-3">
+        {SOURCE_CREDITS.map((source) => (
+          <li
+            key={source.id}
+            data-source-credit={source.id}
+            className="rounded-2xl bg-(--color-surface) p-4 text-sm text-(--color-text-dim)"
+          >
+            <h2 className="font-extrabold text-(--color-text)">{source.name}</h2>
+            <p className="mt-1">{source.use}</p>
+            <p className="mt-2 font-bold">{source.credit}</p>
+            {source.modified && <p className="mt-1">{source.modified}</p>}
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-extrabold">
+              <a href={source.sourceUrl} className="inline-flex min-h-[44px] items-center text-(--color-accent) hover:underline" rel="noopener">
+                Source
+              </a>
+              <a href={source.licenceUrl} className="inline-flex min-h-[44px] items-center text-(--color-accent) hover:underline" rel="noopener">
+                Licence: {source.licence}
+              </a>
+              {source.links?.map((link) => (
+                <a key={link.href} href={link.href} className="inline-flex min-h-[44px] items-center text-(--color-accent) hover:underline" rel="noopener">
+                  {link.label}
+                </a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 max-w-prose">
+      </div>
+    </main>
+  );
+}

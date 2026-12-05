@@ -1,0 +1,180 @@
+[
+  {
+    "family": "/attributions",
+    "pattern": "^/attributions$",
+    "outcome": "S"
+  },
+  {
+    "family": "/cloze",
+    "pattern": "^/cloze$",
+    "outcome": "S"
+  },
+  {
+    "family": "/dev/lakeland",
+    "pattern": "^/dev/lakeland$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/dev/pace",
+    "pattern": "^/dev/pace$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/dev/primitives",
+    "pattern": "^/dev/primitives$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/grammar/checks/[recordId]",
+    "pattern": "^/grammar/checks/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/grammar/concepts/[conceptId]",
+    "pattern": "^/grammar/concepts/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/grammar/lessons/[lessonId]",
+    "pattern": "^/grammar/lessons/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/grammar",
+    "pattern": "^/grammar$",
+    "outcome": "S"
+  },
+  {
+    "family": "/grammar/practice/[conceptId]",
+    "pattern": "^/grammar/practice/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/grammar/review",
+    "pattern": "^/grammar/review$",
+    "outcome": "S"
+  },
+  {
+    "family": "/home",
+    "pattern": "^/home$",
+    "outcome": "S"
+  },
+  {
+    "family": "/known-issues",
+    "pattern": "^/known-issues$",
+    "outcome": "S"
+  },
+  {
+    "family": "/known-words",
+    "pattern": "^/known-words$",
+    "outcome": "S"
+  },
+  {
+    "family": "/lake",
+    "pattern": "^/lake$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/language",
+    "pattern": "^/language$",
+    "outcome": "S"
+  },
+  {
+    "family": "/library/[lessonId]",
+    "pattern": "^/library/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/library/__shell"
+  },
+  {
+    "family": "/library",
+    "pattern": "^/library$",
+    "outcome": "S"
+  },
+  {
+    "family": "/",
+    "pattern": "^/$",
+    "outcome": "S"
+  },
+  {
+    "family": "/path",
+    "pattern": "^/path$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/pathways/[pathwayId]",
+    "pattern": "^/pathways/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/pathways/__shell"
+  },
+  {
+    "family": "/pathways/browse",
+    "pattern": "^/pathways/browse$",
+    "outcome": "S"
+  },
+  {
+    "family": "/pathways",
+    "pattern": "^/pathways$",
+    "outcome": "S"
+  },
+  {
+    "family": "/reader/[documentId]",
+    "pattern": "^/reader/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/reader/document/[documentId]",
+    "pattern": "^/reader/document/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/reader/import",
+    "pattern": "^/reader/import$",
+    "outcome": "S"
+  },
+  {
+    "family": "/reader/imported",
+    "pattern": "^/reader/imported$",
+    "outcome": "S"
+  },
+  {
+    "family": "/reader/library",
+    "pattern": "^/reader/library$",
+    "outcome": "S"
+  },
+  {
+    "family": "/reader",
+    "pattern": "^/reader$",
+    "outcome": "S"
+  },
+  {
+    "family": "/reader/section/[sectionId]",
+    "pattern": "^/reader/section/[^/]+$",
+    "outcome": "D3"
+  },
+  {
+    "family": "/search",
+    "pattern": "^/search$",
+    "outcome": "S"
+  },
+  {
+    "family": "/session/[lessonId]",
+    "pattern": "^/session/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/session/__shell"
+  },
+  {
+    "family": "/settings/advanced",
+    "pattern": "^/settings/advanced$",
+    "outcome": "S"
+  },
+  {
+    "family": "/settings",
+    "pattern": "^/settings$",
+    "outcome": "S"
+  },
+  {
+    "family": "/settings/reset-appearance",
+    "pattern": "^/settings/reset-appearance$",
+    "outcome": "S"
+  }
+]

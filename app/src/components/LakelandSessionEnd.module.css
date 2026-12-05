@@ -1,0 +1,473 @@
+/*
+ * The Lakeland session end. A threshold screen on --lk-canvas: the words, the
+ * steps to the next lake, and the actions pinned at the thumb. Every colour is
+ * a --lk-* role token, which exists only under the flag, and this module is
+ * loaded only by the flagged screen.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandSessionEnd");
+
+.end {
+  --end-font: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--end-font);
+}
+
+/* The phone margin is 24 px; wider screens keep a phone-width column. */
+.column {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: calc(56px + env(safe-area-inset-top)) 24px 8px;
+}
+
+/*
+ * ── Heading: the lesson's
+ * name, then "Session complete" as the title. ────────
+ */
+
+.eyebrow {
+  margin: 0;
+  font: 500 13px/18px var(--end-font);
+  letter-spacing: 0.01em;
+  color: var(--lk-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 4px 0 0;
+  font: 750 28px/34px var(--end-font);
+  letter-spacing: -0.028em;
+  color: var(--lk-ink);
+}
+
+.sub {
+  margin: 6px 0 0;
+  font: 500 15px/22px var(--end-font);
+  color: var(--lk-ink-2);
+  text-wrap: pretty;
+}
+
+/* ── The session's words (§3 "Session words list") ──────────────────────── */
+
+.words {
+  margin-top: 28px;
+}
+
+.wordsTitle {
+  margin: 0;
+  font: 650 13px/18px var(--end-font);
+  letter-spacing: 0.01em;
+  color: var(--lk-ink);
+}
+
+.group {
+  margin: 14px 0 0;
+  font: 600 13px/18px var(--end-font);
+  color: var(--lk-ink-2);
+}
+
+.list {
+  margin: 6px 0 0;
+  padding: 2px 0;
+  list-style: none;
+  border-top: 1px solid var(--lk-hairline);
+  border-bottom: 1px solid var(--lk-hairline);
+}
+
+/*
+ * Word and meaning share a line when a dotted leader of at least 24 px fits
+ * between them (10 px each side of it): the meaning then sits flush right.
+ * Otherwise the meaning wraps under the word, left-aligned (data-stacked),
+ * and may wrap itself; nothing is shrunk or truncated. The leader hangs off
+ * the meaning's text, to its left, under the word's own canvas background: on
+ * a line of its own it falls outside the row and is clipped.
+ */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 7px 0;
+  overflow: hidden;
+}
+
+.word {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-end: 34px;
+  padding-inline-end: 10px;
+  background: var(--lk-canvas);
+  font: 650 17px/22px var(--end-font);
+  letter-spacing: -0.012em;
+  color: var(--lk-ink);
+  overflow-wrap: anywhere;
+}
+
+.meaning {
+  flex: 0 1 auto;
+  min-width: 0;
+  font: 500 15px/20px var(--end-font);
+  color: var(--lk-ink-2);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.row[data-stacked] .meaning {
+  text-align: left;
+}
+
+.gloss {
+  position: relative;
+}
+
+/* 1.5 px dots, 5 px above the baseline (the design's leader). */
+.gloss::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: calc(100% + 10px);
+  width: 100vw;
+  border-bottom: 1.5px dotted var(--lk-line-control);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* "already knew": its own 12 px line under the meaning. */
+.note {
+  display: block;
+  font: 600 12px/16px var(--end-font);
+  letter-spacing: 0.01em;
+  color: var(--lk-ink-2);
+}
+
+.more {
+  margin: 4px 0 0 -8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 600 14px/20px var(--end-font);
+  color: var(--lk-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--lk-line-control);
+  text-underline-offset: 5px;
+}
+
+/* ── The steps to the next lake (§7; LessonSteps carries the one amber point) ─ */
+
+.steps {
+  margin-top: 28px;
+}
+
+.lessonLine {
+  margin: 10px 0 0;
+  font: 500 14px/20px var(--end-font);
+  color: var(--lk-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.lessonName {
+  font-weight: 650;
+  color: var(--lk-ink);
+}
+
+.lakeLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  margin: 6px 0 0;
+  font: 600 13px/18px var(--end-font);
+  color: var(--lk-ink-2);
+}
+
+.lakeInk {
+  color: var(--lk-lake-ink);
+}
+
+/* ── The dock (§3 "Session end dock") ─────────────────────────────────────
+   Return (56) over the next step (52), 12 px apart and 30 px from the
+   bottom, under a 24 px canvas fade. Sticky, so the actions are always in
+   view and a long list scrolls beneath them; at the bottom of a short page. */
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  margin-top: auto;
+  padding: 24px 24px max(30px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, var(--lk-canvas) 24px);
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  max-width: calc(30rem - 48px);
+  margin-inline: auto;
+}
+
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 14px;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  height: 56px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--lk-primary);
+  color: var(--lk-on-primary);
+  font: 650 17px/1 var(--end-font);
+}
+
+.secondary {
+  flex-direction: column;
+  min-height: 52px;
+  padding: 6px 20px;
+  border: 1px solid var(--lk-line-control);
+  background: transparent;
+  color: var(--lk-ink);
+  font: 600 17px/20px var(--end-font);
+}
+
+.secondaryNote {
+  font: 500 13px/16px var(--end-font);
+  letter-spacing: 0;
+  color: var(--lk-ink-2);
+}
+
+@media (hover: hover) {
+  .secondary:hover,
+  .more:hover {
+    background: color-mix(in srgb, var(--lk-ink) 6%, transparent);
+  }
+}
+
+/* Focus is the blue ring (§1.1 --focus: 2 px, 2 px offset). */
+.end :is(a, button):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* ── Look families: session complete (canvas StoryComplete, RetroComplete) ─
+   Storybook: the heading over a sky with the scene under it, then the words,
+   the steps and the actions on one white sheet with a rounded top. Retro: no
+   scene; the words in a lined box with their title as its legend. */
+:global(html[data-look-family]) .column {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-top: calc(18px + env(safe-area-inset-top));
+  padding-bottom: 0;
+}
+
+:global(html[data-look-family]) .eyebrow {
+  font-weight: 700;
+}
+
+:global(html[data-look-family]) .title {
+  margin-top: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 36px;
+}
+
+:global(html[data-look-family]) .sub {
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+:global(html[data-look-family]) .column > [data-lk-end-sheet] {
+  flex: 1 0 auto;
+  padding-bottom: 8px;
+}
+
+:global(html[data-look-family]) .words {
+  margin-top: 0;
+}
+
+/* The word takes the course text face, its meaning the meanings' face. */
+:global(html[data-look-family]) .word {
+  font-family: var(--font-target);
+  font-size: calc(20px * var(--font-target-k));
+  font-weight: var(--font-target-weight);
+  letter-spacing: var(--font-target-tracking);
+  line-height: 26px;
+}
+
+:global(html[data-look-family]) .meaning {
+  font-family: var(--font-meaning);
+  font-size: calc(15px * var(--font-meaning-k));
+  font-weight: 600;
+}
+
+:global(html[data-look-family]) .note {
+  font-size: 13px;
+}
+
+:global(html[data-look-family]) .primary {
+  height: var(--c-action-h);
+  border-radius: var(--c-radius-action);
+  background: var(--lk-ui-action);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+  color: var(--lk-ui-on-action);
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .primary:active {
+  box-shadow: none;
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+}
+
+:global(html[data-look-family]) .secondary {
+  border: var(--c-border-control) solid var(--t-border-strong);
+  border-radius: var(--c-radius-action);
+  background: var(--t-surface);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-look-family]) .primary:active {
+    transform: none;
+  }
+}
+
+/* Scenery: the session-end picture in its own area above the heading. On a
+   phone Storybook's is a band from edge to edge; wider, a card. Retro's is a
+   lined panel in the column. */
+:global(html[data-look-family]) .scenery {
+  margin: 0 0 16px;
+}
+
+:global(html[data-look-family="storybook"]) .scenery {
+  margin: 0 -24px 16px;
+}
+
+@media (min-width: 600px) {
+  :global(html[data-look-family="storybook"]) .scenery {
+    margin: 0 0 16px;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* Storybook. */
+
+:global(html[data-look-family="storybook"]) .column > [data-lk-end-sheet] {
+  position: relative;
+  z-index: 1;
+  margin: 8px -24px 0;
+  padding: 20px 24px 8px;
+  border-radius: var(--c-radius-stage) var(--c-radius-stage) 0 0;
+  background: var(--t-surface);
+  box-shadow: 0 -10px 30px -12px color-mix(in srgb, var(--c-shadow-tint) 55%, transparent);
+}
+
+:global(html[data-look-family="storybook"]) .wordsTitle {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+:global(html[data-look-family="storybook"]) .word {
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family="storybook"]) .dock {
+  background: var(--t-surface);
+}
+
+@media (min-width: 31rem) {
+  :global(html[data-look-family="storybook"]) .dock {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}
+
+/* Retro. */
+:global(html[data-look-family="retro"]) .title {
+  font-size: 26px;
+  line-height: 34px;
+}
+
+:global(html[data-look-family="retro"]) .sub {
+  color: var(--t-warning);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:global(html[data-look-family="retro"]) .words {
+  position: relative;
+  margin-top: 26px;
+  padding: 12px 14px 10px;
+  border: 2px solid var(--t-border);
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family="retro"]) .wordsTitle {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  padding: 0 6px;
+  background: linear-gradient(var(--lk-canvas) 50%, var(--t-surface) 50%);
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:global(html[data-look-family="retro"]) .list {
+  margin: 0;
+  border: 0;
+}
+
+:global(html[data-look-family="retro"]) .word {
+  background: var(--t-surface);
+  font-size: calc(16px * var(--font-target-k));
+  line-height: 22px;
+}
+
+:global(html[data-look-family="retro"]) .meaning {
+  font-size: calc(13px * var(--font-meaning-k));
+  font-weight: 400;
+}
+
+:global(html[data-look-family="retro"]) .gloss::before {
+  border-bottom: 2px dotted var(--t-border);
+  opacity: 1;
+}
+
+:global(html[data-look-family="retro"]) .primary {
+  width: calc(100% - var(--c-edge-x));
+  font-size: 15px;
+}
+
+:global(html[data-look-family="retro"]) .secondary {
+  width: calc(100% - var(--c-edge-x));
+  border-color: var(--t-border);
+  font-size: 15px;
+}

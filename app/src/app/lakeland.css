@@ -1,0 +1,247 @@
+/*
+ * Shared colour, spacing and motion tokens for the Lakeland interface. The app applies them
+ * on screens that use the Lakeland layout.
+ */
+
+/* ── 1. UI role tokens (§1.1, §1.2, §7.1 --sil) ─────────────────────────── */
+
+:root[data-next-build],
+.lk-force-dark {
+  --lk-canvas: #0e1a14;
+  --lk-surface: #17271e;
+  --lk-sheet: #1f3429;
+  --lk-ink: #eef5e8;
+  --lk-ink-2: #a9bbad;
+  --lk-hairline: #2a3d32;
+  --lk-line-control: #6a8370;
+  --lk-primary: #3ccf7e;
+  --lk-on-primary: #062414;
+  --lk-focus: #9fd6f7;
+  /* The one "you are here" point: the design's --lantern colour. Never text,
+     buttons, rewards or a glow behind cards; at most one per screen. */
+  --lk-lantern-point: #ffc247;
+  --lk-lantern-halo: rgb(255 194 71 / 0.2);
+  --lk-lake: #5cb8f0;
+  --lk-lake-ink: #9fd6f7;
+  --lk-lake-fill: #12324a;
+  --lk-lake-deep: #193440;
+  --lk-shadow-toast: 0 10px 28px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(232 239 223 / 0.05);
+  --lk-sil: #35503f;
+}
+
+:root[data-next-build]:not(.dark),
+.lk-force-light {
+  --lk-canvas: #f3f6ec;
+  --lk-surface: #ffffff;
+  --lk-sheet: #ffffff;
+  --lk-ink: #10291d;
+  --lk-ink-2: #4a5d50;
+  --lk-hairline: #d5ddcf;
+  --lk-line-control: #7e8f80;
+  --lk-primary: #0f7f47;
+  --lk-on-primary: #ffffff;
+  --lk-focus: #1b78c2;
+  --lk-lantern-point: #ffb627;
+  --lk-lantern-halo: rgb(255 182 39 / 0.17);
+  --lk-lake: #1b78c2;
+  --lk-lake-ink: #0b4f80;
+  --lk-lake-fill: #d9eefb;
+  --lk-lake-deep: #bcd6e0;
+  --lk-shadow-toast: 0 10px 28px rgb(24 44 32 / 0.14), 0 1px 0 rgb(24 44 32 / 0.06);
+  --lk-sil: #a9b5a4;
+}
+
+/*
+ * ── Motion, theme independent ─────────────────────────────────
+ * Only the learner's action moves the page on; nothing auto-advances.
+ * Reduced motion makes every one of these instant (the components drop the
+ * animation outright rather than shorten it, so no delay is left behind).
+ * Crisp: transform and opacity only, 120-200 ms ease-out
+ * for what a tap brings, nothing a tap waits on over 250 ms, and no chains:
+ * the lake moment is in place by 600 ms, its ambient smoke and shimmer done
+ * by 1.2 s (scripts/playwright/animcheck.cjs holds these budgets).
+ */
+
+:root[data-next-build],
+.lk-force-light,
+.lk-force-dark {
+  --lk-dur-quick: 140ms; /* check mark and feedback fade-in */
+  --lk-dur-step: 120ms; /* the next step or card arrives */
+  --lk-dur-step-in: 180ms; /* incoming step only (595, amendment A4) */
+  --lk-dur-carry: 160ms; /* the meaning and the example arrive */
+  --lk-dur-sheet: 200ms; /* lookup sheet opens */
+  --lk-ease-carry: cubic-bezier(0.2, 0, 0, 1); /* everything that settles */
+  --lk-ease-sheet: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The lake moment (§7.4). */
+  --lk-dur-trail: 600ms; /* the trail draws to the laituri, the point follows */
+  --lk-ease-trail: cubic-bezier(0.33, 1, 0.68, 1); /* ease-out cubic */
+  --lk-ease-arrive: cubic-bezier(0.3, 0.1, 0.2, 1); /* smoke and fx */
+  --lk-dur-smoke: 450ms;
+  --lk-delay-smoke: 350ms;
+  --lk-dur-fx: 850ms; /* fireflies (dark) or the water glint (light) */
+  --lk-delay-fx: 350ms;
+  --lk-dur-count: 450ms; /* word count-up (LakeMoment.tsx COUNT_MS) */
+  --lk-delay-count: 0ms;
+  --lk-dur-unlock: 200ms; /* each unlock card */
+  --lk-stagger-unlock: 40ms;
+  --lk-delay-unlock: 150ms;
+  --lk-dur-steps: 240ms; /* session-end step fill */
+  --lk-delay-steps: 0ms;
+}
+
+/*
+ * ── The ground under the header chrome ──────
+ * Every screen with the app shell takes the Lakeland header and guest line
+ * (shellRoutes lakelandChromeRoute) on the ground of the screen under them,
+ * so they meet it with no seam and no hairline: --lk-ground is its colour.
+ * Every ground resolves to --lk-canvas; --lk-surface is for cards and panels.
+ * - page: a screen not redrawn yet that paints the app's --color-bg flat, or
+ * one it publishes on <html> while shown (usePageGround): a colour as
+ * --lk-page-ground (the Reader's page), or data-lk-page-bare for the bare
+ * ground;
+ * - bare: a screen on the bare body, on the canvas with no grain.
+ * A lake gate shows the page surface on any route: it publishes
+ * data-lk-page-surface (usePageGround SURFACE_GROUND), which outranks the
+ * route's own ground.
+ */
+
+:root[data-next-build] [data-lk-ground="canvas"] {
+  --lk-ground: var(--lk-canvas);
+}
+
+:root[data-next-build] [data-lk-ground="surface"] {
+  --lk-ground: var(--lk-canvas);
+}
+
+:root[data-next-build] [data-lk-ground="page"] {
+  --lk-ground: var(--lk-page-ground, var(--lk-canvas));
+}
+
+:root[data-next-build] [data-lk-ground="bare"],
+:root[data-next-build][data-lk-page-bare] [data-lk-ground="page"] {
+  --lk-ground: var(--lk-canvas);
+  --lk-ground-grain: none;
+}
+
+:root[data-next-build][data-lk-page-surface] [data-lk-ground] {
+  --lk-ground: var(--lk-canvas);
+  --lk-ground-grain: none;
+}
+
+/* ── 2. Illustration tokens: the design's own names, scenes only ──────────
+   Every custom property the Lakeland SVG uses (§1.1–§1.3, §7.1), defined only
+   on the .lk-art wrapper so none of them reaches the app. Note that --lantern
+   here is the amber point's colour; globals.css uses --lantern for a gradient.
+   Put only art inside .lk-art. The html part of the light selector sits in
+   :where() so a .lk-force-* scope always wins over the app theme. */
+
+.lk-art,
+.lk-force-dark .lk-art {
+  --canvas: #0e1a14;
+  --hairline: #2a3d32;
+  --line-control: #6a8370;
+  --lantern: #ffc247;
+  --lantern-halo: rgb(255 194 71 / 0.2);
+  --lake: #5cb8f0;
+  --lake-ink: #9fd6f7;
+  --lake-fill: #12324a;
+  --lake-deep: #193440;
+  --glint: #dce1d8;
+  --birch: #dce1d8;
+  --birch-mark: #1b2620;
+  --pine-a: #2c4b39;
+  --pine-b: #223d2e;
+  --pine-far-a: #233b2d;
+  --pine-far-b: #1e3427;
+  --isle-a: #47705a;
+  --isle-b: #3a5e4a;
+  --treeline-front: #243e30;
+  --treeline-back: #1a3026;
+  --oak-a: #3f5e3d;
+  --oak-b: #334f33;
+  --birch-leaf-a: #587953;
+  --birch-edge: transparent;
+  --birch-branch: #7b7a66;
+  --bark: #4e4839;
+  --ridge: #15271f;
+  --shore: #22392e;
+  --path: #2a4234;
+  --path-edge: #365140;
+  --contour: #22382c;
+  --reed: #6a8370;
+  --tree-shadow: #0c1914;
+  --firefly: #e4eeb6;
+  --mark-pine-a: #5a8a6e;
+  --mark-pine-b: #4a7a5e;
+  --mark-oak-a: #6a8f55;
+  --mark-oak-b: #587d47;
+  --mark-birch-edge: transparent;
+  --punamulta: #b8664a;
+  --punamulta-b: #9a5039;
+  --trim: #dce1d8;
+  --roof: #34423a;
+  --window: #e6ddbe;
+  --jetty: #756f5c;
+  --jetty-b: #5b5643;
+  --granite: #555955;
+  --granite-b: #444844;
+  --smoke: #a3b0a4;
+  --sil: #35503f;
+  --glint-fx: transparent;
+}
+
+:where(:root:not(.dark)) .lk-art,
+.lk-force-light .lk-art {
+  --canvas: #f3f6ec;
+  --hairline: #d5ddcf;
+  --line-control: #7e8f80;
+  --lantern: #ffb627;
+  --lantern-halo: rgb(255 182 39 / 0.17);
+  --lake: #1b78c2;
+  --lake-ink: #0b4f80;
+  --lake-fill: #d9eefb;
+  --lake-deep: #bcd6e0;
+  --glint: #ffffff;
+  --birch: #f4f4ee;
+  --birch-mark: #2e3a33;
+  --pine-a: #33574a;
+  --pine-b: #243f31;
+  --pine-far-a: #8aa293;
+  --pine-far-b: #7b9485;
+  --isle-a: #33574a;
+  --isle-b: #243f31;
+  --treeline-front: #8fa696;
+  --treeline-back: #c2d0bd;
+  --oak-a: #637f4b;
+  --oak-b: #4f6a3d;
+  --birch-leaf-a: #a9c28d;
+  --birch-edge: #97a393;
+  --birch-branch: #6a6656;
+  --bark: #544b3c;
+  --ridge: #e1e9d6;
+  --shore: #dde6d0;
+  --path: #fbfcf7;
+  --path-edge: #cdd6c4;
+  --contour: #d2dacb;
+  --reed: #7f8f80;
+  --tree-shadow: #e3ead8;
+  --firefly: transparent;
+  --mark-pine-a: #33574a;
+  --mark-pine-b: #243f31;
+  --mark-oak-a: #637f4b;
+  --mark-oak-b: #4f6a3d;
+  --mark-birch-edge: #7e8f80;
+  --punamulta: #93432e;
+  --punamulta-b: #7a3525;
+  --trim: #fafaf5;
+  --roof: #2f3833;
+  --window: #3a4b50;
+  --jetty: #a39a87;
+  --jetty-b: #7f7663;
+  --granite: #bdb4ac;
+  --granite-b: #a0968d;
+  --smoke: #b4bdb2;
+  --sil: #a9b5a4;
+  --glint-fx: #ffffff;
+}
