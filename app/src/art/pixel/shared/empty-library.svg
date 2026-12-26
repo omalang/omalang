@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Empty state, pixel manner: nothing here yet. An open book on the ground with a sprout. -->
+  <path fill="var(--sc-pale)" d="M4 14h11v9H4zM17 14h11v9H17z"/>
+  <path fill="var(--sc-ink)" d="M15 13h2v11h-2zM6 16h7v1H6zM6 18h7v1H6zM6 20h5v1H6zM19 16h7v1h-7zM19 18h7v1h-7zM19 20h5v1h-5z"/>
+  <path fill="var(--sc-trunk)" d="M3 23h26v1H3z"/>
+  <path fill="var(--sc-leaf)" d="M15 7h2v6h-2zM12 5h3v3h-3zM17 3h4v3h-4zM21 4h1v1h-1z"/>
+  <path fill="var(--sc-ground)" d="M0 24h32v5H0z"/>
+</svg>

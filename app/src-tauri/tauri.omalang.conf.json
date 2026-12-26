@@ -1,0 +1,8 @@
+{
+  "productName": "Omalang",
+  "identifier": "com.omalang.app",
+  "mainBinaryName": "omalang",
+  "bundle": {
+    "icon": ["../src/app/favicon.ico", "icons/omalang.png"]
+  }
+}

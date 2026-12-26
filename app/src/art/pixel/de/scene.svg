@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- German: wooded hills and a river valley. A half-timbered house, a stone bridge, vine rows on a slope, fir trees. -->
+  <path fill="var(--sc-sky)" d="M0 0h120v48H0z"/>
+  <path fill="var(--sc-sky-2)" d="M12 5h13v1H12zM16 4h6v1h-6zM66 7h12v1H66zM70 6h5v1h-5z"/>
+  <path fill="var(--sc-glow)" d="M97 4h4v1h-4zM96 5h6v2h-6zM96 8h6v1h-6zM97 10h4v1h-4z"/>
+  <!-- three ranges of hills -->
+  <path fill="var(--sc-far)" d="M0 15h8v-1h10v-1h10v-1h10v1h8v1h8v1h10v-1h10v-1h12v-1h10v1h8v1h8v1h8v9H0z"/>
+  <path fill="var(--sc-mid)" d="M0 19h6v-1h10v-1h12v1h8v1h10v1h14v-1h10v-1h12v-1h10v1h8v1h10v1h10v6H0z"/>
+  <path fill="var(--sc-leaf-2)" d="M60 23h8v-1h10v-1h12v-1h12v-1h10v-1h8v9H60zM64 22h1v1h-1zM70 20h1v2h-1zM75 20h1v1h-1zM81 19h1v2h-1zM86 19h1v1h-1zM92 18h1v2h-1zM98 18h1v1h-1zM103 17h1v2h-1zM109 17h1v1h-1zM114 16h1v2h-1z"/>
+  <path fill="var(--sc-ground)" d="M0 24h120v24H0z"/>
+  <!-- vine rows on the left slope -->
+  <path fill="var(--sc-ground-2)" d="M0 24h34v2H0zM0 26h30v2H0zM0 28h26v2H0zM0 30h20v2H0zM0 32h12v2H0z"/>
+  <path fill="var(--sc-leaf)" d="M1 25h2v1H1zM5 25h2v1H5zM9 25h2v1H9zM13 25h2v1h-2zM17 25h2v1h-2zM21 25h2v1h-2zM25 25h2v1h-2zM29 25h2v1h-2zM2 27h2v1H2zM6 27h2v1H6zM10 27h2v1h-2zM14 27h2v1h-2zM18 27h2v1h-2zM22 27h2v1h-2zM26 27h2v1h-2zM1 29h2v1H1zM5 29h2v1H5zM9 29h2v1H9zM13 29h2v1h-2zM17 29h2v1h-2zM21 29h2v1h-2zM2 31h2v1H2zM6 31h2v1H6zM10 31h2v1h-2zM14 31h2v1h-2zM1 33h2v1H1zM5 33h2v1H5z"/>
+  <!-- the river and the bridge -->
+  <path fill="var(--sc-water)" d="M72 27h48v5h-8v3h-12v3H86v3H68v3H44v4H18v-3h10v-3h14v-3h12v-3h8v-3h6v-3h4z"/>
+  <path fill="var(--sc-water-line)" d="M72 27h48v1H72z"/>
+  <path fill="var(--sc-pale)" d="M92 30h6v1h-6zM74 34h5v1h-5zM56 38h6v1h-6zM40 43h6v1h-6z"/>
+  <path fill="var(--sc-roof)" d="M58 32h30v2H58zM58 34h4v5h-4zM70 34h4v4h-4zM84 34h4v3h-4zM62 34h1v1h-1zM69 34h1v1h-1zM74 34h1v1h-1zM83 34h1v1h-1z"/>
+  <path fill="var(--sc-sky-2)" d="M58 31h30v1H58z"/>
+  <!-- half-timbered house -->
+  <path fill="var(--sc-pale)" d="M36 28h14v9H36z"/>
+  <path fill="var(--sc-trunk)" d="M36 28h14v1H36zM36 32h14v1H36zM36 28h1v9h-1zM49 28h1v9h-1zM42 28h1v9h-1zM38 30h1v1h-1zM39 31h1v1h-1zM46 30h1v1h-1zM45 31h1v1h-1zM36 36h14v1H36z"/>
+  <path fill="var(--sc-warm)" d="M34 27h18v1H34zM35 26h16v1H35zM36 25h14v1H36zM38 24h10v1H38zM40 23h6v1h-6zM42 22h2v1h-2z"/>
+  <path fill="var(--sc-glow)" d="M38 33h2v2h-2zM44 29h2v2h-2z"/>
+  <path fill="var(--sc-ink)" d="M45 33h2v3h-2zM47 21h2v3h-2z"/>
+  <path fill="var(--sc-ground-2)" d="M44 37h3v2h-3zM45 39h3v2h-3zM47 41h3v2h-3zM50 43h4v2h-4zM54 45h5v3h-5z"/>
+  <!-- firs in front -->
+  <path fill="var(--sc-trunk)" d="M105 42h1v5h-1zM114 41h1v5h-1zM26 40h1v4h-1z"/>
+  <path fill="var(--sc-leaf-2)" d="M105 28h1v2h-1zM104 30h3v3h-3zM103 33h5v3h-5zM102 36h7v3h-7zM101 39h9v3h-9zM114 31h1v2h-1zM113 33h3v3h-3zM112 36h5v3h-5zM111 39h7v2h-7zM26 32h1v2h-1zM25 34h3v2h-3zM24 36h5v2h-5zM23 38h7v2h-7z"/>
+  <path fill="var(--sc-leaf)" d="M104 31h1v2h-1zM103 34h2v2h-2zM102 37h2v2h-2zM101 40h3v2h-3zM113 34h1v2h-1zM112 37h2v2h-2zM111 39h2v2h-2zM25 35h1v1h-1zM24 37h2v1h-2zM23 39h2v1h-2z"/>
+</svg>

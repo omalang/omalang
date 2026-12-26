@@ -1,0 +1,19 @@
+ext.playVersionCode = { versionName, build ->
+    def version = (versionName instanceof String ? versionName : '') =~ /\A(0|[1-9][0-9]*)\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\z/
+    if (!version.matches()) {
+        throw new IllegalArgumentException('app/package.json version must be major.minor.patch with minor and patch in 0–999.')
+    }
+    if (build != null && !(build ==~ /\A[0-9]{1,2}\z/)) {
+        throw new IllegalArgumentException('OMALANG_BUILD must be an integer from 0 to 99.')
+    }
+
+    def major = new BigInteger(version.group(1))
+    def minor = version.group(2).toInteger()
+    def patch = version.group(3).toInteger()
+    def counter = (build ?: '0').toInteger()
+    def code = (major * 1_000_000 + minor * 1_000 + patch) * 100 + counter
+    if (code < 1 || code > 2_100_000_000) {
+        throw new IllegalArgumentException('Android versionCode must be from 1 to 2100000000.')
+    }
+    return code.intValueExact()
+}

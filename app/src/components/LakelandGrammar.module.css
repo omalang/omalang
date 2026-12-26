@@ -1,0 +1,1327 @@
+/*
+ * A grammar session in the Lakeland look (next build): a lesson's explanation
+ * screen, the exercises with their help and feedback, and the end of a lesson
+ * or batch (GrammarSessionShell, GrammarExerciseView, GrammarCardText).
+ * The questions stand on the lesson's stage: its bar (×,
+ * the small trail, ⋯), its framed card with the English above and the sentence
+ * below, the answers as on word cards. The main buttons are the look's
+ * (data-look-action). An explanation is a page to read, on the same stage.
+ * Only the next build renders these classes (useNextBuild), inside a grammar
+ * page (ForestGrammar.module.css), so every --lk-* role token exists.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakelandGrammar");
+
+/* ── The session ─────────────────────────────────────────────────────────── */
+
+.shell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  color: var(--lk-ink);
+}
+
+/* On the stage the parts are the page's own children, so its bar can stand above
+   the lesson's name and the card can take part in the page's height. */
+.shell:has(> [data-stage-bar]) {
+  display: contents;
+}
+
+.shell > [data-stage-bar] {
+  flex: none;
+  order: -1;
+}
+
+/* The new-word page's row for the way out: × stands in the bar now. */
+.bar:empty {
+  display: none;
+}
+
+/* What leaving does: on the first screen, and in the ⋯ menu after it. */
+.note,
+.menuNote {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+}
+
+.menuNote {
+  padding: 8px 12px 4px;
+}
+
+.menuAction:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* The step label (§2 meta, 600): "Exercise 1 of 8", "New distinction". */
+.label {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+  text-transform: none;
+}
+
+/* ── The explanation screen ─────────────────────────────────────────────── */
+
+.intro > .label {
+  margin-top: 16px;
+}
+
+.introTitle {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 26px;
+  overflow-wrap: break-word;
+}
+
+/* Explanation prose (§2 Body: 16/24–25), its authored paragraphs kept. */
+.body {
+  margin: 12px 0 0;
+  color: var(--lk-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25px;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.examples {
+  display: grid;
+  gap: 4px;
+  margin-top: 28px;
+}
+
+/* A grammar example (§2: Source Serif 4, 28/36, 400). */
+.examples .example {
+  margin: 0;
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 36px;
+  text-wrap: pretty;
+}
+
+.examples .example :global(.target-text),
+.exercise .sentence :global(.target-text) {
+  font-family: inherit;
+  line-height: inherit;
+}
+
+/* The one primary, pinned above the tab bar while the step scrolls under it
+   (the thumb zone, §3), under a short fade of the page surface. */
+.dock {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  margin: auto -24px 0;
+  padding: 20px 24px calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, var(--lk-canvas) 20px);
+}
+
+/* One unseen letter in each weight the cards use, so a bite's page loads the cards' typeface. */
+.fontProbe {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fontProbe b {
+  font-weight: 600;
+}
+
+/* A second, quieter action under the dock's button (test-out). */
+.dockSecondary {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* Where the main button stands; its form is the look's (data-look-action). */
+.primary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0 16px;
+  font-family: inherit;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .primary:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* ── An exercise ─────────────────────────────────────────────────────────── */
+
+.cardFrame {
+  position: relative;
+  min-width: 0;
+  flex: none;
+  margin-top: 12px;
+}
+
+.exercise {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* The lesson's card (LakelandLesson.module.css): 8 px wider than the column on
+   both sides, two halves of one height, the look's line between them. */
+.card {
+  display: flex;
+  /* Under 667 px it gives up its air for the answers under it. */
+  min-height: clamp(150px, min(36svh, calc(36svh - (667px - 100svh) * 1.1)), 268px);
+  flex-direction: column;
+  margin-inline: -8px;
+  border-radius: var(--c-radius-stage);
+  padding: 0 24px;
+  background: var(--t-surface);
+  box-shadow: var(--c-shadow-card);
+}
+
+.card[data-grammar-card="one"] {
+  min-height: 134px;
+}
+
+/* The upper half keeps the strip's height free. Both start from its padding's
+   height, so they grow to one height and the line stays in the middle. */
+.half {
+  display: flex;
+  min-width: 0;
+  min-height: min-content;
+  flex: 1 1 52px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0 20px;
+  text-align: center;
+}
+
+.half:first-child {
+  padding: 44px 0 8px;
+}
+
+.card[data-grammar-card="one"] > .half {
+  padding: 44px 0 28px;
+}
+
+/* The lower half fills after the answer: its room is there from the start. */
+.card[data-grammar-later] {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.rule {
+  height: 1px;
+  flex: none;
+  margin: 0 20px;
+  background: var(--lk-hairline);
+}
+
+/* The card's top strip: the round or the second chance and the run at the left,
+   the flag at the right. */
+.cardStrip {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 44px;
+  left: 12px;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.cardFlag {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -6px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.cardFlag:hover {
+  color: var(--lk-ink);
+}
+
+.cardFlag svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The task. A prompt that says more than the gap's one line is text to read. */
+.prompt {
+  margin: 16px 0 0;
+  color: var(--lk-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.prompt[data-short] {
+  color: var(--lk-ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.meaning {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-family: var(--font-meaning);
+  font-size: calc(1.25rem * var(--font-meaning-k));
+  font-weight: 500;
+  line-height: 1.75rem;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* The sentence, with room for an open blank in its line. */
+.exercise .sentence {
+  margin: 0;
+  color: var(--lk-ink);
+  font-family: var(--font-target);
+  font-optical-sizing: auto;
+  font-size: calc(1.75rem * var(--font-target-k));
+  font-weight: var(--font-target-weight);
+  letter-spacing: var(--font-target-tracking);
+  line-height: 2.5rem;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* An open blank: the gap of the lesson's sentence card. */
+.blank {
+  display: inline-block;
+  min-width: 84px;
+  margin: 0 2px;
+  border-bottom: 3px solid var(--t-hint);
+  border-radius: 8px 8px 0 0;
+  padding: 0 4px;
+  background: var(--t-hint-bg);
+  color: transparent;
+  line-height: 1.15;
+}
+
+/* The words a meaning question asks about: weight and a lake underline. */
+.tested {
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-lake);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* The answers, as on word cards (LakelandSteps .choice, VisualPrimitives). */
+.choices {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.choiceRow {
+  display: contents;
+}
+
+/* The answers' words, looked up after the answer: one row under them all. */
+.choiceLookups {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  order: 1;
+  justify-content: center;
+  gap: 4px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(44px, calc(44px + (100svh - 667px) * 0.0452), 52px);
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lk-ui-line-control);
+  border-radius: var(--c-radius-inner);
+  padding: 8px 30px;
+  background: var(--lk-ui-paper);
+  box-shadow: 0 var(--lk-ui-edge) 0 var(--lk-ui-line-edge);
+  color: var(--lk-ui-ink);
+  font-family: var(--font-target);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 1.375rem;
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+
+.choice:lang(en) {
+  font-family: var(--font-meaning);
+}
+
+.choice:active:enabled {
+  box-shadow: none;
+  transform: translateY(var(--lk-ui-edge));
+}
+
+@media (hover: hover) {
+  .choice:hover:enabled {
+    background: color-mix(in srgb, var(--lk-ui-ink) 5%, var(--lk-ui-paper));
+  }
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+/* The answer: the right one and the chosen one keep full ink, an edge and a
+   mark; the others step back. */
+.choice[data-reveal="correct"] {
+  border-color: var(--lk-ui-correct);
+  outline: 1px solid var(--lk-ui-correct);
+  outline-offset: -2px;
+}
+
+.choice[data-reveal="picked"] {
+  border-color: var(--lk-ui-wrong);
+  outline: 1px solid var(--lk-ui-wrong);
+  outline-offset: -2px;
+}
+
+.choice[data-reveal="other"] {
+  border-color: var(--lk-ui-line);
+  color: var(--lk-ui-muted);
+}
+
+/* The mark's place is kept from the start, so an answer never rewraps. */
+.choiceMark {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+}
+
+.choiceNumber {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  transform: translateY(-50%);
+}
+
+/* The key to press: where there are keys, as on word cards. */
+@media not all and (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .choiceNumber {
+    display: none;
+  }
+}
+
+/* A choice's words, looked up below it: 44 px targets. */
+.optionLookup {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+/* A typed answer (§3: a 56 px field). */
+.form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.field {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid var(--lk-line-control);
+  border-radius: var(--c-radius-control);
+  padding: 0 16px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+}
+
+.field:disabled {
+  opacity: 0.7;
+}
+
+/* Ending selection: the fixed stem, then a field for the ending only. */
+.endingRow {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.endingStem {
+  flex: none;
+  max-width: 60%;
+  overflow-wrap: anywhere;
+  color: var(--lk-ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+/* Width 0 and grow: a text field's own default width would push the row past a narrow screen. */
+.endingField {
+  width: 0;
+  min-width: 5ch;
+  flex: 1;
+  padding: 0 10px;
+  font-size: 24px;
+  line-height: 30px;
+  text-align: left;
+}
+
+/* Word order: the line being built, and the words left to place. */
+.order {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.orderLine {
+  display: flex;
+  min-height: 58px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border: 2px dashed var(--lk-line-control);
+  border-radius: var(--c-radius-control);
+  padding: 6px 10px;
+  background: var(--lk-sheet);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tileGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tile {
+  min-height: 44px;
+  border: 2px solid var(--lk-line-control);
+  border-radius: var(--c-radius-control);
+  padding: 0 12px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.placed {
+  border-color: transparent;
+  background: var(--lk-lake-fill);
+}
+
+/* ── Quiet actions ──────────────────────────────────────────────────────── */
+
+/* "See the explanation", under the answers. */
+.quietLink {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  margin-top: 12px;
+  border: 0;
+  padding: 0 8px;
+  background: none;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-decoration: underline;
+  text-decoration-color: var(--t-text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.quietLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.helpAction {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--lk-lake-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.helpAction:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.helpAction svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@media (hover: hover) {
+  .helpAction:not(:disabled):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ── Feedback: what the answer was, pinned with Continue ────────────────── */
+
+.feedback {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  display: grid;
+  gap: 4px;
+  margin: auto -24px 0;
+  border-top: 1px solid var(--lk-hairline);
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  background: var(--lk-surface);
+  animation: lk-grammar-arrive var(--lk-dur-quick) var(--lk-ease-carry) both;
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* The check-mark disc: the right answer's own green, as on the card. */
+.checkDisc {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.checkDisc rect {
+  fill: var(--lk-ui-correct);
+}
+
+.checkDisc path {
+  fill: none;
+  stroke: var(--lk-ui-paper);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.correction {
+  margin: 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.feedback > .primary {
+  margin-top: 12px;
+}
+
+/* ── The end of a lesson or batch ───────────────────────────────────────── */
+
+.doneTitle {
+  margin: 12px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 32px;
+}
+
+.lead {
+  margin: 6px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+/* The rating to apply: four choices, the chosen one ringed in ink (as the
+   trail rings where you are), not by colour alone. The same places as the
+   review's grades: four in a row where they fit whole, two rows (Again above
+   Hard, Good above Easy) under 14.9rem, one column under 9rem. */
+.shell.done { display: flex; width: 100%; container-type: inline-size; }
+
+.ratings {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+@container (max-width: 14.9rem) {
+  .ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+  }
+}
+
+@container (max-width: 9rem) {
+  .ratings {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+
+.ratings > legend {
+  padding: 0 0 10px;
+}
+
+.rating {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 4px 2px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.rating > span:first-child {
+  min-width: 1ch;
+  color: var(--lk-ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.rating[aria-pressed="true"] {
+  border-color: var(--lk-ink);
+  box-shadow: inset 0 0 0 1px var(--lk-ink);
+  font-weight: 700;
+}
+
+.rating:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.done > .primary {
+  margin-top: 24px;
+}
+
+/* A failed save: Home's notice, in words (no alarm colour in the palette). */
+.alert {
+  margin: 12px 0 0;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: var(--lk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* ── The game-like parts of a bite: transform and opacity only,
+   120-200 ms ease-out, nothing under reduced motion ────────────────────── */
+
+/* The run chip: from 3 in a row; larger from 5; its own colour from 8. Never colour alone: the number says it. */
+.runChip {
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 999px;
+  padding: 2px 10px;
+  color: var(--lk-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+  animation: lk-bite-chip 140ms ease-out;
+}
+
+.runChip[data-run-tier="2"],
+.runChip[data-run-tier="3"] {
+  padding: 3px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.runChip[data-run-tier="3"] {
+  border-color: var(--lk-lake);
+  background: var(--lk-lake-fill);
+  color: var(--lk-lake-ink);
+}
+
+@keyframes lk-bite-chip {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* A miss: the answer shakes once (120 ms), then the right form and one reason show. */
+.shell[data-bite-miss] :is([data-grammar-choices], input) {
+  animation: lk-bite-shake 120ms ease-out;
+}
+
+@keyframes lk-bite-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* The closing round: a dot per item, filled as each is answered. */
+.roundDots {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.roundDots > i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 50%;
+}
+
+.roundDots > i[data-full] {
+  border-color: var(--lk-ink);
+  background: var(--lk-ink);
+}
+
+/* ── The new-word screen of a bite: the word, its sound, its meaning ────── */
+
+.newWordRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* The word, set as a grammar example is (Source Serif 4, 28/36). */
+.newWord {
+  min-width: 0;
+  margin: 0;
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 36px;
+  overflow-wrap: break-word;
+}
+
+.newWordSound {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.newWordSenses {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.newWordSenses > p {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.newWordSenses > p + p {
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* ── Guided lesson: the fragment screen ───────────────────────────── */
+
+/* The parts: each card's front with its sound, in a row that wraps. */
+.fragmentParts {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fragmentPart {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 14px;
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-size: 19px;
+  line-height: 26px;
+}
+
+.fragmentPart > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A word of an earlier lesson that the learner has not learned: a tap shows its meaning. */
+.fragmentPart[data-guided-tap-gloss] {
+  border-style: dashed;
+}
+
+.fragmentPart[data-guided-tap-gloss="open"] {
+  gap: 8px;
+  border-style: solid;
+}
+
+.fragmentGloss {
+  display: inline-flex;
+  min-width: 44px;
+  /* The part's full height, its 1 px border included. */
+  min-height: 44px;
+  align-items: center;
+  margin: -1px 0 -1px -14px;
+  border: 0;
+  border-radius: 13px;
+  padding: 0 4px 0 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The sound control sits in the part's right inset; a part without one keeps the inset. */
+.fragmentSound {
+  display: flex;
+  width: 44px;
+  height: 42px;
+  flex: none;
+  margin-right: -10px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+/* The whole, set as a new word is. */
+.fragmentWhole {
+  margin-top: 20px;
+}
+
+.fragmentEnglish {
+  margin: 6px 0 0;
+  color: var(--lk-ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+  overflow-wrap: break-word;
+}
+
+/* ── Guided lesson: the explanation card ──────────────────────────── */
+
+/* "More": the way to the reference, under the card's text. */
+.guidedMore {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* ── Guided lesson: items and the summary ─────────── */
+
+/* Words whose meaning shows on tap (a card met in an earlier lesson, not yet learned). */
+.glossWords {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glossWord {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.glossButton {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--lk-line-control);
+  border-radius: 14px;
+  padding: 0 14px;
+  background: none;
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-size: 17px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.glossButton[aria-expanded="true"] {
+  border-style: solid;
+}
+
+.glossMeaning {
+  min-width: 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+/* The line that gives the right form after a miss; the form itself is set as the cards' sentences are. */
+.guidedRightLine {
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.guidedRightForm {
+  color: var(--lk-ink);
+  font-family: var(--font-reader-text), Georgia, serif;
+  font-size: 19px;
+  line-height: 26px;
+  overflow-wrap: break-word;
+}
+
+.feedback > .guidedMore {
+  justify-self: start;
+  margin-top: 0;
+}
+
+.guidedSaveFailed {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+/* The summary's grammar points: the title, its state, and "More". */
+.summaryPoints {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summaryPoint {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  padding: 6px 14px;
+}
+
+.summaryHeading {
+  margin-top: 20px;
+}
+
+.summaryHeading + .summaryPoints {
+  margin-top: 8px;
+}
+
+.summaryPointTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--lk-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.summaryPoint > .helpAction {
+  flex: none;
+}
+
+/* ── Reference: the way back to a Guided lesson ───────────────────── */
+
+/* Kept on the screen, under the app's own bar: the page opens at a section further down. */
+.conceptLessonReturn {
+  position: sticky;
+  z-index: 4;
+  top: var(--app-navigation-height, 56px);
+  align-self: flex-start;
+  justify-self: start;
+  border-radius: 0 0 14px 0;
+  padding: 0 14px 0 0;
+  background: var(--lk-canvas);
+}
+
+/* A section opened by its link starts under the app's bar and the way back. */
+.conceptSection {
+  scroll-margin-top: calc(var(--app-navigation-height, 56px) + 52px);
+}
+
+.conceptSection:focus {
+  outline: none;
+}
+
+/* ── Focus and motion ───────────────────────────────────────────────────── */
+
+.shell :is(a, button, input, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+@keyframes lk-grammar-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback,
+  .runChip,
+  .shell[data-bite-miss] :is([data-grammar-choices], input) {
+    animation: none;
+  }
+}
+
+/* ── Look families: the card and the answers ───────────────────
+   The lesson card's own values (LakelandLesson.module.css, "Look families"). */
+:global(html[data-look-family="retro"]) .card {
+  border: 2px solid var(--t-warning);
+  padding: 0 16px;
+}
+
+:global(html[data-look-family="retro"]) .rule {
+  height: 0;
+  margin: 0 8px;
+  border-top: 2px dashed var(--lk-hairline);
+  background: none;
+}
+
+:global(html[data-look-family="storybook"]) .rule {
+  position: relative;
+}
+
+:global(html[data-look-family="storybook"]) .rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--lk-ui-line-edge);
+  box-shadow: 0 0 0 7px var(--t-surface);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+:global(html[data-look-family="retro"]) .choice {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+:global(html[data-look-family="retro"]) .choice:active:enabled {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice:active:enabled {
+    transform: none;
+  }
+}
+
+/* The mono is a step smaller here too (the block below has the sizes in px). */
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .prompt:not([data-short]) {
+  font-size: 0.92rem;
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .choice {
+  font-size: 1.03125rem;
+}
+
+/* ── Retro in the mono face ──────────────────────────────────────
+   As the last block of LakelandSteps.module.css: text in the course language
+   and the main meaning take their factors (fonts.css, section 3); buttons and
+   running text of 15 px and more are 8 % smaller; an answer to choose or type
+   keeps 16 px; 13 and 14 px stay. */
+:global(html[data-look-family="retro"][data-font-target="mono"]) .examples .example,
+:global(html[data-look-family="retro"][data-font-target="mono"]) .newWord {
+  font-size: calc(28px * var(--font-target-k));
+  line-height: calc(36px * var(--font-target-k));
+}
+
+:global(html[data-look-family="retro"][data-font-target="mono"]) .endingStem,
+:global(html[data-look-family="retro"][data-font-target="mono"]) .endingField {
+  font-size: calc(24px * var(--font-target-k));
+}
+
+:global(html[data-look-family="retro"][data-font-target="mono"]) .fragmentPart,
+:global(html[data-look-family="retro"][data-font-target="mono"]) .guidedRightForm {
+  font-size: calc(19px * var(--font-target-k));
+}
+
+:global(html[data-look-family="retro"][data-font-target="mono"]) .glossButton {
+  font-size: max(14px, calc(17px * var(--font-target-k)));
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .newWordSenses > p,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .newWordSenses > [data-card-line] > span,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .fragmentEnglish {
+  font-size: calc(17px * var(--font-meaning-k));
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .newWordSenses > p + p,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .newWordSenses > [data-card-line] + [data-card-line] > span,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .correction,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .lead,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .glossMeaning,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .guidedRightLine,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .summaryPointTitle {
+  font-size: 13.8px;
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .verdict,
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .rating {
+  font-size: 15.64px;
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .body {
+  font-size: 14.72px;
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .field:not(.endingField),
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .introTitle {
+  font-size: 18.4px;
+}
+
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .doneTitle {
+  font-size: 23.92px;
+}

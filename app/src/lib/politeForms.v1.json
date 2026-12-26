@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "languages": {
+    "fi": [
+      { "plain": "sinä", "polite": "te", "note": true },
+      { "plain": "sinut", "polite": "teidät", "note": true },
+      { "plain": "sinua", "polite": "teitä", "note": true },
+      { "plain": "sinun", "polite": "teidän", "note": true },
+      { "plain": "sinulla", "polite": "teillä", "note": true },
+      { "plain": "sinulle", "polite": "teille", "note": true }
+    ],
+    "sv": [
+      { "plain": "du", "polite": "ni", "note": true },
+      { "plain": "dig", "polite": "er", "note": true },
+      { "plain": "din", "polite": "er", "note": true },
+      { "plain": "ditt", "polite": "ert", "note": true },
+      { "plain": "dina", "polite": "era", "note": true }
+    ],
+    "de": [
+      { "plain": "du", "polite": "Sie", "note": true },
+      { "plain": "dich", "polite": "Sie", "note": true },
+      { "plain": "dir", "polite": "Ihnen", "note": true },
+      { "plain": "dein", "polite": "Ihr", "note": true },
+      { "plain": "deine", "polite": "Ihre", "note": true },
+      { "plain": "deinen", "polite": "Ihren", "note": true },
+      { "plain": "deinem", "polite": "Ihrem", "note": true },
+      { "plain": "deiner", "polite": "Ihrer", "note": true },
+      { "plain": "deines", "polite": "Ihres", "note": true }
+    ],
+    "da": [
+      { "plain": "du", "polite": "De", "note": true },
+      { "plain": "dig", "polite": "Dem", "note": true },
+      { "plain": "din", "polite": "Deres", "note": true },
+      { "plain": "dit", "polite": "Deres", "note": true },
+      { "plain": "dine", "polite": "Deres", "note": true }
+    ],
+    "no": [
+      { "plain": "du", "polite": "De", "note": true },
+      { "plain": "deg", "polite": "Dem", "note": true },
+      { "plain": "din", "polite": "Deres", "note": true },
+      { "plain": "di", "polite": "Deres", "note": true },
+      { "plain": "ditt", "polite": "Deres", "note": true },
+      { "plain": "dine", "polite": "Deres", "note": true }
+    ],
+    "ee": [
+      { "plain": "sina", "polite": "teie", "note": true },
+      { "plain": "sind", "polite": "teid", "note": true },
+      { "plain": "sinu", "polite": "teie", "note": true },
+      { "plain": "sa", "polite": "teie", "note": true },
+      { "plain": "sa", "polite": "te", "note": true },
+      { "plain": "sina", "polite": "te", "note": true },
+      { "plain": "su", "polite": "teie", "note": true },
+      { "plain": "su", "polite": "te", "note": true },
+      { "plain": "sinu", "polite": "te", "note": true }
+    ],
+    "es": [
+      { "plain": "tú", "polite": "usted", "note": true },
+      { "plain": "tu", "polite": "su", "note": true },
+      { "plain": "tus", "polite": "sus", "note": true }
+    ],
+    "fr": [
+      { "plain": "tu", "polite": "vous", "note": true },
+      { "plain": "te", "polite": "vous", "note": true },
+      { "plain": "toi", "polite": "vous", "note": true },
+      { "plain": "ton", "polite": "votre", "note": true },
+      { "plain": "ta", "polite": "votre", "note": true },
+      { "plain": "tes", "polite": "vos", "note": true }
+    ],
+    "it": [
+      { "plain": "tu", "polite": "Lei", "note": true },
+      { "plain": "tuo", "polite": "Suo", "note": true },
+      { "plain": "tua", "polite": "Sua", "note": true },
+      { "plain": "tuoi", "polite": "Suoi", "note": true },
+      { "plain": "tue", "polite": "Sue", "note": true }
+    ],
+    "pt": [
+      { "plain": "tu", "polite": "o senhor", "note": true },
+      { "plain": "tu", "polite": "a senhora", "note": true },
+      { "plain": "tu", "polite": "você", "note": false },
+      { "plain": "teu", "polite": "seu", "note": true },
+      { "plain": "tua", "polite": "sua", "note": true },
+      { "plain": "teus", "polite": "seus", "note": true },
+      { "plain": "tuas", "polite": "suas", "note": true }
+    ],
+    "ru": [
+      { "plain": "ты", "polite": "вы", "note": true },
+      { "plain": "тебя", "polite": "вас", "note": true },
+      { "plain": "тебе", "polite": "вам", "note": true },
+      { "plain": "твой", "polite": "ваш", "note": true },
+      { "plain": "тобой", "polite": "вами", "note": true },
+      { "plain": "твоя", "polite": "ваша", "note": true },
+      { "plain": "твоё", "polite": "ваше", "note": true },
+      { "plain": "твои", "polite": "ваши", "note": true },
+      { "plain": "читаешь", "polite": "читаете", "note": true },
+      { "plain": "готовишь", "polite": "готовите", "note": true },
+      { "plain": "готовишь", "polite": "стряпаете", "note": true }
+    ],
+    "uk": [
+      { "plain": "ти", "polite": "ви", "note": true },
+      { "plain": "тебе", "polite": "вас", "note": true },
+      { "plain": "тобі", "polite": "вам", "note": true },
+      { "plain": "твій", "polite": "ваш", "note": true },
+      { "plain": "тобою", "polite": "вами", "note": true },
+      { "plain": "твоя", "polite": "ваша", "note": true },
+      { "plain": "твоє", "polite": "ваше", "note": true },
+      { "plain": "твої", "polite": "ваші", "note": true }
+    ]
+  }
+}

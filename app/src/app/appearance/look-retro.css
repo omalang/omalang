@@ -1,0 +1,344 @@
+/*
+ * Look family: Retro (design canvas page 5). Gruvbox, Everforest, Tokyo
+ * Night, Nord and the eight language palettes share it; they differ in colour
+ * roles only (roles-retro.css). The family's values of record load first
+ * (look-record.css); this file points the app's shape tokens at them and adds
+ * the blanket rules.
+ *
+ * Retro is a terminal: square corners, 2 px lines, hard offset shadows, the
+ * mono face for the interface, square line caps. Nothing is
+ * soft: no blur, no gradient, no rounded corner.
+ *
+ * The parts:
+ *   1. shape tokens (--c-*) and the existing shape tokens pointed at them;
+ *   2. the family's blanket rules (corners, line caps, soft shadows);
+ *   3. the old scene tokens (.lk-art) pointed at colour roles, so the small
+ *      art that stays (trail, markers, emblems) is drawn in the appearance's
+ *      own colours. Scenery itself is the pixel drawings (section 4);
+ *   4. shared controls;
+ *   5. the shared parts that a page asks for by attribute (data-look-*).
+ */
+
+/* ── 1. Shape tokens ───────────────────────────────────────────────────── */
+
+html:root[data-next-build][data-look-family="retro"] {
+  --c-radius-card: 0px;
+  --c-radius-stage: 0px;
+  --c-radius-inner: 0px;
+  --c-radius-control: 0px;
+  --c-radius-action: 0px;
+  --c-radius-chip: 0px;
+  --c-border: 2px;
+  --c-border-control: 2px;
+  --c-action-h: var(--lk-ui-action-min);
+  --c-edge-x: 4px;
+  --c-edge-y: 4px;
+  --c-shadow-tint: transparent;
+  --c-meter-h: 10px;
+  --c-icon-cap: square;
+  --c-icon-join: miter;
+  --c-icon-stroke: 1.8;
+  --c-tracking-title: -0.03em;
+  --c-meaning-ink: var(--t-warning);
+
+  /* Existing shape tokens (globals.css). */
+  --lk-ui-radius: 0px;
+  --lk-ui-card-radius: 0px;
+  --lk-ui-action-min: 52px;
+  --radius-chip: 0px;
+  --radius-button: 0px;
+  --radius-card-inner: 0px;
+  --radius-card: 0px;
+  --radius-card-lg: 0px;
+  --radius-pill: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  /* Soft shadows become none; raised edges become hard offsets. */
+  --elev-1: none;
+  --elev-2: none;
+  --elev-3: none;
+  --shadow-card: none;
+  --shadow-sheet: 0 -2px 0 var(--t-border);
+  --shadow-chunky: 3px 3px 0 var(--t-card-edge);
+  --shadow-primary: 4px 4px 0 var(--t-accent-edge);
+  --lk-shadow-toast: 4px 4px 0 var(--t-border-strong);
+}
+
+/* ── 2. Blanket rules ──────────────────────────────────────────────────── */
+
+/* Square corners everywhere. The screens carry several hundred literal radii;
+   the family rule is one line and has no exception inside the interface.
+   Art that needs a curve (a sun, a lake) opts out with data-look-keep. */
+html:root[data-look-family="retro"] *:not([data-look-keep], [data-look-keep] *),
+html:root[data-look-family="retro"] *:not([data-look-keep], [data-look-keep] *)::before,
+html:root[data-look-family="retro"] *:not([data-look-keep], [data-look-keep] *)::after {
+  border-radius: 0 !important;
+}
+
+/* Interface icons take square caps and mitred joins. Scene art keeps its own. */
+html:root[data-look-family="retro"] svg:not(.lk-art, .lk-art *) :where(path, line, polyline, rect, circle) {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* A mark's ground is a square with a bolder line. It is drawn as a
+   rect whose rx makes Storybook's circle; every svg with data-mark follows, and
+   the points of the lesson's small trail.
+   Other drawings keep their rx: a small icon's corner is part of its shape. */
+html:root[data-look-family="retro"] svg[data-mark] rect[rx],
+html:root[data-look-family="retro"] [data-lk-mini-trail] rect[rx] {
+  rx: 0;
+}
+
+html:root[data-look-family="retro"] svg[data-mark]:not(.lk-art, .lk-art *) path {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 2.4;
+}
+
+/* The interface face is the mono, which runs wide: tighten it a little and
+   let long words break rather than push a card. */
+html:root[data-look-family="retro"] body {
+  letter-spacing: -0.01em;
+  font-variant-ligatures: none;
+}
+
+/* ── 3. Scene tokens in the appearance's colours ───────────────────────── */
+
+html:root[data-look-family="retro"] .lk-art {
+  --canvas: var(--t-bg);
+  --hairline: var(--t-border);
+  --line-control: var(--t-border-strong);
+  --lantern: var(--t-current);
+  --lantern-halo: var(--t-current-halo);
+  --lake: var(--t-lake);
+  --lake-ink: var(--t-hint);
+  --lake-fill: var(--t-hint-bg);
+  --lake-deep: var(--t-lake-deep);
+  --glint: var(--t-text);
+  --birch: var(--t-text);
+  --birch-mark: var(--t-bg);
+  --pine-a: var(--t-accent);
+  --pine-b: var(--t-accent-edge);
+  --pine-far-a: var(--t-sil);
+  --pine-far-b: var(--t-sil);
+  --isle-a: var(--t-accent);
+  --isle-b: var(--t-accent-edge);
+  --treeline-front: var(--t-sil);
+  --treeline-back: var(--t-inset);
+  --oak-a: var(--t-accent);
+  --oak-b: var(--t-accent-edge);
+  --birch-leaf-a: var(--t-accent);
+  --birch-edge: var(--t-border-strong);
+  --birch-branch: var(--t-text-muted);
+  --bark: var(--t-text-muted);
+  --ridge: var(--t-surface);
+  --shore: var(--t-inset);
+  --path: var(--t-raised);
+  --path-edge: var(--t-border-strong);
+  --contour: var(--t-border);
+  --reed: var(--t-border-strong);
+  --tree-shadow: var(--t-inset);
+  --firefly: var(--t-current);
+  --mark-pine-a: var(--t-accent);
+  --mark-pine-b: var(--t-accent-edge);
+  --mark-oak-a: var(--t-accent);
+  --mark-oak-b: var(--t-accent-edge);
+  --mark-birch-edge: var(--t-border-strong);
+  --punamulta: var(--t-wrong-fill);
+  --punamulta-b: var(--t-wrong-edge);
+  --trim: var(--t-text);
+  --roof: var(--t-border-strong);
+  --window: var(--t-current);
+  /* Wood, as in the pixel drawings. */
+  --jetty: var(--sc-ground-2);
+  --jetty-b: var(--sc-trunk);
+  --granite: var(--t-border-strong);
+  --granite-b: var(--t-border);
+  --smoke: var(--t-text-muted);
+  --sil: var(--t-sil);
+  --glint-fx: var(--t-text);
+}
+
+/* ── 4. Shared controls ────────────────────────────────────────────────── */
+
+/* A choice is a lined row with no raised edge (canvas page 5). */
+html:root[data-next-build][data-look-family="retro"] [data-numbered-choices] > button {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+html:root[data-next-build][data-look-family="retro"] [data-numbered-choices] > button:active:enabled {
+  transform: none;
+}
+
+/* The progress meter (components/ui/ProgressMeter): square cells. */
+html:root[data-look-family="retro"] [data-meter] {
+  display: flex;
+  height: var(--c-meter-h);
+  gap: 3px;
+}
+
+html:root[data-look-family="retro"] [data-meter] > span {
+  flex: 1 1 0;
+  background: var(--t-progress-track);
+  /* An empty cell, as a step still to come on the lesson card. */
+  box-shadow: inset 0 0 0 1px var(--t-border-strong);
+}
+
+html:root[data-look-family="retro"] [data-meter] > span[data-on] {
+  background: var(--t-progress);
+  box-shadow: none;
+}
+
+/* The interface icon set (components/icons): square caps and mitred joins. */
+html:root[data-look-family="retro"] [data-ui-icon] {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* Retro uses pixel scenery:
+   a lined panel, each drawn pixel a hard square. The common rules are in
+   look-storybook.css. */
+html:root[data-look-family="retro"] [data-scene-slot][data-scene-form="scene"] {
+  aspect-ratio: 120 / 48;
+  border: var(--border-panel);
+}
+
+html:root[data-look-family="retro"] [data-scene-slot][data-scene-form="end"] {
+  aspect-ratio: 64 / 32;
+  border: var(--border-panel);
+}
+
+html:root[data-look-family="retro"] [data-scene-slot] > svg {
+  image-rendering: pixelated;
+}
+
+/* The Reader's knowledge colours are the level roles (roles-retro.css): mixed
+   from the theme's inks over its surface and held to 4.5:1 under the text by
+   the contrast audit. The canvas draws "almost" in the red ink; the roles keep
+   one amber scale, which the audit covers. */
+html:root[data-next-build][data-look-family="retro"] {
+  --reader-new: var(--t-level-new);
+  --reader-seen: var(--t-level-seen);
+  --reader-learning: var(--t-level-learning);
+  --reader-almost: var(--t-level-almost);
+  --reader-known: var(--t-correct);
+  --reader-learning-solid: var(--t-warning);
+}
+
+/* ── 5. Shared parts, by attribute ─────────── */
+
+/* The same names stand in look-storybook.css. A page sets the attribute and
+   keeps only where the part stands: display, padding and margins. */
+
+/* Buttons: "main", "second", "danger" (the main one in red). */
+html:root[data-look-family="retro"] [data-look-action="main"],
+html:root[data-look-family="retro"] [data-look-action="second"],
+html:root[data-look-family="retro"] [data-look-action="danger"] {
+  /* The hard edge stands outside: a full-width button ends 4 px early for it. */
+  max-width: calc(100% - var(--c-edge-x));
+  min-height: var(--c-action-h);
+  border-radius: var(--c-radius-action);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+html:root[data-look-family="retro"] [data-look-action="main"] {
+  background: var(--lk-ui-action);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-action-edge);
+  color: var(--lk-ui-on-action);
+}
+
+html:root[data-look-family="retro"] [data-look-action="danger"] {
+  background: var(--lk-ui-wrong-action);
+  box-shadow: var(--c-edge-x) var(--c-edge-y) 0 var(--lk-ui-wrong-action-edge);
+  color: var(--lk-ui-on-wrong-action);
+}
+
+html:root[data-look-family="retro"] [data-look-action="second"] {
+  border: var(--c-border-control) solid var(--t-border-strong);
+  background: var(--t-surface);
+}
+
+html:root[data-look-family="retro"] [data-look-action="main"]:active:not(:disabled, [aria-disabled="true"]),
+html:root[data-look-family="retro"] [data-look-action="danger"]:active:not(:disabled, [aria-disabled="true"]) {
+  box-shadow: none;
+  opacity: 1;
+  transform: translate(var(--c-edge-x), var(--c-edge-y));
+}
+
+/* What can't be pressed lies flat. */
+html:root[data-look-family="retro"] [data-look-action="main"]:is(:disabled, [aria-disabled="true"]) {
+  background: var(--lk-ui-disabled);
+  box-shadow: none;
+  color: var(--lk-ui-on-disabled);
+  opacity: 1;
+}
+
+html:root[data-look-family="retro"] [data-look-action="danger"]:is(:disabled, [aria-disabled="true"]) {
+  background: var(--t-inset);
+  box-shadow: none;
+  color: var(--t-text-muted);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-look-family="retro"] [data-look-action="main"]:active:not(:disabled, [aria-disabled="true"]),
+  html:root[data-look-family="retro"] [data-look-action="danger"]:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+  }
+}
+
+/* A list: the attribute on the list itself, never on an empty one. */
+html:root[data-look-family="retro"] [data-look-list] {
+  border: 2px solid var(--t-border);
+  background: var(--t-surface);
+}
+
+html:root[data-look-family="retro"] [data-look-list] > *,
+html:root[data-look-family="retro"] [data-look-list] > li > a:only-child {
+  border-block: 0;
+}
+
+html:root[data-look-family="retro"] [data-look-list] > * {
+  padding-inline: 12px;
+}
+
+html:root[data-look-family="retro"] [data-look-list] > * + * {
+  border-top: 2px solid var(--t-border);
+}
+
+/* A pop-up: "dialog", "sheet" or "menu". */
+html:root[data-look-family="retro"] [data-look-panel] {
+  border: var(--border-panel);
+  background: var(--t-surface);
+  box-shadow: var(--c-shadow-toast);
+}
+
+/* From 640 px a sheet stands in the middle and is a dialog. */
+@media not all and (min-width: 640px) {
+  html:root[data-look-family="retro"] [data-look-panel="sheet"] {
+    border-width: 2px 0 0;
+    box-shadow: none;
+  }
+}
+
+/* The two buttons of a pop-up, the main one last: two equal halves where both
+   labels fit, else each on its own line with the main one above. */
+html:root[data-look-family="retro"] [data-look-actions] {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 12px;
+  padding-inline-end: var(--c-edge-x);
+}
+
+html:root[data-look-family="retro"] [data-look-actions] > * {
+  flex: 1 1 calc(50% - 6px);
+  max-width: none;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}

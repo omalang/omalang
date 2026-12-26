@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- German motif 3, Storybook manner: a half-timbered gable. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="14" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="14" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="14" r="3.6"/>
+<path fill="var(--sc-far)" d="M1.5 40C19.8 37 41.1 42 62.5 40A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 1.5 40z"/>
+<path fill="var(--sc-ground)" d="M6.1 50H57.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 6.1 50z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".16" d="M6.1 50H57.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 6.1 50z"/>
+<path fill="var(--sc-pale)" d="M14 38L32 22.4L50 38V56H14z"/>
+<path fill="var(--sc-trunk)" d="M14 38H15.6V56H14zM48.4 38H50V56H48.4zM31.2 26.4H32.8V56H31.2zM14 46.6H50V48.2H14zM15.6 38L31.2 46.6V48.2L15.6 40.4zM48.4 38L32.8 46.6V48.2L48.4 40.4z"/>
+<path fill="var(--sc-glow)" d="M18 50h7v6h-7zM39 50h7v6h-7z"/>
+<path fill="var(--sc-roof)" d="M10 38L32 19L54 38L50 38L32 22.4L14 38z"/>
+<path fill="var(--sc-ink)" fill-opacity=".14" d="M14 38H20V56H14z"/>
+</svg>

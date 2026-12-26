@@ -1,0 +1,10 @@
+# Synthetic light theme (values from Omarchy v4.6.0 flexoki-light, MIT).
+mode = "light"
+accent = "#205EA6"
+selection = "#CECDC3"
+muted = "#B7B5AC"
+background = "#FFFCF0"
+lighter_background = "#E6E4D9"
+foreground = "#100F0F"
+dark_foreground = "#878580"
+light_foreground = "#403E3C"

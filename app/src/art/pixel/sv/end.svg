@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Swedish, session end: the boathouse on its rock, a lantern on the pier, the boat with its sail down. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M28 3h4v1h-4zM27 4h6v2h-6zM27 7h6v1h-6z"/>
+  <path fill="var(--sc-far)" d="M40 13h24v1H40zM46 12h12v1H46z"/>
+  <path fill="var(--sc-water)" d="M0 14h64v18H0z"/>
+  <path fill="var(--sc-water-line)" d="M0 14h64v1H0z"/>
+  <path fill="var(--sc-roof)" d="M0 20h26v2H0zM0 22h30v3H0zM0 25h34v7H0z"/>
+  <path fill="var(--sc-ground-2)" d="M2 20h12v1H2zM20 22h7v1h-7zM6 26h10v1H6zM24 27h8v1h-8z"/>
+  <path fill="var(--sc-warm)" d="M4 11h16v9H4zM58 8h2v1h-2z"/>
+  <path fill="var(--sc-roof)" d="M2 10h20v1H2zM4 9h16v1H4zM6 8h12v1H6zM8 7h8v1H8zM10 6h4v1h-4z"/>
+  <path fill="var(--sc-pale)" d="M4 11h16v1H4zM4 11h1v9H4zM19 11h1v9h-1zM7 14h4v3H7zM49 12h1v8h-1zM50 14h1v6h-1zM51 16h1v4h-1zM52 18h1v2h-1zM44 27h6v1h-6zM56 18h4v1h-4zM38 29h5v1h-5zM58 6h2v2h-2zM58 9h2v3h-2z"/>
+  <path fill="var(--sc-ink)" d="M13 14h4v6h-4zM8 15h2v1H8zM39 17h1v4h-1zM43 22h12v1H43zM44 23h10v1H44zM48 10h1v12h-1zM40 6h1v1h-1zM41 7h1v1h-1zM42 6h1v1h-1z"/>
+  <path fill="var(--sc-trunk)" d="M20 21h20v1H20zM26 22h1v4h-1zM36 22h1v4h-1z"/>
+  <path fill="var(--sc-glow)" d="M38 15h3v2h-3zM58 5h2v1h-2z"/>
+</svg>

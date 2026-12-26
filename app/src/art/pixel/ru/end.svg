@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Russian, session end: the house at dusk, lit windows, a bench and a lantern under the birch. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M54 4h4v1h-4zM53 5h6v2h-6zM53 8h6v1h-6z"/>
+  <path fill="var(--sc-far)" d="M0 12h64v2H0z"/>
+  <path fill="var(--sc-mid)" d="M28 13h36v1H28zM48 12h1v1h-1zM52 11h1v2h-1zM57 12h1v1h-1zM61 11h1v2h-1z"/>
+  <path fill="var(--sc-ground)" d="M0 14h64v18H0z"/>
+  <path fill="var(--sc-water)" d="M46 14h18v6h-8v2H46z"/>
+  <path fill="var(--sc-water-line)" d="M46 14h18v1H46z"/>
+  <path fill="var(--sc-sky-2)" d="M19 3h1v1h-1zM20 1h1v1h-1z"/>
+  <path fill="var(--sc-trunk)" d="M4 13h18v10H4zM44 25h8v1h-8zM45 26h1v2h-1zM50 26h1v2h-1z"/>
+  <path fill="var(--sc-ink)" d="M4 16h18v1H4zM4 19h18v1H4zM39 14h1v1h-1zM40 18h1v1h-1zM39 22h1v1h-1zM55 21h1v6h-1z"/>
+  <path fill="var(--sc-roof)" d="M2 12h22v1H2zM4 11h18v1H4zM6 10h14v1H6zM8 9h10v1H8zM10 8h6v1h-6zM18 5h2v4h-2z"/>
+  <path fill="var(--sc-pale)" d="M7 14h5v6H7zM15 14h5v6h-5zM7 13h1v1H7zM11 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM24 21h1v4h-1zM26 21h1v4h-1zM28 21h1v4h-1zM30 21h1v4h-1zM32 21h1v4h-1zM24 22h9v1h-9zM39 12h2v14h-2z"/>
+  <path fill="var(--sc-glow)" d="M8 15h3v4H8zM16 15h3v4h-3zM54 19h3v2h-3z"/>
+  <path fill="var(--sc-leaf)" d="M36 4h8v2h-8zM34 6h12v4H34zM36 10h8v2h-8z"/>
+  <path fill="var(--sc-leaf-2)" d="M41 6h5v4h-5z"/>
+  <path fill="var(--sc-ink)" d="M39 14h1v1h-1zM40 18h1v1h-1zM39 22h1v1h-1z"/>
+  <path fill="var(--sc-ground-2)" d="M12 23h3v2h-3zM13 25h4v2h-4zM16 27h5v2h-5zM20 29h6v3h-6z"/>
+</svg>

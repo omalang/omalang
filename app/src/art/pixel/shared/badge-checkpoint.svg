@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Badge, pixel manner: a checkpoint reached. A square plate with the signpost. -->
+  <path fill="var(--sc-water-line)" d="M1 1h14v14H1z"/>
+  <path fill="var(--sc-water)" d="M3 3h10v10H3z"/>
+  <path fill="var(--sc-ink)" d="M7 3h2v10H7z"/>
+  <path fill="var(--sc-glow)" d="M9 4h3v1h1v1h-1v1H9z"/>
+  <path fill="var(--sc-pale)" d="M7 11H4v-1H3V9h1V8h3z"/>
+</svg>

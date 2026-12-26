@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Empty state, pixel manner: nothing is due. A bench under a tree, a lantern beside it. -->
+  <path fill="var(--sc-leaf-2)" d="M4 3h12v3H4zM2 6h16v7H2zM5 13h10v2H5z"/>
+  <path fill="var(--sc-leaf)" d="M5 3h6v2H5zM3 6h7v3H3z"/>
+  <path fill="var(--sc-trunk)" d="M9 15h2v11H9zM14 21h12v1H14zM14 18h12v1H14zM15 22h1v4h-1zM24 22h1v4h-1zM15 18h1v3h-1zM24 18h1v3h-1z"/>
+  <path fill="var(--sc-ink)" d="M28 14h1v12h-1z"/>
+  <path fill="var(--sc-glow)" d="M27 11h3v3h-3z"/>
+  <path fill="var(--sc-ground)" d="M0 26h32v3H0z"/>
+  <path fill="var(--sc-ground-2)" d="M0 29h32v1H0z"/>
+</svg>

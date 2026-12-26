@@ -1,0 +1,57 @@
+@import url("../app/chunk-fence.css?Fireflies");
+
+/* Fireflies: a few amber points drifting slowly in the dark. */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.firefly {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--forest-amber);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--forest-amber) 55%, transparent);
+  opacity: 0;
+  animation:
+    firefly-drift-a var(--t) ease-in-out var(--d) infinite alternate,
+    firefly-glow calc(var(--t) / 2.6) ease-in-out var(--d) infinite alternate;
+}
+
+.firefly:nth-child(3n + 2) {
+  animation-name: firefly-drift-b, firefly-glow;
+}
+
+.firefly:nth-child(3n) {
+  animation-name: firefly-drift-c, firefly-glow;
+}
+
+@keyframes firefly-drift-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(18px, -24px, 0); }
+}
+
+@keyframes firefly-drift-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-20px, 14px, 0); }
+}
+
+@keyframes firefly-drift-c {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(14px, 18px, 0); }
+}
+
+@keyframes firefly-glow {
+  0%, 30% { opacity: 0; }
+  60% { opacity: 0.9; }
+  100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .firefly { animation: none; opacity: 0.6; }
+}

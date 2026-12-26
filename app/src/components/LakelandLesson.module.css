@@ -1,0 +1,1076 @@
+/*
+ * The Lakeland learn lesson: Phone Lesson v3, frames 3c (meaning shown) and 3d
+ * (no example), with tokens-v4 §2 (type), §3 (the word anchor, the thumb zone)
+ * and §4 (motion). Only the next build renders these classes (useNextBuild),
+ * and every colour is a role token from app/lakeland.css.
+ */
+
+/* ── The page ─────────────────────────────────────────────────────────────
+   --lk-surface, and no illustration on a lesson page. The --study-* variables
+   are ForestStudy.module.css's own: pointing them at the role tokens gives the
+   steps this module does not redraw (choose, type) the new colours, borders,
+   primary and focus without new markup. */
+.page {
+  --study-bg: var(--lk-canvas);
+  --study-panel: var(--lk-sheet);
+  --study-raised: var(--lk-sheet);
+  --study-line: var(--lk-line-control);
+  --study-ink: var(--lk-ink);
+  --study-muted: var(--lk-ink-2);
+  --study-green: var(--lk-primary);
+  --study-on: var(--lk-on-primary);
+  --study-amber: var(--lk-focus);
+  /* The action group ends 30 px above the bottom edge (§3, thumb zone). */
+  --study-pad-bottom: calc(30px + env(safe-area-inset-bottom));
+  /* §3: the step label sits 86 px below the header on a tall phone (844) and
+     36 px on 375 × 667, and the word follows it. */
+  --lk-anchor-gap: clamp(36px, calc(36px + (100svh - 667px) * 0.2825), 86px);
+  /* The room a screen has for air: nothing at 568 px, all of it (172 px)
+     from 740 px, where every size made with it is the design's own. The root's
+     line height (24 px) grows with the browser's text size and with Android's own
+     scaling, which leaves rem and em as they are: larger text counts as a shorter
+     screen. The room depends on the screen and never on the card, so the buttons
+     keep one place from card to card. */
+  --lk-room: clamp(0px, calc(100svh - 23.66rlh), 172px);
+  /* Named word sizes, declared once: the learned word and the English on the
+     front and on the back. The front learned word gives way on short windows
+     where four one-line choices would not fit (rule 3; measured with the
+     card's empty room given way); it stays 61/76 wherever it fits, and never
+     below 1.25 times the English front (so it stays larger than the English
+     front; in a window too low for that the page scrolls). */
+  --lk-front-learned: max(calc(1.25 * var(--lk-front-english)), min(61px, calc(61px + (100svh - 553px) * 0.84)));
+  --lk-front-english: clamp(1.75rem, 10.5vw, 2.5rem);
+  --lk-back-learned: 37px;
+  --lk-back-english: clamp(1.75rem, 9vw, 2.375rem);
+  /* Typing with the phone's keyboard open keeps its small cue (rule 8). */
+  --lk-typing-cue: 1.75rem;
+
+  display: flex;
+  width: min(100%, 42rem);
+  /* --lk-kb is the on-screen keyboard's height while one is open (set on the
+     root by useKeyboardInset, Type it): the page ends where the keyboard
+     starts, so its pinned actions ride just above it. */
+  min-height: calc(100dvh - var(--app-banner-height, 0px) - var(--lk-kb, 0px));
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-inline: auto;
+  padding: 0 24px var(--study-pad-bottom);
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+}
+
+@media (min-width: 640px) {
+  .page {
+    --lk-front-learned: max(calc(1.25 * var(--lk-front-english)), min(76px, calc(61px + (100svh - 553px) * 0.84)));
+    --lk-back-learned: 46px;
+  }
+}
+
+/* With the on-screen keyboard open (Type it) the step label moves up under the
+   header, so the cue and the field both stay above the pinned Check. */
+:global(html[data-lk-keyboard]) .page {
+  --lk-anchor-gap: 12px;
+  /* What the keyboard leaves is little on every phone. */
+  --lk-room: 0px;
+  /* It ends where the keyboard starts (min-height above), not at the body's
+     bottom: the step's halves share what is between. */
+  flex-grow: 0;
+  /* What the pinned Check then covers (Hint on a small phone) can be scrolled into sight. */
+  margin-bottom: var(--lk-kb, 0px);
+}
+
+/* And the prompt is compact while typing: a long cue (three senses) and its
+   meta line would otherwise push the field down behind Check. */
+:global(html[data-lk-keyboard]) .cue {
+  font-size: var(--lk-typing-cue);
+}
+
+:global(html[data-lk-keyboard]) .promptHalf .meta {
+  display: none;
+}
+
+/* The page's surface reaches the window's edges on a wide screen too. */
+:global(body):has(.page) {
+  background: var(--lk-canvas);
+}
+
+/* The offline chip takes the same place by moving, not by growing: padding
+   made it a 170 px block over the lesson's buttons. */
+:global(body):has(.page) [data-testid="offline-chip"] {
+  bottom: calc(150px + env(safe-area-inset-bottom));
+}
+
+.page :is(a, button, input, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* The prompt heading takes focus when a step mounts (useFocusPromptOnMount),
+   so keyboard and screen-reader users land on the card. It is not a control:
+   a ring round the word would read as an answer field. */
+.page h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ── Choose and type: today's layout in the new colours ──────────────── */
+/* The card is a sheet on the page, edged by a hairline; nothing is chunky. */
+.page :global(.chunky-card) {
+  box-shadow: none;
+}
+
+.page :global(.chunky-card):not(button) {
+  border-color: var(--lk-hairline) !important;
+  background: var(--lk-sheet);
+}
+
+.page :global(.session-choice-grid) > button,
+.page :global(.review-action-row) > button {
+  box-shadow: none;
+}
+
+/* A secondary button (§1.1 --line-control): the feedback's Continue. */
+.page section > button:global(.chunky-card) {
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+}
+
+.page :global(.pos-chip) {
+  border: 1px solid var(--lk-line-control) !important;
+  background: transparent !important;
+  color: var(--lk-ink-2) !important;
+}
+
+/* Choices are 52 px on a tall phone and 44 px on a short one so they stay within reach.
+   a long option wraps and grows, never clipped. The review grades keep their
+   own height (LakelandSteps). */
+.page [data-numbered-choices]:not([aria-label="Review grades"]) > [data-choice-number] {
+  min-height: clamp(44px, calc(44px + (100svh - 667px) * 0.0452), 52px) !important;
+}
+
+.page :global(.primary-action) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The card flag on choose and type (the See-it flag is .flag). */
+.page :global(.header-action) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--lk-ink-2);
+}
+
+.page :global(.header-action):hover {
+  color: var(--lk-ink);
+}
+
+/* ── The step label (the eyebrow) ────────────────────────────────────── */
+.steps {
+  margin-top: var(--lk-anchor-gap);
+}
+
+.eyebrow {
+  margin: 0;
+  /* Centred; the
+     same room on both sides, so it stays centred and never meets the
+     loudspeaker and the report flag at its right end. */
+  padding: 0 88px;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+/* A choose or type card keeps a little air under the label (today's card,
+   should the Lakeland steps not load; theirs start right under it). */
+.steps + :not(.flip):not([data-lk-step]) {
+  margin-top: 16px;
+}
+
+/* ── The session around the steps (redraw/session) ────────────────────────
+   A state's header block, and its one quiet line where the step label
+   stands while the session loads. */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.loading {
+  margin: var(--lk-anchor-gap) 0 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+.loadingBare {
+  margin-top: calc(56px + var(--lk-anchor-gap));
+}
+
+/* A lesson on its way: the first card's own places, empty and
+   still, so nothing moves when it comes. The page's bottom, the action's
+   padding and the 44 px under it are the learn steps' (below, and
+   LakelandSteps' .lessonCardActions). */
+.waitPage {
+  --study-pad-bottom: calc(
+    clamp(8px, calc(8px + (100svh - 667px) * 0.1243), 30px)
+    + env(safe-area-inset-bottom)
+  );
+}
+
+/* The room of "0 of 5 done", so the trail is already in its place. */
+.waitCount::before {
+  content: "0 of 5 done";
+  visibility: hidden;
+}
+
+.waitCard {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: var(--lk-anchor-gap) -8px 0;
+  /* The step label and its bars stand over the halves. */
+  padding: 33px 24px 0;
+  border-radius: var(--c-radius-stage);
+  background: var(--t-surface);
+  box-shadow: var(--c-shadow-card);
+}
+
+.waitHalf {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  place-items: center;
+}
+
+.waitWord,
+.waitMeaning,
+.waitAction {
+  background: var(--t-inset);
+}
+
+.waitWord {
+  width: 150px;
+  height: 40px;
+}
+
+.waitMeaning {
+  width: 96px;
+  height: 28px;
+}
+
+.waitDock {
+  display: grid;
+  flex: none;
+  /* "I already know this word" stands under the action: the actions' gap and its 44. */
+  padding: clamp(4px, calc(4px + (100svh - 667px) * 0.0452), 12px) 0 calc(48px + var(--lk-room) * 4 / 172);
+}
+
+.waitAction {
+  height: max(56px, var(--c-action-h, 56px));
+  border-radius: var(--c-radius-action);
+}
+
+:global(html[data-look-family="storybook"]) .waitCard {
+  margin-bottom: 3px;
+}
+
+:global(html[data-look-family="storybook"]) :is(.waitWord, .waitMeaning) {
+  border-radius: 8px;
+}
+
+:global(html[data-look-family="retro"]) .waitCard {
+  margin-top: calc(var(--lk-anchor-gap) + 8px);
+  padding: 27px 16px 0;
+  border: 2px solid var(--t-border);
+}
+
+:global(html[data-look-family="retro"]) .waitAction {
+  width: calc(100% - var(--c-edge-x));
+}
+
+/* A note under the header (practice, the typing step kept) and a save that
+   failed: quiet text, and an alert on the sheet. */
+.page header > p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+}
+
+.page header > [role="alert"] {
+  text-align: center;
+  border: 1px solid var(--lk-line-control) !important;
+  border-radius: 14px !important;
+  background: var(--lk-sheet);
+  color: var(--lk-ink);
+}
+
+.page header > [role="alert"] p {
+  color: var(--lk-ink) !important;
+}
+
+.page header > [role="alert"] button {
+  border: 1px solid var(--lk-line-control);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lk-ink);
+  font-weight: 600;
+}
+
+/* ── See it / Recall it: the word anchor ─────────────────────────────── */
+.flip {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  /* A new step fades in with an 8 px rise. */
+  animation: lk-step-in var(--lk-dur-step-in) ease-out both;
+}
+
+/* The report flag, 44 × 44 at the label's right end (y 173–217 against the
+   label at 186 in the frame): centred on the label (18 px tall at the default
+   text size), 12 px from the screen's edge. */
+.flag {
+  position: absolute;
+  z-index: 4;
+  top: calc(-0.5625rem - 22px);
+  right: -12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: none;
+  color: var(--lk-ink-2);
+  cursor: pointer;
+}
+
+.flag:hover {
+  color: var(--lk-ink);
+}
+
+.flag svg {
+  width: 18px;
+  height: 18px;
+}
+
+.flag svg path {
+  stroke-width: 1.8;
+}
+
+/* The prompt, and the meta line right under it, centred in the top half. */
+.promptHalf {
+  justify-content: center;
+  padding: calc(2px + var(--lk-room) * 6 / 172) 0;
+}
+
+.rule {
+  height: 1px;
+  flex: none;
+  margin: 0 64px;
+  background: var(--lk-hairline);
+}
+
+/* The answer block is centred in the bottom half as one unit: equal springs
+   above and below the main line plus its details. The lower spring extends
+   through the action group's 12 px top padding, so the block is centred
+   against the actual primary control. */
+.answerHalf {
+  padding: calc(2px + var(--lk-room) * 6 / 172) 0;
+}
+
+.answerHalf::before,
+.answerHalf::after {
+  content: "";
+  flex: 1 1 0;
+}
+
+.answerHalf::after {
+  margin-bottom: -12px;
+}
+
+/* The meaning slot: reserved before the reveal and left empty, with nothing
+   drawn in it. What arrives is laid out, unseen, from the start, so the slot
+   already has its height and nothing below it moves. */
+.meaning {
+  display: grid;
+  min-height: 2.25rem;
+  margin-top: 4px;
+}
+
+.meaning > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* The English cue when it is the prompt (Recall it, Choose the word, Type
+   it): the same scale as the word, 44 px on a phone from 380 up. */
+.cue {
+  margin: 0;
+  font-size: var(--lk-front-english);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  /* Never inside a word: useCardFit sets the size so the cue takes two
+     lines at most; only the last resort below breaks a word. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.cue[data-fit="break"] {
+  overflow-wrap: anywhere;
+}
+
+/* Choose the word: the word's slot under the cue, a little apart from it. */
+.cue + .meaning {
+  margin-top: 12px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.125rem;
+}
+
+/* With no register and no note there is nothing to say: no room either. */
+.meta:empty {
+  display: none;
+}
+
+/* The note's button hangs beside the centred words: its box (44 px and the gap
+   before it) counts for nothing, so it does not push them off the middle. */
+.meta > * + [data-usage-note-slot] {
+  margin-inline-end: -54px;
+}
+
+.page:has([data-lk-learn-actions]) {
+  --study-pad-bottom: calc(
+    clamp(8px, calc(8px + (100svh - 667px) * 0.1243), 30px)
+    + env(safe-area-inset-bottom)
+  );
+  --lk-learn-action-pad: clamp(
+    4px,
+    calc(4px + (100svh - 667px) * 0.0452),
+    12px
+  );
+}
+
+.page:has([data-lk-learn-actions]) .answerHalf::after {
+  margin-bottom: calc(-1 * var(--lk-learn-action-pad, 12px));
+}
+
+/* A review's buttons end nearer the screen's edge where there is little room. */
+.page:has([data-lk-review-actions], [data-review-sentence]) {
+  --study-pad-bottom: calc(8px + var(--lk-room) * 22 / 172 + env(safe-area-inset-bottom));
+}
+
+/* "I already know this word": a quiet line with a 44 px target. */
+.known {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  padding: 0 12px;
+  background: none;
+  color: var(--lk-ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: underline;
+  text-decoration-color: var(--lk-line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.known:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Keyboard hints, on wide screens only (as today). */
+.kbd {
+  display: none;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kbd kbd {
+  font: inherit;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .kbd {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip {
+    animation: none;
+  }
+}
+
+@keyframes lk-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Look families: the prompt card (design canvas pages 4 and 5) ─────────
+   The step label and the prompt under it are one card: the label block is
+   its top, the prompt frame its body. Storybook draws a white card with a
+   bar per step; Retro draws a lined frame with the label as a legend on its
+   border and a cell per step. The DOM
+   and the accessibility tree are the same in both. */
+:global(html[data-look-family]) .page {
+  /* The card starts 12 px under the header, on a screen without room 4 px. */
+  --lk-anchor-gap: calc(4px + var(--lk-room) * 8 / 172);
+}
+
+/* A new card stands still, only its writing fades in (LakelandSteps.module.css, "A new card"). */
+:global(html[data-look-family]) .flip {
+  animation: none;
+}
+
+:global(html[data-look-family]) .steps {
+  position: relative;
+  margin-inline: -8px;
+  /* On the right: the loudspeaker and the corner button. */
+  padding: 14px 98px 10px 24px;
+  border-radius: var(--c-radius-stage) var(--c-radius-stage) 0 0;
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family]) .eyebrow {
+  padding: 0;
+  text-align: left;
+  color: var(--lk-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.steps > [data-look-meter] {
+  display: none;
+}
+
+:global(html[data-look-family]) .steps > [data-look-meter] {
+  display: flex;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+:global(html[data-look-family]) .steps > [data-look-meter] > span {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--t-progress-track);
+  /* A step still to come: its line is 3:1 or more on every card. */
+  box-shadow: inset 0 0 0 1px var(--t-border-strong);
+}
+
+:global(html[data-look-family]) .steps > [data-look-meter] > span[data-on] {
+  background: var(--t-progress);
+  box-shadow: none;
+}
+
+/* The card's body: the flashcard frame (See it, Recall it) or a step's
+   prompt (choose, type). */
+:global(html[data-look-family]) .flip > [data-lk-frame],
+:global(html[data-look-family]) .steps + [data-lk-step] > div:first-of-type {
+  margin-inline: -8px;
+  padding: 0 24px 20px;
+  border-radius: 0 0 var(--c-radius-stage) var(--c-radius-stage);
+  background: var(--t-surface);
+  box-shadow: var(--c-shadow-card);
+}
+
+/* TWO HALVES: the question's half, the line, the answer's
+   half, both halves equal, so the line stands in the middle of the card, at one
+   height on all cards of a size; what a half draws stands in its middle. The
+   answer is laid out unseen from the start, so nothing moves when it lands;
+   only an answer (or question) higher than its half takes more, and then
+   already before it is shown. Flex, not grid: a grid's two 1fr rows both grow
+   to the higher half, which doubled a short card (the review card) and drove
+   it under its buttons. This replaces WORD-CARD-SPACING and
+   H2-BALANCE, which centred the question and the line together. */
+:global(html[data-look-family]) .flip > [data-lk-frame][data-lk-frame],
+:global(html[data-look-family]) [data-lk-step="type"] > div[data-lk-frame][data-lk-frame] {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* The basis holds the largest padding of a half (Type it: 38 + 38 px),
+   so halves with different paddings still come out equal. */
+:global(html[data-look-family]) [data-lk-frame] > [data-lk-half][data-lk-half] {
+  min-width: 0;
+  min-height: min-content;
+  flex: 1 1 76px;
+}
+
+:global(html[data-look-family]) [data-lk-frame] > [data-lk-half="answer"] {
+  justify-content: center;
+}
+
+:global(html[data-look-family]) [data-lk-frame] > [data-lk-half="answer"]::before,
+:global(html[data-look-family]) [data-lk-frame] > [data-lk-half="answer"]::after {
+  content: none;
+}
+
+/* A meta line with nothing to see before the answer (a usage note, a register
+   that comes with the meaning) hangs under the question, which stands in the
+   middle by itself, before and after. */
+:global(html[data-look-family]) [data-lk-half="prompt"]:has(> [data-lk-meta="late"])::before {
+  content: "";
+  flex: 1 1 0;
+}
+
+:global(html[data-look-family]) [data-lk-half="prompt"] > [data-lk-meta="late"] {
+  flex: 1 1 0;
+}
+
+/* Type it: the field stands in the middle of its half. Above it a miss's two
+   lines (or the spelling note), under it Hint, then Try once more in Hint's
+   place, then "Used as". The room above is kept from the start, so a miss
+   moves nothing; not while the keyboard is open, which leaves no room and
+   closes with the answer. */
+:global(html[data-look-family]) [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="answer"] {
+  display: flex;
+  flex-direction: column;
+}
+
+:global(html[data-look-family]) [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="answer"] > [data-lk-rest],
+:global(html[data-look-family]) [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="answer"] > [data-lk-rest] > div {
+  display: contents;
+}
+
+:global(html[data-look-family]) [data-lk-step="type"] [data-lk-type-above] {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  min-height: calc(2.75rem + 2px + var(--lk-room) * 10 / 172);
+}
+
+/* The hint sentence takes the empty miss line's place. */
+:global(html[data-look-family]) [data-lk-step="type"] [data-lk-type-above] > :is([data-lk-hint-note], [data-lk-answer-line]:has(+ [data-lk-hint-note])) {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-step="type"] [data-lk-type-above] {
+  min-height: 0;
+}
+
+:global(html[data-look-family]) [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="answer"] > [data-lk-meaning] {
+  order: 1;
+}
+
+:global(html[data-look-family]) [data-lk-step="type"] [data-lk-type-under] {
+  min-width: 0;
+  flex: 1 1 0;
+  order: 2;
+  align-content: start;
+}
+
+/* Choose: the same rule inside its own, lower card. */
+:global(html[data-look-family]) [data-lk-step="choose"][data-lk-step] > div:first-of-type:has(> [data-lk-rest]) {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+:global(html[data-look-family]) [data-lk-step="choose"] > div:first-of-type > [data-lk-half="prompt"] {
+  display: flex;
+  min-width: 0;
+  min-height: min-content;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+:global(html[data-look-family]) [data-lk-step="choose"] > div:first-of-type > [data-lk-rest] {
+  display: flex;
+  min-width: 0;
+  min-height: min-content;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 0;
+  padding: 8px 0;
+}
+
+:global(html[data-look-family]) [data-lk-step="choose"] > div:first-of-type > [data-lk-rest] > [data-lk-meaning] {
+  margin-top: 0;
+}
+
+/* The flashcard's line, on the border of the two halves: it takes no height, so
+   neither the halves nor the answers under the card give any up. It
+   lies under the writing, which stands close to it on a short screen. */
+:global(html[data-look-family]) [data-lk-step="choose"][data-lk-step] > div:first-of-type:has(> [data-lk-rest]) {
+  isolation: isolate;
+}
+
+:global(html[data-look-family]) [data-lk-step="choose"][data-lk-step] > div:first-of-type > .rule {
+  z-index: -1;
+  margin-block: -0.5px;
+}
+
+:global(html[data-look-family="retro"]) [data-lk-step="choose"][data-lk-step] > div:first-of-type > .rule {
+  margin-block: -1px;
+}
+
+/* A screen too short for the card and all the answers (useCardOnScreen): the halves give up their air first. */
+:global(html[data-look-family]) [data-lk-step="choose"][data-lk-step][data-lk-tight] > div:first-of-type > :is([data-lk-half="prompt"], [data-lk-rest]) {
+  padding: 2px 0;
+}
+
+/* The corner button's middle is the step bars': 12 px above
+   the card's body (10 px of padding and half a bar), whatever the text size.
+   LakelandSteps .audio has the same top. */
+:global(html[data-look-family]) .flag {
+  top: -34px;
+  right: -6px;
+}
+
+/* Room for the card's 3 px shadow (--c-shadow-card), which the button bar under
+   the card would cover. */
+:global(html[data-look-family="storybook"]) .flip > [data-lk-frame],
+:global(html[data-look-family="storybook"]) [data-lk-step="type"] > [data-lk-frame] {
+  margin-bottom: 3px;
+}
+
+/* The same room under the last answer: the button row cut its edge off. */
+:global(html[data-look-family="storybook"]) [data-lk-step="choose"] [data-numbered-choices] {
+  margin-bottom: 4px;
+}
+
+/* The rule between the halves: a hairline with a small diamond. */
+:global(html[data-look-family="storybook"]) .rule {
+  position: relative;
+  margin: 0 20px;
+}
+
+:global(html[data-look-family="storybook"]) .rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--lk-ui-line-edge);
+  box-shadow: 0 0 0 7px var(--t-surface);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Give the display word of See it room to wrap. */
+:global(html[data-look-family]) .page [data-lk-word-display] > [data-lk-word-size] {
+  font-size: calc(var(--lk-front-learned) * var(--font-target-k, 1));
+  height: auto;
+  min-height: calc((60px + var(--lk-room) * 25 / 172) * var(--font-target-k, 1));
+  line-height: 1.15;
+}
+
+/* The English cue and the meaning take the meanings' face. */
+:global(html[data-look-family]) .cue {
+  font-family: var(--font-meaning);
+  font-size: calc(var(--lk-front-english) * var(--font-meaning-k, 1));
+  font-weight: 800;
+}
+
+:global(html[data-look-family]) .known {
+  color: var(--lk-ink-2);
+  font-weight: 700;
+}
+
+/* With the keyboard open: no room over the step bars, the cue at its small size (the look's own
+   size would win over the rule above), and until the answer the field stands right under the question (which takes
+   only what it needs, so a hint moves nothing), the hint under the field. */
+:global(html[data-look-family][data-lk-keyboard]) .steps {
+  margin-top: 0;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) .cue {
+  font-size: calc(var(--lk-typing-cue) * var(--font-meaning-k, 1));
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-step="type"] > [data-lk-frame][data-revealed="false"][data-lk-frame] > [data-lk-half="prompt"][data-lk-half] {
+  flex: none;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-step="type"] > [data-lk-frame][data-revealed="false"] > [data-lk-half="answer"] {
+  justify-content: flex-start;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-step="type"] > [data-lk-frame][data-revealed="false"] [data-lk-type-above] {
+  flex: none;
+  order: 2;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-step="type"] > [data-lk-frame][data-revealed="false"] [data-lk-type-under] {
+  flex: none;
+  order: 3;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-step="type"] > [data-lk-frame][data-revealed="false"] [data-lk-answer-line]:empty {
+  display: none;
+}
+
+/* Retro: a lined frame, the label a legend on its top border. */
+:global(html[data-look-family="retro"]) .steps {
+  margin-top: calc(var(--lk-anchor-gap) + 8px);
+  padding: 16px 96px 6px 16px;
+  border: 2px solid var(--t-warning);
+  border-bottom: 0;
+}
+
+:global(html[data-look-family="retro"]) .eyebrow {
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  /* Clear of the loudspeaker and the corner button. */
+  max-width: calc(100% - 104px);
+  padding: 0 6px;
+  overflow: hidden;
+  background: linear-gradient(var(--lk-canvas) 50%, var(--t-surface) 50%);
+  color: var(--t-warning);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global(html[data-look-family="retro"]) .steps > [data-look-meter] {
+  width: 126px;
+  margin-top: 0;
+}
+
+:global(html[data-look-family="retro"]) .steps > [data-look-meter] > span {
+  flex: 1 1 0;
+  width: auto;
+  height: 5px;
+}
+
+:global(html[data-look-family="retro"]) .flip > [data-lk-frame],
+:global(html[data-look-family="retro"]) .steps + [data-lk-step] > div:first-of-type {
+  padding: 0 16px 16px;
+  border: 2px solid var(--t-warning);
+  border-top: 0;
+}
+
+/* No room under Type it's lower half: it would put the line above the middle. */
+:global(html[data-look-family="retro"]) .steps + [data-lk-step="type"] > div[data-lk-frame] {
+  padding-bottom: 0;
+}
+
+/* Type it: the card's question half keeps a strip at both ends, clear of the
+   corner buttons, and the line stays in the middle of the card. */
+:global(html[data-look-family]) .steps + [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="prompt"] {
+  padding: calc(8px + var(--lk-room) * 30 / 172) 0;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) .steps + [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="prompt"] {
+  padding: 8px 0;
+}
+
+/* A review and practice: the row above the step, with "Quick review" and "Pace" or the practice
+   line, is the card's top, as the step bars are in a lesson; the step's first box is its body. The guide has no card.
+   The order counts: every look, then retro, then a step's own, then short screens and the keyboard. */
+:global(html[data-look-family]) [data-lk-eyebrow-row]:has(+ :is([data-lk-step], .flip)) {
+  position: relative;
+  justify-content: flex-start;
+  margin-inline: -8px;
+  /* On the right: the loudspeaker and the corner button. */
+  padding: 14px 98px 10px 16px;
+  border-radius: var(--c-radius-stage) var(--c-radius-stage) 0 0;
+  background: var(--t-surface);
+  text-align: left;
+}
+
+:global(html[data-look-family]) [data-lk-eyebrow-row] > [data-lk-review-pace] {
+  margin-top: 8px;
+  padding-left: 8px;
+  text-align: left;
+}
+
+:global(html[data-look-family]) [data-lk-practice-line]:has(+ :is([data-lk-step], .flip)) {
+  padding-left: 24px;
+}
+
+:global(html[data-look-family]) [data-lk-eyebrow-row] + [data-lk-step] > div:first-of-type {
+  margin-inline: -8px;
+  padding: 0 24px 20px;
+  border-radius: 0 0 var(--c-radius-stage) var(--c-radius-stage);
+  background: var(--t-surface);
+  box-shadow: var(--c-shadow-card);
+}
+
+:global(html[data-look-family="retro"]) [data-lk-eyebrow-row]:has(+ :is([data-lk-step], .flip)) {
+  margin-top: calc(var(--lk-anchor-gap) + 8px);
+  padding: 14px 96px 6px 8px;
+  border: 2px solid var(--t-warning);
+  border-bottom: 0;
+}
+
+:global(html[data-look-family="retro"]) [data-lk-practice-line]:has(+ :is([data-lk-step], .flip)) {
+  padding-left: 16px;
+}
+
+:global(html[data-look-family="retro"]) [data-lk-eyebrow-row] + [data-lk-step] > div:first-of-type {
+  padding: 0 16px 16px;
+  border: 2px solid var(--t-warning);
+  border-top: 0;
+}
+
+/* Type it, as in a lesson: no room under the lower half, a strip at both ends of the question's. */
+:global(html[data-look-family]) [data-lk-eyebrow-row] + [data-lk-step="type"] > div[data-lk-frame] {
+  padding-bottom: 0;
+}
+
+:global(html[data-look-family]) [data-lk-eyebrow-row] + [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="prompt"] {
+  padding: calc(8px + var(--lk-room) * 30 / 172) 0;
+}
+
+/* The article question (review and practice only): its verdict has a strip of
+   its own at the top of the card's body, 42 px high, the row at 16 px. */
+:global(html[data-look-family]) [data-lk-eyebrow-row] + [data-lk-step="article"] > div:first-of-type {
+  padding-top: 42px;
+}
+
+:global(html[data-look-family]) [data-lk-eyebrow-row] + [data-lk-step="article"] > [data-lk-check-row] {
+  top: 16px;
+}
+
+@media (max-height: 660px), (max-height: 41.25em) {
+  :global(html[data-look-family]) [data-lk-eyebrow-row]:has(+ :is([data-lk-step], .flip)) {
+    margin-top: var(--lk-anchor-gap);
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+
+  :global(html[data-look-family]) [data-lk-eyebrow-row] > [data-lk-review-pace] {
+    margin-top: 2px;
+  }
+}
+
+/* The keyboard is open: a lower strip, so the whole card stands above "Check". */
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-eyebrow-row]:has(+ [data-lk-step="type"]) {
+  margin-top: var(--lk-anchor-gap);
+  padding-top: 6px;
+  padding-bottom: 4px;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-eyebrow-row] > [data-lk-review-pace] {
+  margin-top: 2px;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-eyebrow-row] + [data-lk-step="type"] > div:first-of-type {
+  padding-bottom: 12px;
+}
+
+:global(html[data-look-family][data-lk-keyboard]) [data-lk-eyebrow-row] + [data-lk-step="type"] > [data-lk-frame] > [data-lk-half="prompt"] {
+  padding: 8px 0;
+}
+
+/* The corner button in the middle of the two rows; LakelandSteps .audio has the same. Practice has one row, as a lesson. */
+:global(html[data-look-family]) [data-lk-eyebrow-row]:not([data-lk-practice-line]) + :is([data-lk-step], .flip) > .flag {
+  top: -58px;
+}
+
+:global(html[data-look-family="retro"]) .flag {
+  top: -30.5px;
+}
+
+:global(html[data-look-family="retro"]) .rule {
+  height: 0;
+  margin: 0 24px;
+  border-top: 2px dashed var(--lk-hairline);
+  background: none;
+}
+
+/* From 1024 px, centre the lesson in a column up to 640 px wide (--lesson-max). */
+@media (min-width: 1024px) {
+  :global(html[data-look-family]) .page {
+    width: min(100%, calc(var(--lesson-max, 640px) + 48px));
+  }
+}
+
+.exampleBlock { display: grid; gap: 2px; margin-top: 8px; }
+.exampleEn { margin: 0; color: var(--lk-ink-2); font-size: 0.9375rem; line-height: 1.35; }
+.moreDetails { width: 100%; text-align: start; }
+.moreDetails[open] { margin-top: calc(var(--lk-room) * 12 / 172); }
+.moreSummary { position: absolute; z-index: 4; right: -22px; bottom: 2px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 12px; color: var(--lk-ink-2); cursor: pointer; }
+.moreSummary::-webkit-details-marker { display: none; }
+.moreSummary:hover, .moreDetails[open] > .moreSummary { color: var(--lk-ink); }
+.moreSummary svg { width: 18px; height: 18px; }
+.moreSummary svg path { stroke-width: 1.8; }
+.moreSummary:focus-visible { outline: 2px solid var(--lk-focus); outline-offset: 2px; border-radius: 12px; }
+
+/* The "i" stands in the corner of the answer half, straight under the flag; without extra forms the meaning stays in the middle. */
+.flip [data-lk-half="answer"] { position: relative; }
+:global(html[data-look-family="retro"]) .moreSummary { right: -16px; }
+:global(html[data-look-family]) .flip > [data-lk-frame] > [data-lk-half="answer"]:has([data-lk-more])::before,
+:global(html[data-look-family]) .flip > [data-lk-frame] > [data-lk-half="answer"]:has([data-lk-more])::after { content: ""; flex: 1 0 36px; margin: 0; }
+.flip [data-lk-details]:has(> [data-lk-more]:only-child:not([open])) { padding-top: 0; }
+
+.steps > [data-look-meter] > span[data-current] { outline: 2px solid var(--t-text); outline-offset: 1px; }
+
+@media (max-width: 400px) {
+  [data-lk-frame] .cue { overflow-wrap: anywhere; }
+}
+
+.keyHint { display: none; }
+.touchHint { display: inline; }
+@media (hover: hover) and (pointer: fine) {
+  .keyHint { display: inline; }
+  .touchHint { display: none; }
+}
+
+/* The mono look is a step smaller (LakelandSteps.module.css, last block). */
+:global(html[data-look-family="retro"][data-font-meaning="mono"]) .exampleEn { font-size: 0.8625rem; }

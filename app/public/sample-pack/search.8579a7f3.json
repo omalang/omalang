@@ -1,0 +1,50 @@
+{
+  "version": "8579a7f3",
+  "rows": [
+    [
+      "demo-taveli-1",
+      "lantern",
+      "vokren",
+      "",
+      "demo-mist-signals",
+      "noun",
+      ""
+    ],
+    [
+      "demo-taveli-2",
+      "fox",
+      "dazhu",
+      "",
+      "demo-mist-signals",
+      "noun",
+      ""
+    ],
+    [
+      "demo-taveli-3",
+      "bridge",
+      "plunet",
+      "",
+      "demo-mist-signals",
+      "noun",
+      ""
+    ],
+    [
+      "demo-taveli-4",
+      "see",
+      "limet",
+      "",
+      "demo-mist-signals",
+      "verb",
+      ""
+    ],
+    [
+      "demo-taveli-5",
+      "quiet",
+      "shavu",
+      "",
+      "demo-mist-signals",
+      "adj",
+      ""
+    ]
+  ]
+}

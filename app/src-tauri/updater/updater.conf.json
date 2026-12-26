@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "pubkey": null,
+  "products": {
+    "omalang": {
+      "endpoint": null
+    },
+    "ykipolku": {
+      "endpoint": null
+    }
+  }
+}

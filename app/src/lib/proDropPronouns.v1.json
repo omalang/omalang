@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "languages": {
+    "fi": {
+      "pronouns": [
+        { "form": "minä", "person": "1sg", "endings": ["n"] },
+        { "form": "sinä", "person": "2sg", "endings": ["t"] },
+        { "form": "me", "person": "1pl", "endings": ["mme"] },
+        { "form": "te", "person": "2pl", "endings": ["tte"] }
+      ],
+      "clitics": ["kaan", "kään", "kin", "han", "hän", "pa", "pä", "s"],
+      "questionClitics": ["ko", "kö"],
+      "notFinite": ["ensin", "on"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <!-- Badge, Storybook manner: a lesson finished. A round medal with a check mark. -->
+  <circle cx="24" cy="24" r="22" fill="var(--sc-leaf-2)"/>
+  <circle cx="24" cy="24" r="17" fill="var(--sc-leaf)"/>
+  <path stroke="var(--sc-pale)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M15 25l6 6l12-13"/>
+</svg>

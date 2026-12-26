@@ -1,0 +1,183 @@
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.nio.file.Path
+import java.security.KeyStore
+import java.security.PrivateKey
+
+apply plugin: 'com.android.application'
+apply from: 'release-version.gradle'
+
+def packageVersion = new JsonSlurper().parse(rootProject.file('../package.json')).version
+def packageVersionCode = playVersionCode(packageVersion, System.getenv('OMALANG_BUILD'))
+def expectedAndroidUpdateUrl = 'https://raw.githubusercontent.com/omalang/omalang/main/android-version.json'
+def expectedAndroidDownloadUrl = 'https://github.com/omalang/omalang/releases'
+def suppliedAndroidUpdateUrl = findProperty('OMALANG_ANDROID_VERSION_URL')
+def debugPackagingTasks = [
+    'assembleDebug', 'bundleDebug', 'packageDebug', 'installDebug',
+    'buildDebugPreBundle', 'packageDebugBundle', 'signDebugBundle',
+    'packageDebugUniversalApk', 'makeApkFromBundleForDebug', 'zipApksForDebug',
+    'extractApksForDebug', 'extractApksFromBundleForDebug',
+] as Set
+if (suppliedAndroidUpdateUrl != null) {
+    if (!(suppliedAndroidUpdateUrl instanceof String) || suppliedAndroidUpdateUrl != expectedAndroidUpdateUrl) {
+        throw new GradleException('Invalid Android update address')
+    }
+    def requestedDebugPackaging = gradle.startParameter.taskNames.any { name ->
+        debugPackagingTasks.contains(name.replaceFirst(/^:?app:/, ''))
+    }
+    if (requestedDebugPackaging) {
+        throw new GradleException('Invalid Android update address')
+    }
+}
+// AGP APK, AAB and signing tasks. Release unit tests also have tasks such as bundleReleaseClassesToCompileJar.
+def releasePackagingTasks = [
+    'assembleRelease', 'bundleRelease', 'packageRelease', 'buildReleasePreBundle', 'packageReleaseBundle',
+    'signReleaseBundle',
+    'packageReleaseUniversalApk', 'makeApkFromBundleForRelease', 'zipApksForRelease',
+    'extractApksForRelease', 'extractApksFromBundleForRelease', 'installRelease',
+] as Set
+def guardedReleaseTasks = releasePackagingTasks + [
+    'validateSigningRelease', 'writeReleaseSigningConfigVersions',
+]
+def requestedReleasePackaging = gradle.startParameter.taskNames.any { name ->
+    releasePackagingTasks.contains(name.replaceFirst(/^:?app:/, ''))
+}
+def configurationCacheMessage = 'Release packaging requires --no-configuration-cache.'
+if (requestedReleasePackaging && gradle.startParameter.configurationCacheRequested) {
+    throw new GradleException(configurationCacheMessage)
+}
+
+def signingVariables = [
+    'OMALANG_UPLOAD_KEYSTORE',
+    'OMALANG_UPLOAD_KEY_ALIAS',
+    'OMALANG_UPLOAD_STORE_PASSWORD_FILE',
+    'OMALANG_UPLOAD_KEY_PASSWORD_FILE',
+]
+def releaseSigningProblem = "Release signing requires ${signingVariables.join(', ')}."
+def signingInputs = requestedReleasePackaging ? signingVariables.collect { System.getenv(it) } : []
+if (signingInputs && signingInputs.every { it }) {
+    def (keystorePath, alias, storePasswordPath, keyPasswordPath) = signingInputs
+    def signingFiles
+    try {
+        def repoRoot = rootProject.file('../..').toPath().toRealPath()
+        signingFiles = [keystorePath, storePasswordPath, keyPasswordPath].collect { name ->
+            def path = Path.of(name)
+            if (!path.absolute || path.normalize().startsWith(repoRoot)) {
+                throw new IllegalArgumentException()
+            }
+            def realPath = path.toRealPath()
+            for (def ancestor = realPath; ancestor != null; ancestor = ancestor.parent) {
+                if (Files.isSameFile(ancestor, repoRoot)) {
+                    throw new IllegalArgumentException()
+                }
+            }
+            if (!Files.isRegularFile(realPath)) {
+                throw new IllegalArgumentException()
+            }
+            realPath
+        }
+    } catch (Exception ignored) {
+        releaseSigningProblem = 'Release signing requires absolute file paths resolving outside the checkout.'
+    }
+
+    if (signingFiles) {
+        def (keystore, storePasswordFile, keyPasswordFile) = signingFiles
+        try {
+            def storeSecret = Files.readString(storePasswordFile).replaceFirst(/\r?\n\z/, '')
+            def keySecret = Files.readString(keyPasswordFile).replaceFirst(/\r?\n\z/, '')
+            def keyStore = KeyStore.getInstance(keystore.toFile(), storeSecret.toCharArray())
+            // Validate before passing the values to tasks whose error messages can include the path.
+            if (!(keyStore.getKey(alias, keySecret.toCharArray()) instanceof PrivateKey) ||
+                !keyStore.getCertificateChain(alias)) {
+                throw new IllegalArgumentException('A private key and certificate chain are required.')
+            }
+            android.signingConfigs.create('release') {
+                storeFile = keystore.toFile()
+                storePassword = storeSecret
+                keyAlias = alias
+                keyPassword = keySecret
+                storeType = keyStore.type
+            }
+            releaseSigningProblem = null
+        } catch (Exception ignored) {
+            releaseSigningProblem = 'Release signing could not read the keystore, key alias or password files.'
+        }
+    }
+}
+
+gradle.taskGraph.whenReady { graph ->
+    def appTasks = graph.allTasks.findAll { it.project == project }*.name
+    if (suppliedAndroidUpdateUrl != null &&
+            appTasks.any { debugPackagingTasks.contains(it) }) {
+        throw new GradleException('Invalid Android update address')
+    }
+    if (appTasks.contains('signingConfigWriterRelease')) {
+        throw new GradleException('signingConfigWriterRelease is disabled.')
+    }
+    if (appTasks.any { guardedReleaseTasks.contains(it) }) {
+        if (gradle.startParameter.configurationCacheRequested) {
+            throw new GradleException(configurationCacheMessage)
+        }
+        if (releaseSigningProblem) {
+            throw new GradleException(releaseSigningProblem)
+        }
+    }
+    if (!releaseSigningProblem && appTasks.contains('signingReport')) {
+        throw new GradleException('Run signingReport separately from release packaging.')
+    }
+}
+
+android {
+    namespace "com.omalang.app"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.omalang.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode packageVersionCode
+        versionName packageVersion
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        debug {
+            def devVersion = System.getenv('OMALANG_DEV_VERSION')
+            if (devVersion) {
+                if (!(devVersion ==~ /\A[0-9]{8}-[0-9]{1,2}\z/)) {
+                    throw new GradleException('OMALANG_DEV_VERSION must look like 20261224-2.')
+                }
+                versionNameSuffix "-dev.${devVersion}"
+            }
+        }
+        release {
+            minifyEnabled false
+            if (suppliedAndroidUpdateUrl != null) {
+                resValue 'string', 'omalang_android_version_url', expectedAndroidUpdateUrl
+                resValue 'string', 'omalang_android_download_url', expectedAndroidDownloadUrl
+            }
+            if (!releaseSigningProblem) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'

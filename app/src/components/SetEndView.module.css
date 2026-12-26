@@ -1,0 +1,253 @@
+/*
+ * SetEndView uses a compact lesson summary with scalable text.
+ * The buttons are the state screens' own (LakelandSteps.module.css, .dock).
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?SetEndView");
+
+.column {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+/* The picture, cut to a band: the drawing keeps its width and moves up (38 of
+   308 px, Storybook 22 of 360 px, as shares of the width). On a screen of
+   middle height the band gives way first, so five words, the lesson's meter
+   and both buttons fit: 598 px is the page without it. */
+.column > .band {
+  --band-most: 100px;
+  --band-h: clamp(72px, calc(100dvh - var(--app-banner-height, 0px) - 598px), var(--band-most));
+
+  width: 100%;
+  height: var(--band-h);
+}
+
+.band > svg {
+  margin-top: calc(-12.3% - (var(--band-most) - var(--band-h)) / 2);
+}
+
+:global(html[data-look-family="storybook"]) .column > .band {
+  --band-most: 132px;
+  --band-h: clamp(72px, calc(100dvh - var(--app-banner-height, 0px) - 634px), var(--band-most));
+
+  width: auto;
+  aspect-ratio: auto;
+  margin-inline: -24px;
+}
+
+:global(html[data-look-family="storybook"]) .band > svg {
+  margin-top: calc(-6.1% - (var(--band-most) - var(--band-h)) / 2);
+}
+
+/* A wide window: the column has its full width, so the band is higher, and a
+   card in Storybook. */
+@media (min-width: 480px) {
+  .column > .band {
+    --band-most: 138px;
+  }
+
+  :global(html[data-look-family="storybook"]) .column > .band {
+    --band-most: 158px;
+
+    margin-inline: 0;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* A short screen has no room for it: both buttons stay in sight. */
+@media (max-height: 659.98px) {
+  .column > .band {
+    display: none;
+  }
+}
+
+.lesson {
+  margin: 12px 0 0;
+  color: var(--t-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  text-wrap: balance;
+  margin: 0;
+  color: var(--lk-ink);
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: var(--c-tracking-title);
+  line-height: 2.125rem;
+  overflow-wrap: anywhere;
+}
+
+.title:focus {
+  outline: none;
+}
+
+:global(html[data-look-family="storybook"]) .title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+/* The words, on the look's card. */
+.card {
+  position: relative;
+  margin-top: 20px;
+  border: 2px solid var(--t-border);
+  padding: 14px;
+  background: var(--t-surface);
+}
+
+:global(html[data-look-family="storybook"]) .card {
+  border: 0;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 3px 0 var(--c-card-edge);
+}
+
+/* In the square looks the title is set in the frame, as on the lesson's end. */
+.legend {
+  position: absolute;
+  top: -0.6875rem;
+  left: 10px;
+  margin: 0;
+  padding: 0 6px;
+  background: linear-gradient(var(--lk-canvas) 50%, var(--t-surface) 50%);
+  color: var(--t-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.125rem;
+  text-transform: uppercase;
+}
+
+:global(html[data-look-family="storybook"]) .legend {
+  position: static;
+  margin-bottom: 4px;
+  padding: 0;
+  background: none;
+  font-weight: 800;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A meaning that does not fit beside its word goes under it, to the left
+   (data-stacked, useStackedRows). The dotted line hangs off the meaning, to its
+   left, behind the word: on a line of its own it is clipped. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 5px 0;
+  overflow: hidden;
+}
+
+.word {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  margin-inline-end: 34px;
+  padding-inline-end: 10px;
+  background: var(--t-surface);
+  color: var(--lk-ink);
+  font-family: var(--font-target);
+  font-size: calc(1.25rem * var(--font-target-k));
+  font-weight: var(--font-target-weight);
+  letter-spacing: var(--font-target-tracking);
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* A grammar card's sign, Home's, 8 px after its text. It stands in the box of
+   the text's last word, which keeps the room for it: so it never goes to a line
+   of its own, and a very long word still breaks. */
+.grammar {
+  display: inline-block;
+  position: relative;
+  padding-inline-end: calc(1.125rem + 8px);
+}
+
+.grammar > .grammarSign {
+  position: absolute;
+  right: 0;
+  bottom: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.meaning {
+  min-width: 0;
+  color: var(--t-text-secondary);
+  font-family: var(--font-meaning);
+  font-size: calc(1rem * var(--font-meaning-k));
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.row[data-stacked] .meaning {
+  text-align: left;
+}
+
+.gloss {
+  position: relative;
+}
+
+.gloss::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  right: calc(100% + 10px);
+  width: 100vw;
+  border-bottom: 2px dotted var(--t-border);
+  pointer-events: none;
+}
+
+.lessonProgress {
+  margin-top: 16px;
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0;
+  color: var(--t-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+
+.count b {
+  color: var(--t-text);
+  font-weight: 700;
+}
+
+.lessonProgress > .meter {
+  margin-top: 6px;
+}
+
+/* Both buttons stay in sight at the bottom; a long list scrolls under them. */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  margin-bottom: calc(-1 * var(--study-pad-bottom));
+  padding-top: 20px;
+  padding-bottom: var(--study-pad-bottom);
+  background: linear-gradient(180deg, transparent, var(--lk-canvas) 20px);
+}

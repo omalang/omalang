@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Italian, session end: a terrace above the sea. The farmhouse corner with a lantern, two cypresses, a lemon tree in a pot, an umbrella pine. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M38 3h4v1h-4zM37 4h6v2h-6zM37 7h6v1h-6z"/>
+  <path fill="var(--sc-water)" d="M0 12h64v6H0z"/>
+  <path fill="var(--sc-water-line)" d="M0 12h64v1H0z"/>
+  <path fill="var(--sc-far)" d="M44 11h20v1H44zM50 10h14v1H50z"/>
+  <path fill="var(--sc-ground)" d="M0 18h64v5H0z"/>
+  <path fill="var(--sc-ground-2)" d="M0 23h64v9H0z"/>
+  <path fill="var(--sc-roof)" d="M0 21h64v2H0z"/>
+  <path fill="var(--sc-sky-2)" d="M0 20h64v1H0z"/>
+  <path fill="var(--sc-pale)" d="M0 6h14v15H0zM20 14h5v1h-5zM36 15h4v1h-4z"/>
+  <path fill="var(--sc-warm)" d="M0 5h16v1H0zM0 4h14v1H0zM44 25h6v1h-6zM45 26h4v3h-4z"/>
+  <path fill="var(--sc-glow)" d="M4 9h3v4H4zM16 10h2v3h-2zM44 20h1v1h-1zM48 19h1v1h-1zM50 21h1v1h-1z"/>
+  <path fill="var(--sc-ink)" d="M8 13h4v8H8zM14 9h3v1h-3z"/>
+  <path fill="var(--sc-leaf-2)" d="M26 2h1v2h-1zM25 4h3v16h-3zM33 5h1v2h-1zM32 7h3v13h-3zM43 17h8v2h-8zM42 19h10v4H42zM54 2h10v2H54zM52 4h12v3H52z"/>
+  <path fill="var(--sc-leaf)" d="M25 5h1v12h-1zM32 8h1v10h-1zM44 17h4v1h-4zM55 2h6v1h-6z"/>
+  <path fill="var(--sc-glow)" d="M44 20h1v1h-1zM48 19h1v1h-1zM50 21h1v1h-1z"/>
+  <path fill="var(--sc-trunk)" d="M46 23h2v2h-2zM58 7h2v13h-2z"/>
+</svg>

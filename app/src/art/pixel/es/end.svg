@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Spanish, session end: the village square. A white wall with an arched door, a fountain, an orange tree, a wall lantern. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M36 2h4v1h-4zM35 3h6v2h-6zM35 6h6v1h-6z"/>
+  <path fill="var(--sc-far)" d="M28 12h4v-1h4v-2h4v1h4v2h6v-1h4v-1h4v1h6v5H28z"/>
+  <path fill="var(--sc-ground)" d="M28 16h36v8H28z"/>
+  <path fill="var(--sc-ground-2)" d="M0 24h64v8H0z"/>
+  <path fill="var(--sc-pale)" d="M0 8h28v16H0z"/>
+  <path fill="var(--sc-warm)" d="M0 7h30v1H0zM0 6h28v1H0zM20 16h4v1h-4z"/>
+  <path fill="var(--sc-ink)" d="M10 14h6v10h-6zM11 13h4v1h-4zM20 12h4v4h-4zM28 10h3v1h-3zM57 18h2v6h-2z"/>
+  <path fill="var(--sc-leaf)" d="M20 15h1v1h-1zM23 15h1v1h-1zM55 10h4v1h-4zM54 12h4v2h-4z"/>
+  <path fill="var(--sc-glow)" d="M30 11h2v3h-2zM55 14h1v1h-1zM59 13h1v1h-1zM61 15h1v1h-1zM57 16h1v1h-1z"/>
+  <path fill="var(--sc-roof)" d="M38 21h14v3H38zM40 20h10v1H40zM44 14h2v6h-2zM42 13h6v1h-6z"/>
+  <path fill="var(--sc-water)" d="M40 21h10v1H40z"/>
+  <path fill="var(--sc-water-line)" d="M43 14h1v4h-1zM46 14h1v4h-1z"/>
+  <path fill="var(--sc-leaf-2)" d="M54 10h8v2h-8zM53 12h10v5H53zM55 17h6v1h-6z"/>
+  <path fill="var(--sc-leaf)" d="M55 10h4v1h-4zM54 12h4v2h-4z"/>
+  <path fill="var(--sc-glow)" d="M55 14h1v1h-1zM59 13h1v1h-1zM61 15h1v1h-1zM57 16h1v1h-1z"/>
+  <path fill="var(--sc-trunk)" d="M0 27h64v1H0z"/>
+</svg>

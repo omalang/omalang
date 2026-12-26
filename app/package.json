@@ -1,0 +1,45 @@
+{
+  "name": "polku",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node --import ./scripts/build/server-build-env.mjs node_modules/next/dist/bin/next build",
+    "start": "next start",
+    "test": "vitest run",
+    "build:vercel": "tsc --noEmit && vitest run && npm run build",
+    "build:cloudflare": "node scripts/cf/build-cloudflare.mjs",
+    "build:static": "node scripts/build/host-build.mjs static",
+    "build:sentence-worker": "node scripts/build-sentence-worker.mjs",
+    "predev": "npm run build:sentence-worker",
+    "prebuild": "node scripts/build/direct-build-guard.mjs && node scripts/build/check-vercel-input.mjs && node scripts/build/check-legal-text.mjs --hosted-source && node scripts/build/prune-vercel-sentence-objects.mjs && node scripts/offline/write-build-id.cjs && node scripts/not-public.mjs",
+    "postbuild": "node scripts/offline/build-app-shell.cjs && node scripts/build/check-legal-text.mjs --hosted-output"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@supabase/ssr": "0.9.0",
+    "@supabase/supabase-js": "2.97.0",
+    "idb": "^8.0.3",
+    "next": "^16.4.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "ts-fsrs": "^5.4.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "fake-indexeddb": "^6.2.5",
+    "playwright": "^1.63.0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.1.10",
+    "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "undici": "7.30.1"
+  }
+}

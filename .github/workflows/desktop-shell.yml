@@ -1,0 +1,270 @@
+# Build and test the desktop shell using its checked-in fixture page.
+# Pinned inputs and how to update them are in docs/CI-PINS.md.
+# Runs only in the public omalang/omalang repository.
+name: desktop-shell
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-shell-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fixture:
+    if: ${{ github.repository == 'omalang/omalang' && github.event.repository.private == false }}
+    name: Fixture (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu
+            runner: ubuntu-latest
+            program: polku-shell
+          - os: windows
+            runner: windows-latest
+            program: polku-shell.exe
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /app/package.json
+            /app/hosting-rules.mjs
+            /app/scripts/
+            /app/src-tauri/
+            /app/src/app/favicon.ico
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - name: Set build folders and install the pinned Rust toolchain
+        run: |
+          foreach ($root in @($env:RUNNER_TEMP, $env:GITHUB_WORKSPACE, $env:HOME, $env:USERPROFILE)) {
+            if ($root) { Write-Output "::add-mask::$root" }
+          }
+          $pin = Select-String -Path app/src-tauri/rust-toolchain.toml -Pattern '^channel = "(\d+\.\d+\.\d+)"$'
+          if (-not $pin) { throw 'Expected an exact Rust version in app/src-tauri/rust-toolchain.toml' }
+          $toolchain = $pin.Matches[0].Groups[1].Value
+          rustup toolchain install $toolchain --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $rustc = rustup which --toolchain $toolchain rustc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output "::add-mask::$rustc"
+          $cargo = rustup which --toolchain $toolchain cargo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output "::add-mask::$cargo"
+          $temp = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'desktop-tmp')
+          @(
+            "RUSTUP_TOOLCHAIN=$toolchain"
+            "DESKTOP_RUSTC=$rustc"
+            "DESKTOP_CARGO=$cargo"
+            "CARGO_HOME=$(Join-Path $env:RUNNER_TEMP 'desktop-cargo')"
+            "CARGO_TARGET_DIR=$(Join-Path $env:RUNNER_TEMP 'desktop-target')"
+            "TMP=$($temp.FullName)"
+            "TEMP=$($temp.FullName)"
+            "DESKTOP_WORK=$(Join-Path $env:RUNNER_TEMP 'desktop-fixture')"
+          ) >> $env:GITHUB_ENV
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev \
+            libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: Find the Windows compiler environment
+        if: runner.os == 'Windows'
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vcvars = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Auxiliary\Build\vcvars64.bat'
+          if ($LASTEXITCODE -ne 0 -or -not $vcvars -or -not (Test-Path -LiteralPath $vcvars -PathType Leaf)) {
+            throw 'vswhere did not find vcvars64.bat'
+          }
+          "POLKU_VCVARS=$vcvars" >> $env:GITHUB_ENV
+
+      - name: Cache downloaded crates
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ${{ env.CARGO_HOME }}/registry/index
+            ${{ env.CARGO_HOME }}/registry/cache
+          key: desktop-shell-${{ runner.os }}-${{ env.RUSTUP_TOOLCHAIN }}-${{ hashFiles('app/src-tauri/Cargo.lock') }}
+
+      - name: Fetch locked crates
+        working-directory: app/src-tauri
+        run: cargo fetch --locked
+
+      - name: Test the Rust shell
+        working-directory: app/src-tauri
+        run: cargo test --lib --locked --offline
+
+      - name: Test the Rust shell with proof enabled
+        working-directory: app/src-tauri
+        run: cargo test --lib --locked --offline --features proof
+
+      - name: Test the shell contract and scripts
+        working-directory: app
+        run: |
+          $tests = @(
+            'src-tauri/contract.nodetest.mjs'
+            'scripts/tauri/host-rules.nodetest.mjs'
+            'scripts/tauri/watch-result.nodetest.mjs'
+          )
+          # The Linux path-scan tests use POSIX paths, so they run on Linux only.
+          if (-not $IsWindows) { $tests += 'scripts/tauri/build-path-scan.nodetest.mjs' }
+          # node --test exits 0 when a listed file is missing, so check each one here.
+          foreach ($file in $tests) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing test file: $file" }
+          }
+          node --test @tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install the pinned Tauri CLI
+        run: |
+          $cli = Join-Path $env:RUNNER_TEMP 'desktop-cli'
+          npm install --prefix $cli --no-audit --no-fund --save-exact '@tauri-apps/cli@2.12.2'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "POLKU_TAURI_CLI=$(Join-Path $cli 'node_modules/@tauri-apps/cli/tauri.js')" >> $env:GITHUB_ENV
+
+      - name: Build the unsigned release fixture
+        working-directory: app
+        env:
+          CARGO_NET_OFFLINE: "true"
+        run: |
+          # Tauri CLI 2.12.2 runs its own `cargo metadata --no-deps --format-version 1` apart from the build command that carries the flags.
+          # https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.12.2/crates/tauri-cli/src/interface/rust.rs#L1201-L1205
+          # --locked is defence in depth here. The lockUnchanged gate enforces lock integrity.
+          $shim = Join-Path $env:RUNNER_TEMP 'cargo-shim'
+          $shimBin = Join-Path $shim 'bin'
+          New-Item -ItemType Directory -Path $shimBin | Out-Null
+          $shimSource = Join-Path $shim 'main.rs'
+          @'
+          use std::{env, process::{self, Command}};
+
+          fn main() {
+              let cargo = env::var_os("CARGO_REAL").expect("CARGO_REAL is required");
+              let mut args: Vec<_> = env::args_os().skip(1).collect();
+              if args.first().is_some_and(|arg| arg == "metadata") {
+                  for flag in ["--locked", "--offline"] {
+                      if !args.iter().any(|arg| arg == flag) {
+                          args.push(flag.into());
+                      }
+                  }
+              }
+              let status = Command::new(cargo).args(args).status().expect("could not run real Cargo");
+              process::exit(status.code().unwrap_or(1));
+          }
+          '@ | Set-Content -LiteralPath $shimSource
+          $cargoName = if ($IsWindows) { 'cargo.exe' } else { 'cargo' }
+          & $env:DESKTOP_RUSTC $shimSource -o (Join-Path $shimBin $cargoName)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:CARGO_REAL = $env:DESKTOP_CARGO
+          $env:PATH = "$shimBin$([IO.Path]::PathSeparator)$env:PATH"
+
+          node scripts/tauri/build-shell.mjs --product fixture --work "$env:DESKTOP_WORK" --release *> $null
+          $buildExit = $LASTEXITCODE
+          # The raw receipt carries absolute runner paths. Only this allowlisted projection is printed or uploaded.
+          @'
+          import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          function fail(message) {
+            process.stderr.write(`${message}\n`);
+            process.exit(1);
+          }
+
+          const [buildExit, program] = process.argv.slice(2);
+          const work = process.env.DESKTOP_WORK;
+          let raw;
+          try {
+            raw = JSON.parse(readFileSync(join(work, 'RESULT.json'), 'utf8'));
+          } catch {
+            fail('Fixture build receipt is missing or invalid');
+          }
+          if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+            fail('Fixture build receipt is missing or invalid');
+          }
+          const receipt = {
+            status: buildExit === '0' ? 'ok' : 'failed',
+            product: raw.product,
+            profile: raw.profile,
+            proof: raw.proof,
+            lockSha256: raw.lockSha256,
+            lockUnchanged: raw.lockUnchanged,
+            binaryBytes: raw.binaryBytes,
+            binarySha256: raw.binarySha256,
+            binary: program,
+          };
+          const isSha256 = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+          if (receipt.product !== 'fixture' || receipt.profile !== 'release' || receipt.proof !== false ||
+              !isSha256(receipt.lockSha256) || typeof receipt.lockUnchanged !== 'boolean' ||
+              (receipt.binaryBytes !== null && !Number.isSafeInteger(receipt.binaryBytes)) ||
+              (receipt.binarySha256 !== null && !isSha256(receipt.binarySha256))) {
+            fail('Fixture build receipt has invalid values');
+          }
+          const hits = raw.binaryPathScan?.hits;
+          if (Array.isArray(hits) && hits.length) {
+            // Print only known labels (such as CARGO_HOME), never a path or a name.
+            const known = new Set(['workspace', 'HOME', 'USERPROFILE', 'CARGO_HOME', 'RUSTUP_HOME', 'CARGO_TARGET_DIR',
+              'TMPDIR', 'RUNNER_TEMP', 'TMP', 'TEMP', 'build user name']);
+            const labels = [...new Set(hits.filter((hit) => known.has(hit)))];
+            const unknown = hits.filter((hit) => !known.has(hit)).length;
+            process.stderr.write(`Binary path scan hits: ${labels.join(', ') || 'none known'}${unknown ? ` (+${unknown} unrecognized)` : ''}\n`);
+          }
+          const buildOk = receipt.lockUnchanged && receipt.status === 'ok';
+          try {
+            const ci = join(work, 'ci');
+            const source = join(work, program);
+            if (buildOk && !statSync(source, { throwIfNoEntry: false })?.isFile()) {
+              fail('Fixture program is missing');
+            }
+            mkdirSync(ci);
+            const output = `${JSON.stringify(receipt, null, 2)}\n`;
+            writeFileSync(join(ci, 'RESULT.json'), output);
+            process.stdout.write(output);
+            if (!buildOk) {
+              fail('Fixture build failed or changed Cargo.lock');
+            }
+            copyFileSync(source, join(ci, program));
+          } catch {
+            fail('Fixture staging failed');
+          }
+          '@ | node --input-type=module - $buildExit '${{ matrix.program }}'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload the unsigned fixture program and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: desktop-shell-fixture-${{ matrix.os }}
+          path: |
+            ${{ env.DESKTOP_WORK }}/ci/${{ matrix.program }}
+            ${{ env.DESKTOP_WORK }}/ci/RESULT.json
+          if-no-files-found: error
+          retention-days: 1
+
+  macos:
+    # macOS builds are disabled.
+    if: ${{ false }}
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo 'macOS desktop shell CI is pending'

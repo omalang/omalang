@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- Spanish motif 3, Storybook manner: a clay jug on a white wall. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="14" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="14" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="14" r="3.6"/>
+<path fill="var(--sc-far)" d="M1.1 38C19.6 35 41.3 40 62.9 38A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 1.1 38z"/>
+<path fill="var(--sc-pale)" d="M2.5 43H61.5A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.5 43z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M2.5 43H61.5A31.5 31.5 0 0 1 61 44.4H3A31.5 31.5 0 0 1 2.5 43z"/>
+<ellipse fill="var(--sc-ink)" fill-opacity=".16" cx="30" cy="43.4" rx="10" ry="1.4"/>
+<path fill="var(--sc-warm)" d="M29 20H35L34.6 25C40 26 41.6 32 41.2 36C40.8 40 38.6 43.4 36.4 43.4H27.6C25.4 43.4 23.2 40 22.8 36C22.4 32 24 26 29.4 25z"/>
+<path fill="var(--sc-warm)" d="M40.2 27C46 27 47 36 40.8 38V36C43.6 34.6 43.4 29.4 40 29z"/>
+<path fill="var(--sc-pale)" fill-opacity=".3" d="M36 28C38.6 30 39.4 35 38 40C36.6 35.4 35.6 31.4 36 28z"/>
+<path fill="var(--sc-ink)" fill-opacity=".14" d="M23 36C22.4 32 24 26 29.4 25C27 29 26.4 36 27.6 43.4C25.4 43.4 23.4 40 23 36z"/>
+<path fill="var(--sc-pale)" d="M27.6 20H36.4V22H27.6z"/>
+</svg>

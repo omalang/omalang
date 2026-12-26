@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "courses": [
+    { "language": "fi", "name": "Finnish", "pack": 2, "patternsTo": 100, "grammarPage": true, "grammarRowWithoutPage": false },
+    { "language": "sv", "name": "Swedish", "pack": 1, "patternsTo": 100, "grammarPage": true, "grammarRowWithoutPage": false },
+    { "language": "ru", "name": "Russian", "pack": 1, "patternsTo": 20, "grammarPage": false, "grammarRowWithoutPage": true }
+  ]
+}

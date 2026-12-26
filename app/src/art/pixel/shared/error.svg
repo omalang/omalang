@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- System state, pixel manner: something went wrong. A signpost that has tipped over. -->
+  <path fill="var(--sc-trunk)" d="M4 24h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v2h-2v2h-2v2h-2v2h-2v2H8v2H6v2H4z"/>
+  <path fill="var(--sc-glow)" d="M16 8h8v2h2v4h-2v2h-8v-2h-2v-2h2z"/>
+  <path fill="var(--sc-ink)" d="M18 11h5v1h-5zM18 13h3v1h-3z"/>
+  <path fill="var(--sc-ground)" d="M0 26h32v3H0z"/>
+  <path fill="var(--sc-leaf)" d="M22 24h2v2h-2zM25 23h1v3h-1z"/>
+</svg>

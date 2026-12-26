@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- System state, pixel manner: offline. A cloud with a break in the line below it. -->
+  <path fill="var(--sc-sky-2)" d="M9 9h12v2H9zM6 11h20v6H6zM8 17h16v1H8zM12 7h6v2h-6z"/>
+  <path fill="var(--sc-roof)" d="M6 17h2v1H6zM24 17h2v1h-2zM8 18h16v1H8z"/>
+  <path fill="var(--sc-water-line)" d="M4 24h8v2H4zM20 24h8v2h-8z"/>
+  <path fill="var(--sc-warm)" d="M14 23h1v1h-1zM15 24h2v2h-2zM17 23h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1z"/>
+</svg>

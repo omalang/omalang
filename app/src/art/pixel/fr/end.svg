@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- French, session end: the quay. A house with blue shutters, a street lamp, a plane tree and a bench, a flat boat moored. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M56 3h4v1h-4zM55 4h6v2h-6zM55 7h6v1h-6z"/>
+  <path fill="var(--sc-far)" d="M0 11h64v3H0z"/>
+  <path fill="var(--sc-mid)" d="M0 13h64v2H0zM22 12h4v1h-4zM30 12h5v1h-5zM54 12h5v1h-5z"/>
+  <path fill="var(--sc-ground)" d="M0 15h64v17H0z"/>
+  <path fill="var(--sc-water)" d="M0 22h64v6H0z"/>
+  <path fill="var(--sc-water-line)" d="M0 22h64v1H0z"/>
+  <path fill="var(--sc-roof)" d="M0 20h64v2H0zM0 7h20v1H0zM1 6h18v1H1zM2 5h16v1H2zM3 4h14v1H3zM14 1h2v3h-2z"/>
+  <path fill="var(--sc-sky-2)" d="M0 19h64v1H0z"/>
+  <path fill="var(--sc-pale)" d="M2 8h16v11H2zM43 10h2v9h-2zM46 25h5v1h-5zM8 24h5v1H8zM56 24h4v1h-4z"/>
+  <path fill="var(--sc-glow)" d="M5 10h2v4H5zM12 10h2v4h-2zM25 6h3v2h-3z"/>
+  <path fill="var(--sc-water-line)" d="M4 10h1v4H4zM7 10h1v4H7zM11 10h1v4h-1zM14 10h1v4h-1z"/>
+  <path fill="var(--sc-ink)" d="M8 14h3v5H8zM26 8h1v11h-1zM24 19h5v1h-5zM31 25h10v1H31z"/>
+  <path fill="var(--sc-leaf)" d="M38 3h12v2H38zM36 5h16v4H36zM38 9h12v1H38z"/>
+  <path fill="var(--sc-leaf-2)" d="M45 5h7v4h-7z"/>
+  <path fill="var(--sc-trunk)" d="M43 12h1v1h-1zM44 15h1v2h-1zM48 17h8v1h-8zM49 18h1v1h-1zM54 18h1v1h-1zM30 23h12v1H30zM31 24h10v1H31z"/>
+</svg>

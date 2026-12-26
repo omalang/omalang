@@ -1,0 +1,139 @@
+/*
+ * A feature before its lake in the Lakeland look, the
+ * same on every route that shows it (Grammar, Sentences, the Reader): a page
+ * on the page surface, as a pathway before its lake is (lakeTrail's closed
+ * pathway): the feature's name, the lake that opens it, the lessons still to
+ * go, and the way Home. Only the next build renders these classes, so every
+ * --lk-* role token exists; tokens-v4 §2 (type) and §3 (the 24 px margin).
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?LakeFeatureGate");
+
+.gate {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The whole screen is the page surface, overscroll included. The header and
+   guest line take it too: the gate publishes it (usePageGround). */
+:global(body):has(.gate) {
+  background: var(--lk-canvas);
+}
+
+/* A phone-width column with the 24 px margin, as a pathway's screen. */
+.column {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+}
+
+/* Sentence practice is a stage without the app shell: the column starts
+   where it would under the header. */
+.stage .column {
+  padding-top: calc(56px + env(safe-area-inset-top, 0px));
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 34px;
+}
+
+/* The look's page title, as the Trail's (lakeTrail.module.css). */
+:global(html[data-look-family]) .title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: var(--c-tracking-title);
+}
+
+:global(html[data-look-family="retro"]) .title {
+  font-size: 25px;
+  line-height: 32px;
+}
+
+.opens {
+  margin: 8px 0 0;
+  color: var(--lk-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.remaining {
+  margin: 4px 0 0;
+  color: var(--lk-lake-ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+/* Where the main button stands: Open it now, Back to Home alone, or Try again
+   where the gate could not check. Its form is the look's (data-look-action). */
+.home,
+.retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 28px;
+  padding: 0 16px;
+  font-family: inherit;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The second button: Back to Home under Open it now or Try again. */
+.second {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0 16px;
+  color: var(--lk-ink);
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.home:hover,
+.retry:hover {
+  filter: brightness(1.06);
+}
+
+.home:focus-visible,
+.retry:focus-visible,
+.second:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* Before the lake state is known: the route's own ground (data-lk-ground,
+   app/lakeland.css), so the header over it has no seam, and nothing
+   invented. */
+.pending {
+  flex: 1 0 auto;
+  width: 100%;
+  background-color: var(--lk-ground);
+  background-image: var(--lk-ground-grain, none);
+  color: var(--lk-ink-2);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.loading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}

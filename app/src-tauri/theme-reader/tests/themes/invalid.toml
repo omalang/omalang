@@ -1,0 +1,9 @@
+# Synthetic: no value is in an accepted colour form.
+mode = "dusk"
+background = "rgb(26, 27, 38)"
+foreground = "0xffa9b1d6"
+accent = "#7aa2f"
+muted = "#zzzzzz"
+selection = "rgba(41, 46, 66, 1)"
+selection_foreground = "a9b1d6"
+lighter_background = "#24283b0"

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Russian: a birch grove on a river bank. A wooden house with carved window frames, a picket fence, a rowan, a wide river. -->
+  <path fill="var(--sc-sky)" d="M0 0h120v48H0z"/>
+  <path fill="var(--sc-sky-2)" d="M30 7h14v1H30zM34 6h7v1h-7zM70 4h10v1H70zM73 3h5v1h-5z"/>
+  <path fill="var(--sc-glow)" d="M57 8h4v1h-4zM56 9h6v2h-6zM56 12h6v1h-6zM57 14h4v1h-4z"/>
+  <path fill="var(--sc-far)" d="M0 18h14v-1h16v-1h18v1h14v1h16v-1h20v-1h14v1h8v5H0z"/>
+  <path fill="var(--sc-mid)" d="M44 20h76v2H44zM47 19h1v1h-1zM51 18h1v2h-1zM55 19h1v1h-1zM60 18h1v2h-1zM64 19h1v1h-1zM69 18h1v2h-1zM73 19h1v1h-1zM78 18h1v2h-1zM83 19h1v1h-1zM88 18h1v2h-1zM93 19h1v1h-1zM98 18h1v2h-1zM103 19h1v1h-1zM108 18h1v2h-1zM113 19h1v1h-1zM117 18h1v2h-1z"/>
+  <path fill="var(--sc-ground)" d="M0 22h120v26H0z"/>
+  <!-- the river bends away to the horizon -->
+  <path fill="var(--sc-water)" d="M58 22h62v8h-6v3h-10v3H92v3H78v3H60v3H40v3H14v-3h10v-3h12v-3h10v-3h6v-3h4v-3h2z"/>
+  <path fill="var(--sc-water-line)" d="M58 22h62v1H58z"/>
+  <path fill="var(--sc-pale)" d="M72 26h6v1h-6zM88 29h5v1h-5zM64 33h6v1h-6zM46 39h7v1h-7zM78 36h4v1h-4zM30 44h6v1h-6z"/>
+  <!-- far bank field with a haystack -->
+  <path fill="var(--sc-ground-2)" d="M100 36h8v4h-8zM101 35h6v1h-6zM102 34h4v1h-4zM103 33h2v1h-2z"/>
+  <path fill="var(--sc-trunk)" d="M104 31h1v2h-1z"/>
+  <!-- the house -->
+  <path fill="var(--sc-trunk)" d="M8 27h16v8H8z"/>
+  <path fill="var(--sc-roof)" d="M6 26h20v1H6zM8 25h16v1H8zM10 24h12v1H10zM12 23h8v1h-8zM14 22h4v1h-4zM20 20h2v3h-2z"/>
+  <path fill="var(--sc-ink)" d="M8 29h16v1H8zM8 32h16v1H8z"/>
+  <path fill="var(--sc-pale)" d="M10 28h4v5h-4zM17 28h4v5h-4zM10 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM15 24h2v1h-2z"/>
+  <path fill="var(--sc-glow)" d="M11 29h2v3h-2zM18 29h2v3h-2z"/>
+  <path fill="var(--sc-sky-2)" d="M21 18h1v1h-1zM22 16h1v1h-1zM21 14h2v1h-2z"/>
+  <!-- picket fence -->
+  <path fill="var(--sc-pale)" d="M26 33h1v3h-1zM28 33h1v3h-1zM30 33h1v3h-1zM32 33h1v3h-1zM34 33h1v3h-1zM36 33h1v3h-1zM26 34h11v1H26zM0 33h1v3H0zM2 33h1v3H2zM4 33h1v3H4zM6 33h1v3H6zM0 34h8v1H0z"/>
+  <!-- path to the water -->
+  <path fill="var(--sc-ground-2)" d="M15 35h3v2h-3zM16 37h3v2h-3zM18 39h3v2h-3zM20 41h4v1h-4z"/>
+  <!-- birches -->
+  <path fill="var(--sc-leaf)" d="M38 12h6v2h-6zM36 14h10v3H36zM37 17h8v3h-8zM39 20h5v2h-5zM46 20h5v2h-5zM45 22h7v3h-7zM46 25h5v2h-5zM28 16h5v2h-5zM27 18h7v3h-7zM28 21h5v2h-5z"/>
+  <path fill="var(--sc-leaf-2)" d="M42 14h4v3h-4zM42 17h3v3h-3zM49 22h3v3h-3zM31 18h3v3h-3zM40 22h1v4h-1zM43 22h1v3h-1z"/>
+  <path fill="var(--sc-pale)" d="M41 20h1v16h-1zM48 27h1v10h-1zM30 23h1v11h-1z"/>
+  <path fill="var(--sc-ink)" d="M41 23h1v1h-1zM41 27h1v1h-1zM41 31h1v1h-1zM41 34h1v1h-1zM48 29h1v1h-1zM48 33h1v1h-1zM30 25h1v1h-1zM30 29h1v1h-1zM30 32h1v1h-1z"/>
+  <!-- rowan with berries -->
+  <path fill="var(--sc-leaf-2)" d="M108 38h8v2h-8zM107 40h10v3h-10zM108 43h8v1h-8z"/>
+  <path fill="var(--sc-warm)" d="M109 39h1v1h-1zM113 39h2v1h-2zM108 41h2v1h-2zM112 41h1v1h-1zM115 42h1v1h-1zM110 43h2v1h-2z"/>
+  <path fill="var(--sc-trunk)" d="M112 44h1v4h-1zM86 40h1v2h-1zM88 39h1v3h-1z"/>
+</svg>

@@ -1,0 +1,29 @@
+/*
+ * The small English marks of a card side: the article ("a child", "an apple")
+ * and the "to" of a verb ("to eat"). The one place their size is set, shared
+ * with the target-language prefix on the word card (LakelandSteps.module.css).
+ */
+@import url("../app/chunk-fence.css?MarkedEnglish");
+
+:global(:root) {
+  --lk-small-english-size: 0.68em;
+}
+
+:global(:root[data-look-family="storybook"]) {
+  --lk-small-english-size: 0.8em;
+}
+
+.small {
+  color: var(--lk-ink-2);
+  font-size: var(--lk-small-english-size);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Storybook only: the space that stays inside the span is as wide as an
+   ordinary space at the word's own size (Manrope's space is 0.2em; at 0.8em
+   it is 0.16em, so word-spacing adds 0.04em of the word, 0.05em of the
+   span's 0.8em). Retro keeps today's smaller space. */
+:global(:root[data-look-family="storybook"]) .small {
+  word-spacing: 0.05em;
+}

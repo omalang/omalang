@@ -1,0 +1,744 @@
+/* Compact layout for side-by-side calibration. The
+   page keeps the pair as the visual centre while the shared forest tokens carry
+   the product palette and grade/report colours retain their meaning. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?ForestCalibration");
+
+.page,
+.statePage {
+  --calibration-bg: var(--forest-bg, #121f18);
+  --calibration-panel: var(--forest-panel, #1d2e23);
+  --calibration-raised: var(--forest-raised, #2a402e);
+  --calibration-line: var(--forest-line, #3a503b);
+  --calibration-ink: var(--forest-ink, #e8efdf);
+  --calibration-muted: var(--forest-muted, #adbea7);
+  --calibration-green: var(--forest-green, #a8c98d);
+  --calibration-on: var(--forest-on, #192b17);
+  --calibration-amber: var(--forest-amber, #e8bb7d);
+
+  color: var(--calibration-ink);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.page *,
+.page *::before,
+.page *::after,
+.statePage *,
+.statePage *::before,
+.statePage *::after {
+  box-sizing: border-box;
+}
+
+.page :is(a, button, textarea):focus-visible,
+.statePage :is(a, button, textarea):focus-visible {
+  outline: 3px solid var(--calibration-amber);
+  outline-offset: 3px;
+}
+
+/* Choice/report controls sit inside clipped cards; keep their focus ring
+   inside the card while retaining the general page focus treatment above. */
+.page .choiceButton:focus-visible,
+.page .reportToggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.page button,
+.statePage button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page button:disabled:not(.reported),
+.statePage button:disabled:not(.reported) {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.page button.reported:disabled,
+.statePage button.reported:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.page {
+  display: flex;
+  width: min(100%, 67rem);
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem)
+    clamp(0.75rem, 4vw, 2rem)
+    calc(2.75rem + env(safe-area-inset-bottom));
+  background: var(--calibration-bg);
+}
+
+.header {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem);
+  align-items: start;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--calibration-line);
+  padding-bottom: 1.15rem;
+}
+
+.headerCopy {
+  min-width: 0;
+}
+
+.eyebrow,
+.statLabel,
+.posDesktop,
+.posMobile {
+  color: var(--calibration-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.pageTitle {
+  max-width: 25ch;
+  margin: 0.42rem 0 0;
+  color: var(--calibration-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.95rem, 4vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  word-break: normal;
+}
+
+.headerDescription {
+  max-width: 38rem;
+  margin: 0.65rem 0 0;
+  color: var(--calibration-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.statTile {
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--calibration-line);
+  border-radius: 0.8rem;
+  background: var(--calibration-panel);
+  padding: 0.62rem 0.7rem;
+}
+
+.statLabel {
+  display: block;
+  min-width: 0;
+  color: var(--calibration-muted);
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.statValue {
+  display: block;
+  min-width: 0;
+  margin-top: 0.18rem;
+  color: var(--calibration-ink);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.choicesSection {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.sectionHeader {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.sectionPrompt {
+  min-width: 0;
+  margin: 0;
+  color: var(--calibration-muted);
+  font-size: 0.85rem;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.shortcutHint {
+  display: inline-flex;
+  min-height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  border: 1px solid var(--calibration-line);
+  border-radius: 999px;
+  background: var(--calibration-raised);
+  color: var(--calibration-muted);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.choiceGrid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.choiceCard {
+  display: flex;
+  min-width: 0;
+  min-height: 15rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--calibration-line);
+  border-radius: 1rem;
+  background: var(--calibration-panel);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--calibration-line) 58%, transparent);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.choiceCard:hover {
+  border-color: color-mix(in srgb, var(--calibration-green) 76%, var(--calibration-line));
+  background: color-mix(in srgb, var(--calibration-panel) 88%, var(--calibration-raised));
+}
+
+.choiceButton {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 12.5rem;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--calibration-ink);
+  padding: 1.05rem;
+  text-align: left;
+}
+
+.choiceButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.choiceNumber {
+  display: inline-flex;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--calibration-green) 56%, var(--calibration-line));
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--calibration-green) 14%, var(--calibration-panel));
+  color: var(--calibration-green);
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.choiceCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.choiceLabel {
+  min-width: 0;
+  color: var(--calibration-ink);
+  font-size: clamp(1.15rem, 2.25vw, 1.65rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.sense {
+  min-width: 0;
+  color: var(--calibration-green);
+  font-size: 0.77rem;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.realizations {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-top: 0.55rem;
+  color: var(--calibration-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.realization {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.38rem;
+  overflow-wrap: anywhere;
+}
+
+.realizationCode {
+  flex: 0 0 auto;
+  color: var(--calibration-muted);
+  font-size: 0.62rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+.posMobile,
+.posDesktop {
+  color: var(--calibration-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.posMobile {
+  display: none;
+}
+
+.posDesktop {
+  margin-top: auto;
+  padding-top: 0.72rem;
+}
+
+.reportToggle {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-top: 1px solid var(--calibration-line);
+  background: color-mix(in srgb, var(--calibration-raised) 65%, var(--calibration-panel));
+  color: var(--calibration-muted);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.reportToggle:hover:not(:disabled) {
+  background: var(--calibration-raised);
+  color: var(--calibration-ink);
+}
+
+.reportIcon {
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.reportLabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reported {
+  background: var(--color-grade-good-bg);
+  color: var(--color-grade-good);
+}
+
+.reported:hover:not(:disabled) {
+  background: var(--color-grade-good-bg);
+  color: var(--color-grade-good);
+}
+
+.reporting {
+  background: color-mix(in srgb, var(--calibration-green) 14%, var(--calibration-raised));
+  color: var(--calibration-green);
+}
+
+.reportPanel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--calibration-green) 72%, var(--calibration-line));
+  border-radius: 1rem;
+  background: var(--calibration-panel);
+  padding: 1rem;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--calibration-line) 48%, transparent);
+}
+
+.reportHeading {
+  min-width: 0;
+  margin: 0;
+  color: var(--calibration-muted);
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.reportTarget {
+  color: var(--calibration-green);
+  font-weight: 850;
+}
+
+.reasonGroup {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reasonButton,
+.sendReport,
+.cancelReport,
+.secondaryButton,
+.exportButton {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.72rem;
+  padding: 0.62rem 0.82rem;
+  font-size: 0.73rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: center;
+  white-space: normal;
+}
+
+.reasonButton {
+  flex: 1 1 10rem;
+  border: 1px solid var(--calibration-line);
+  background: var(--calibration-raised);
+  color: var(--calibration-muted);
+}
+
+.reasonButton:hover:not(:disabled) {
+  border-color: var(--calibration-green);
+  color: var(--calibration-ink);
+}
+
+.reasonSelected {
+  border-color: var(--color-grade-good);
+  background: var(--color-grade-good-bg);
+  color: var(--calibration-ink);
+}
+
+.reasonSelected:hover:not(:disabled) {
+  border-color: var(--color-grade-good);
+  background: var(--color-grade-good-bg);
+  color: var(--calibration-ink);
+}
+
+.noteLabel {
+  display: block;
+  min-width: 0;
+}
+
+.noteInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 6rem;
+  resize: vertical;
+  border: 1px solid var(--calibration-line);
+  border-radius: 0.72rem;
+  outline: 0;
+  background: var(--calibration-bg);
+  color: var(--calibration-ink);
+  padding: 0.8rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.noteInput::placeholder {
+  color: var(--calibration-muted);
+  opacity: 0.82;
+}
+
+.noteInput:focus {
+  border-color: var(--calibration-green);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--calibration-green) 24%, transparent);
+}
+
+.reportActions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.7rem;
+}
+
+.sendReport {
+  border: 1px solid var(--calibration-green);
+  background: var(--calibration-green);
+  color: var(--calibration-on);
+}
+
+.sendReport:hover:not(:disabled),
+.exportButton:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.cancelReport {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--calibration-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.cancelReport:hover:not(:disabled) {
+  border-color: var(--calibration-line);
+  background: var(--calibration-raised);
+  color: var(--calibration-ink);
+}
+
+.reportHint {
+  min-width: 0;
+  color: var(--calibration-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1rem;
+  border-top: 1px solid var(--calibration-line);
+  padding-top: 1.15rem;
+}
+
+.footerActions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.secondaryButton {
+  border: 1px solid var(--calibration-line);
+  background: var(--calibration-panel);
+  color: var(--calibration-muted);
+}
+
+.secondaryButton:hover:not(:disabled) {
+  border-color: var(--calibration-green);
+  background: var(--calibration-raised);
+  color: var(--calibration-ink);
+}
+
+.exportButton {
+  border: 1px solid var(--calibration-green);
+  background: var(--calibration-green);
+  color: var(--calibration-on);
+}
+
+.inlineError {
+  margin: -0.5rem 0 0;
+  border: 1px solid color-mix(in srgb, var(--color-grade-again) 72%, var(--calibration-line));
+  border-radius: 0.72rem;
+  background: color-mix(in srgb, var(--color-grade-again-bg) 72%, var(--calibration-panel));
+  color: var(--color-grade-again);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.statePage {
+  display: grid;
+  width: min(100%, 42rem);
+  min-width: 0;
+  min-height: 48vh;
+  flex: 1 1 auto;
+  align-content: center;
+  gap: 1rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 6vw, 3rem) 1rem;
+  background: var(--calibration-bg);
+}
+
+.stateCard {
+  min-width: 0;
+  border: 1px solid var(--calibration-line);
+  border-radius: 1rem;
+  background: var(--calibration-panel);
+  padding: 1.15rem;
+  color: var(--calibration-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.errorCard {
+  border-color: color-mix(in srgb, var(--color-grade-again) 72%, var(--calibration-line));
+  color: var(--color-grade-again);
+}
+
+@media (max-width: 56rem) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    width: min(100%, 34rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .choiceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .choiceCard,
+  .choiceButton {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 38rem) {
+  .page {
+    gap: 1.1rem;
+    padding-top: 1.1rem;
+  }
+
+  .header {
+    gap: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footerActions,
+  .exportButton {
+    width: 100%;
+  }
+
+  .footerActions > * {
+    flex: 1 1 10rem;
+  }
+
+  .exportButton {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .page {
+    padding-right: 0.65rem;
+    padding-left: 0.65rem;
+  }
+
+  .pageTitle {
+    max-width: none;
+    font-size: min(1.55rem, 8vw);
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .choiceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .choiceCard {
+    min-height: 0;
+  }
+
+  .choiceButton {
+    min-height: 0;
+  }
+
+  .posDesktop {
+    display: none;
+  }
+
+  .posMobile {
+    display: block;
+    margin-top: 0.35rem;
+  }
+
+  .reasonButton {
+    flex-basis: 100%;
+  }
+
+  .reportActions > * {
+    flex: 1 1 100%;
+  }
+
+  .reportHint {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .choiceButton:active:not(:disabled) {
+    transform: none;
+  }
+}

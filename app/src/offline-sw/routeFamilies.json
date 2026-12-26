@@ -1,0 +1,216 @@
+[
+  {
+    "family": "/attributions",
+    "pattern": "^/attributions$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/cloze",
+    "pattern": "^/cloze$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/grammar/checks/[recordId]",
+    "pattern": "^/grammar/checks/[^/]+$",
+    "outcome": "D3",
+    "public": true
+  },
+  {
+    "family": "/grammar/concepts/[conceptId]",
+    "pattern": "^/grammar/concepts/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/grammar/concepts/__shell",
+    "public": true
+  },
+  {
+    "family": "/grammar/lessons/[lessonId]",
+    "pattern": "^/grammar/lessons/[^/]+$",
+    "outcome": "D3",
+    "public": true
+  },
+  {
+    "family": "/grammar",
+    "pattern": "^/grammar$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/grammar/practice/[conceptId]",
+    "pattern": "^/grammar/practice/[^/]+$",
+    "outcome": "D3",
+    "public": true
+  },
+  {
+    "family": "/grammar/review",
+    "pattern": "^/grammar/review$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/home",
+    "pattern": "^/home$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/known-issues",
+    "pattern": "^/known-issues$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/known-words",
+    "pattern": "^/known-words$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/lake",
+    "pattern": "^/lake$",
+    "outcome": "D3",
+    "public": true
+  },
+  {
+    "family": "/language",
+    "pattern": "^/language$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/library/[lessonId]",
+    "pattern": "^/library/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/library/__shell",
+    "public": true
+  },
+  {
+    "family": "/library",
+    "pattern": "^/library$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/",
+    "pattern": "^/$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/path",
+    "pattern": "^/path$",
+    "outcome": "D3",
+    "public": true
+  },
+  {
+    "family": "/pathways/[pathwayId]",
+    "pattern": "^/pathways/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/pathways/__shell",
+    "public": true
+  },
+  {
+    "family": "/pathways/browse",
+    "pattern": "^/pathways/browse$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/pathways",
+    "pattern": "^/pathways$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/privacy",
+    "pattern": "^/privacy$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/reader/[documentId]",
+    "pattern": "^/reader/[^/]+$",
+    "outcome": "D3",
+    "public": false
+  },
+  {
+    "family": "/reader/document/[documentId]",
+    "pattern": "^/reader/document/[^/]+$",
+    "outcome": "D3",
+    "public": false
+  },
+  {
+    "family": "/reader/import",
+    "pattern": "^/reader/import$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/reader/imported",
+    "pattern": "^/reader/imported$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/reader/library",
+    "pattern": "^/reader/library$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/reader",
+    "pattern": "^/reader$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/reader/section/[sectionId]",
+    "pattern": "^/reader/section/[^/]+$",
+    "outcome": "D3",
+    "public": false
+  },
+  {
+    "family": "/reports",
+    "pattern": "^/reports$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/search",
+    "pattern": "^/search$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/session/[lessonId]",
+    "pattern": "^/session/[^/]+$",
+    "outcome": "P",
+    "shellPath": "/session/__shell",
+    "public": true
+  },
+  {
+    "family": "/settings/advanced",
+    "pattern": "^/settings/advanced$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/settings",
+    "pattern": "^/settings$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/settings/reset-appearance",
+    "pattern": "^/settings/reset-appearance$",
+    "outcome": "S",
+    "public": true
+  },
+  {
+    "family": "/terms",
+    "pattern": "^/terms$",
+    "outcome": "S",
+    "public": true
+  }
+]

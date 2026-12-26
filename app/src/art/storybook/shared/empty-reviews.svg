@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+  <!-- Empty state, Storybook manner: nothing is due. A bench under a tree, a lantern beside it. -->
+  <path fill="var(--sc-ground)" d="M0 80h96v16H0z"/>
+  <path fill="var(--sc-trunk)" d="M26 44h6v36h-6z"/>
+  <circle cx="29" cy="28" r="22" fill="var(--sc-leaf)"/>
+  <circle cx="42" cy="36" r="14" fill="var(--sc-leaf-2)"/>
+  <path fill="var(--sc-trunk)" d="M42 62h36v4H42zM42 54h36v4H42zM46 66h4v14h-4zM70 66h4v14h-4zM46 54h3v8h-3zM71 54h3v8h-3z"/>
+  <path stroke="var(--sc-ink)" stroke-width="3" fill="none" d="M86 80V48"/>
+  <path fill="var(--sc-glow)" stroke="var(--sc-ink)" stroke-width="2" d="M80 34h12v14H80z"/>
+</svg>

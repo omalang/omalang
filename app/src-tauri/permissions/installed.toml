@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-learning-connection"
+description = "Use the installed Omalang learning connection."
+commands.allow = ["installed_call"]

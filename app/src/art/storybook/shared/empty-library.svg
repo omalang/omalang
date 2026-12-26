@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+  <!-- Empty state, Storybook manner: nothing here yet. An open book with a sprout. -->
+  <path fill="var(--sc-ground)" d="M0 76h96v20H0z"/>
+  <path fill="var(--sc-pale)" stroke="var(--sc-ink)" stroke-width="2" d="M10 44c12-4 26-4 38 2v30c-12-6-26-6-38-2zM86 44c-12-4-26-4-38 2v30c12-6 26-6 38-2z"/>
+  <path stroke="var(--sc-ink)" stroke-width="2" stroke-linecap="round" fill="none" d="M18 54c7-2 15-2 22 1M18 62c7-2 15-2 22 1M56 55c7-3 15-3 22-1M56 63c7-3 15-3 22-1"/>
+  <path stroke="var(--sc-leaf-2)" stroke-width="3" stroke-linecap="round" fill="none" d="M48 46V22"/>
+  <path fill="var(--sc-leaf)" d="M48 30c-10 0-14-6-14-14c9 0 14 5 14 14zM48 24c0-9 5-14 15-14c0 9-5 14-15 14z"/>
+</svg>

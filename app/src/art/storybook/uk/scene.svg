@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 200" aria-hidden="true" focusable="false">
+<!-- Ukrainian steppe, Storybook manner: a white cottage with a thatched roof, a wattle fence, sunflowers, a wheat field and poplars. -->
+<path fill="var(--sc-sky)" d="M0 0h390v200h-390z"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M0 52h390v28h-390z"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M0 68h390v14h-390z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="318" cy="42" r="31"/>
+<circle fill="var(--sc-sky-2)" cx="318" cy="42" r="20"/>
+<circle fill="var(--sc-glow)" cx="318" cy="42" r="11"/>
+<path fill="var(--sc-sky-2)" d="M60 30h50a5 5 0 0 1 0 10h-50a5 5 0 0 1 0 -10zM44 37h42.5a4 4 0 0 1 0 8h-42.5a4 4 0 0 1 0 -8z"/>
+<path fill="var(--sc-sky-2)" d="M190 20h34a3.5 3.5 0 0 1 0 7h-34a3.5 3.5 0 0 1 0 -7zM179.1 24.9h28.9a2.8 2.8 0 0 1 0 5.6h-28.9a2.8 2.8 0 0 1 0 -5.6z"/>
+<path fill="var(--sc-sky-2)" d="M260 54h24a3 3 0 0 1 0 6h-24a3 3 0 0 1 0 -6zM252.3 58.2h20.4a2.4 2.4 0 0 1 0 4.8h-20.4a2.4 2.4 0 0 1 0 -4.8z"/>
+<path fill="var(--sc-far)" d="M0 100v-4c60-5 120-6 190-3c70 3 140 2 200-2V100z"/>
+<path fill="var(--sc-ground)" d="M-2 100H392V200H-2z"/>
+<path fill="var(--sc-ground-2)" fill-opacity=".6" d="M-2 100H392V114H-2z"/>
+<path fill="var(--sc-glow)" fill-opacity=".14" d="M-2 100H392V160H-2z"/>
+<path fill="var(--sc-glow)" fill-opacity=".35" d="M-2 108C100 105 240 105 392 108v2.4C240 107.4 100 107.4 -2 110.4z"/>
+<path fill="var(--sc-glow)" fill-opacity=".5" d="M-2 115C100 112 240 112 392 115v2.4C240 114.4 100 114.4 -2 117.4z"/>
+<path fill="var(--sc-glow)" fill-opacity=".35" d="M-2 122C100 119 240 119 392 122v2.4C240 121.4 100 121.4 -2 124.4z"/>
+<path fill="var(--sc-glow)" fill-opacity=".5" d="M-2 129C100 126 240 126 392 129v2.4C240 128.4 100 128.4 -2 131.4z"/>
+<path fill="var(--sc-glow)" fill-opacity=".35" d="M-2 136C100 133 240 133 392 136v2.4C240 135.4 100 135.4 -2 138.4z"/>
+<path fill="var(--sc-glow)" fill-opacity=".5" d="M-2 143C100 140 240 140 392 143v2.4C240 142.4 100 142.4 -2 145.4z"/>
+<path fill="var(--sc-glow)" fill-opacity=".35" d="M-2 150C100 147 240 147 392 150v2.4C240 149.4 100 149.4 -2 152.4z"/>
+<path fill="var(--sc-warm)" fill-opacity=".1" d="M-2 100H392V160H-2z"/>
+<path fill="var(--sc-trunk)" d="M139.2 101h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M140 76Q147.2 82.2 144 90Q144.8 99.2 141.2 102H138.8Q135.2 99.2 136 90Q132.8 82.2 140 76z"/>
+<path fill="var(--sc-leaf)" d="M140 76Q147.2 82.2 144 90Q144.8 99.2 141.2 102H140.2Q140.5 91.4 140 76z"/>
+<path fill="var(--sc-trunk)" d="M157.2 101h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M158 70Q165.2 77.5 162 87Q162.8 98.6 159.2 102H156.8Q153.2 98.6 154 87Q150.8 77.5 158 70z"/>
+<path fill="var(--sc-leaf)" d="M158 70Q165.2 77.5 162 87Q162.8 98.6 159.2 102H158.2Q158.5 88.7 158 70z"/>
+<path fill="var(--sc-trunk)" d="M175.2 101h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M176 78Q183.2 83.7 180 91Q180.8 99.4 177.2 102H174.8Q171.2 99.4 172 91Q168.8 83.7 176 78z"/>
+<path fill="var(--sc-leaf)" d="M176 78Q183.2 83.7 180 91Q180.8 99.4 177.2 102H176.2Q176.5 92.3 176 78z"/>
+<path fill="var(--sc-trunk)" d="M295.2 101h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M296 74Q303.2 80.6 300 89Q300.8 99 297.2 102H294.8Q291.2 99 292 89Q288.8 80.6 296 74z"/>
+<path fill="var(--sc-leaf)" d="M296 74Q303.2 80.6 300 89Q300.8 99 297.2 102H296.2Q296.5 90.5 296 74z"/>
+<path fill="var(--sc-trunk)" d="M313.2 101h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M314 68Q321.2 75.9 318 86Q318.8 98.4 315.2 102H312.8Q309.2 98.4 310 86Q306.8 75.9 314 68z"/>
+<path fill="var(--sc-leaf)" d="M314 68Q321.2 75.9 318 86Q318.8 98.4 315.2 102H314.2Q314.5 87.8 314 68z"/>
+<path fill="var(--sc-trunk)" d="M331.2 101h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M332 76Q339.2 82.2 336 90Q336.8 99.2 333.2 102H330.8Q327.2 99.2 328 90Q324.8 82.2 332 76z"/>
+<path fill="var(--sc-leaf)" d="M332 76Q339.2 82.2 336 90Q336.8 99.2 333.2 102H332.2Q332.5 91.4 332 76z"/>
+<path fill="var(--sc-roof)" d="M100 95h4v11h-4z"/>
+<path fill="var(--sc-pale)" d="M99.4 95h5.2v1.3h-5.2z"/>
+<path fill="var(--sc-pale)" d="M28 118h54v22h-54zM82 140V118L97 102L112 118V140z"/>
+<path fill="var(--sc-pale)" fill-opacity=".16" d="M82 140V118L97 102L112 118V140z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M28 118h54v22h-54z"/>
+<path fill="var(--sc-ink)" fill-opacity=".22" d="M28 121.2h51v2h-51z"/>
+<path fill="var(--sc-trunk)" d="M28 138.6h84v1.4h-84z"/>
+<path fill="var(--sc-pale)" d="M28 121.2h1.4v17.4h-1.4zM81.3 121.2h1.4v17.4h-1.4zM110.6 118.6h1.4v20h-1.4zM79 121.2L97 102L115 121.2v1.7L97 103.7L79 122.9z"/>
+<path fill="var(--sc-trunk)" d="M25 121.2H79L97 102v-1.2H43zM97 100.8L116 121.1v1.2L97 102z"/>
+<path fill="var(--sc-leaf-2)" fill-opacity=".35" d="M28 140h84v-2H28z"/>
+<path fill="var(--sc-pale)" d="M38 120h8v9h-8z"/>
+<path fill="var(--sc-glow)" d="M39 121h2.6v7h-2.6zM42.4 121h2.6v7h-2.6z"/>
+<path fill="var(--sc-pale)" d="M58 120h8v9h-8z"/>
+<path fill="var(--sc-glow)" d="M59 121h2.6v7h-2.6zM62.4 121h2.6v7h-2.6z"/>
+<path fill="var(--sc-pale)" d="M47 125h7v13h-7z"/>
+<path fill="var(--sc-roof)" d="M48 126h5v12h-5z"/>
+<path fill="var(--sc-pale)" d="M90 122h8v8h-8z"/>
+<path fill="var(--sc-glow)" d="M91 123h2.6v6h-2.6zM94.4 123h2.6v6h-2.6z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M26 138H86V142H26z"/>
+<path fill="var(--sc-ink)" fill-opacity=".14" d="M120 141.8h94v1.2h-94z"/>
+<path fill="var(--sc-trunk)" d="M120 132h1.4v14h-1.4zM124.4 132h1.4v14h-1.4zM128.8 132h1.4v14h-1.4zM133.2 132h1.4v14h-1.4zM137.6 132h1.4v14h-1.4zM142 132h1.4v14h-1.4zM146.4 132h1.4v14h-1.4zM150.8 132h1.4v14h-1.4zM155.2 132h1.4v14h-1.4zM159.6 132h1.4v14h-1.4zM164 132h1.4v14h-1.4zM168.4 132h1.4v14h-1.4zM172.8 132h1.4v14h-1.4zM177.2 132h1.4v14h-1.4zM181.6 132h1.4v14h-1.4zM186 132h1.4v14h-1.4zM190.4 132h1.4v14h-1.4zM194.8 132h1.4v14h-1.4zM199.2 132h1.4v14h-1.4zM203.6 132h1.4v14h-1.4zM208 132h1.4v14h-1.4zM212.4 132h1.4v14h-1.4z"/>
+<path fill="var(--sc-trunk)" d="M120 135.1h94v1.8h-94z"/>
+<path fill="var(--sc-trunk)" d="M120 140.4h94v1.8h-94z"/>
+<path fill="var(--sc-pale)" fill-opacity=".35" d="M120 135.1h94v.6h-94zM120 140.4h94v.6h-94z"/>
+<path fill="var(--sc-leaf-2)" d="M235.4 168L236.8 124h1.2L236.6 168z"/>
+<path fill="var(--sc-leaf)" d="M236 150.4C242.3 140.7 245.1 150.4 246.5 151.3C241.6 155.7 238.1 154.8 236 150.4z"/>
+<path fill="var(--sc-leaf-2)" d="M236 154.8C229.7 145.1 226.9 154.8 225.5 155.7C230.4 160.1 233.9 159.2 236 154.8z"/>
+<circle fill="var(--sc-glow)" cx="242.6" cy="124" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="241.6" cy="127" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="239" cy="128.9" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="235.8" cy="128.9" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="233.2" cy="127" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="232.2" cy="124" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="233.2" cy="121" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="235.8" cy="119.1" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="239" cy="119.1" r="2.4"/>
+<circle fill="var(--sc-glow)" cx="241.6" cy="121" r="2.4"/>
+<circle fill="var(--sc-trunk)" cx="237.4" cy="124" r="3.6"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="236.6" cy="124" r="2.4"/>
+<path fill="var(--sc-leaf-2)" d="M251.4 172L252.8 120h1.2L252.6 172z"/>
+<path fill="var(--sc-leaf)" d="M252 151.2C258.8 139.8 261.8 151.2 263.3 152.2C258 157.4 254.3 156.4 252 151.2z"/>
+<path fill="var(--sc-leaf-2)" d="M252 156.4C245.3 145 242.3 156.4 240.8 157.4C246 162.6 249.8 161.6 252 156.4z"/>
+<circle fill="var(--sc-glow)" cx="259" cy="120" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="257.9" cy="123.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="255.1" cy="125.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="251.7" cy="125.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="248.9" cy="123.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="247.9" cy="120" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="248.9" cy="116.7" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="251.7" cy="114.7" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="255.1" cy="114.7" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="257.9" cy="116.7" r="2.6"/>
+<circle fill="var(--sc-trunk)" cx="253.4" cy="120" r="3.9"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="252.5" cy="120" r="2.6"/>
+<path fill="var(--sc-leaf-2)" d="M267.4 168L268.8 128h1.2L268.6 168z"/>
+<path fill="var(--sc-leaf)" d="M268 152C273.9 143.2 276.5 152 277.8 152.8C273.2 156.8 270 156 268 152z"/>
+<path fill="var(--sc-leaf-2)" d="M268 156C262.2 147.2 259.6 156 258.3 156.8C262.8 160.8 266.1 160 268 156z"/>
+<circle fill="var(--sc-glow)" cx="274.2" cy="128" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="273.3" cy="130.8" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="270.9" cy="132.6" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="267.9" cy="132.6" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="265.5" cy="130.8" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="264.6" cy="128" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="265.5" cy="125.2" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="267.9" cy="123.4" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="270.9" cy="123.4" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="273.3" cy="125.2" r="2.2"/>
+<circle fill="var(--sc-trunk)" cx="269.4" cy="128" r="3.4"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="268.6" cy="128" r="2.2"/>
+<path fill="var(--sc-leaf-2)" d="M283.4 174L284.8 124h1.2L284.6 174z"/>
+<path fill="var(--sc-leaf)" d="M284 154C290.8 143 293.8 154 295.3 155C290 160 286.3 159 284 154z"/>
+<path fill="var(--sc-leaf-2)" d="M284 159C277.3 148 274.3 159 272.8 160C278 165 281.8 164 284 159z"/>
+<circle fill="var(--sc-glow)" cx="291" cy="124" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="289.9" cy="127.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="287.1" cy="129.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="283.7" cy="129.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="280.9" cy="127.3" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="279.8" cy="124" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="280.9" cy="120.7" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="283.7" cy="118.7" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="287.1" cy="118.7" r="2.6"/>
+<circle fill="var(--sc-glow)" cx="289.9" cy="120.7" r="2.6"/>
+<circle fill="var(--sc-trunk)" cx="285.4" cy="124" r="3.9"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="284.5" cy="124" r="2.6"/>
+<path fill="var(--sc-leaf-2)" d="M299.4 170L300.8 128h1.2L300.6 170z"/>
+<path fill="var(--sc-leaf)" d="M300 153.2C305.9 144 308.5 153.2 309.8 154C305.2 158.2 302 157.4 300 153.2z"/>
+<path fill="var(--sc-leaf-2)" d="M300 157.4C294.2 148.2 291.6 157.4 290.3 158.2C294.8 162.4 298.1 161.6 300 157.4z"/>
+<circle fill="var(--sc-glow)" cx="306.2" cy="128" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="305.3" cy="130.8" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="302.9" cy="132.6" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="299.9" cy="132.6" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="297.5" cy="130.8" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="296.6" cy="128" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="297.5" cy="125.2" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="299.9" cy="123.4" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="302.9" cy="123.4" r="2.2"/>
+<circle fill="var(--sc-glow)" cx="305.3" cy="125.2" r="2.2"/>
+<circle fill="var(--sc-trunk)" cx="301.4" cy="128" r="3.4"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="300.6" cy="128" r="2.2"/>
+<path fill="var(--sc-leaf-2)" d="M219.4 176L220.8 140h1.2L220.6 176z"/>
+<path fill="var(--sc-leaf)" d="M220 161.6C225.4 153.7 227.8 161.6 229 162.3C224.8 165.9 221.8 165.2 220 161.6z"/>
+<path fill="var(--sc-leaf-2)" d="M220 165.2C214.6 157.3 212.2 165.2 211 165.9C215.2 169.5 218.2 168.8 220 165.2z"/>
+<circle fill="var(--sc-glow)" cx="225.8" cy="140" r="2"/>
+<circle fill="var(--sc-glow)" cx="225" cy="142.6" r="2"/>
+<circle fill="var(--sc-glow)" cx="222.8" cy="144.2" r="2"/>
+<circle fill="var(--sc-glow)" cx="220" cy="144.2" r="2"/>
+<circle fill="var(--sc-glow)" cx="217.8" cy="142.6" r="2"/>
+<circle fill="var(--sc-glow)" cx="217" cy="140" r="2"/>
+<circle fill="var(--sc-glow)" cx="217.8" cy="137.4" r="2"/>
+<circle fill="var(--sc-glow)" cx="220" cy="135.8" r="2"/>
+<circle fill="var(--sc-glow)" cx="222.8" cy="135.8" r="2"/>
+<circle fill="var(--sc-glow)" cx="225" cy="137.4" r="2"/>
+<circle fill="var(--sc-trunk)" cx="221.4" cy="140" r="3.1"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="220.7" cy="140" r="2"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M-2 188C80 182 160 184 240 188C300 191 350 190 392 186V192C350 196 300 196 240 193C160 189 80 188 -2 194z"/>
+<path fill="var(--sc-leaf)" d="M40 164l-1.8 -5.5l2.9 3.5l1 -6.2l1.7 5.9l2.4 -4l-.7 6.2zM100 176l-1.6 -5l2.6 3.2l.9 -5.6l1.5 5.4l2.2 -3.6l-.6 5.6zM170 172l-1.8 -5.5l2.9 3.5l1 -6.2l1.7 5.9l2.4 -4l-.7 6.2zM60 190l-1.6 -5l2.6 3.2l.9 -5.6l1.5 5.4l2.2 -3.6l-.6 5.6zM150 194l-1.8 -5.5l2.9 3.5l1 -6.2l1.7 5.9l2.4 -4l-.7 6.2zM340 192l-1.6 -5l2.6 3.2l.9 -5.6l1.5 5.4l2.2 -3.6l-.6 5.6z"/>
+</svg>

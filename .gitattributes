@@ -1,0 +1,15 @@
+# Every text file is LF in git and on disk, on every checkout and OS, so
+# hashes of working-tree files do not depend on how a checkout happened.
+* text=auto eol=lf
+
+# Binaries.
+*.png binary
+*.ico binary
+*.jar binary
+*.woff2 binary
+*.wasm binary
+*.zip binary
+*.data binary
+
+# Served and hashed exactly as they are.
+app/public/voikko/** -text

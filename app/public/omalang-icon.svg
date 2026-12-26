@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" role="img" aria-label="Omalang">
+  <!-- Omalang mark, option A "Bubble": a speech bubble that is also an O, with a block cursor. 16 by 16 cells. -->
+  <path fill="var(--oml-a, #5a962c)" d="M6 2h20v2H6zM4 4h24v2H4zM2 6h4v14H2zM26 6h4v14h-4zM4 20h24v2H4zM6 22h20v2H6zM6 24h6v2H6zM6 26h4v2H6zM6 28h2v2H6z"/>
+  <path fill="var(--oml-b, #be7a10)" d="M12 8h8v10h-8z"/>
+</svg>

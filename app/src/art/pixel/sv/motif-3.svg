@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <path fill="var(--sc-pale)" d="M8 2h1v9H8zM9 4h1v7H9zM10 6h1v5h-1zM11 8h1v3h-1zM6 5h1v6H6zM5 7h1v4H5zM4 9h1v2H4z"/>
+  <path fill="var(--sc-ink)" d="M7 1h1v11H7zM3 12h10v1H3zM4 13h8v1H4z"/>
+  <path fill="var(--sc-water-line)" d="M1 14h3v1H1zM12 14h3v1h-3zM5 15h6v1H5z"/>
+</svg>

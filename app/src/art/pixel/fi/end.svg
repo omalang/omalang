@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Finnish, session end: the sauna by the shore, a lantern on the pier, the boat moored. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M49 4h4v1h-4zM48 5h6v2h-6zM48 8h6v1h-6z"/>
+  <path fill="var(--sc-far)" d="M0 12h64v2H0z"/>
+  <path fill="var(--sc-mid)" d="M0 13h64v1H0zM3 12h1v1H3zM8 11h1v2H8zM13 12h1v1h-1zM28 12h1v1h-1zM33 11h1v2h-1zM38 12h1v1h-1zM43 11h1v2h-1zM58 12h1v1h-1zM62 11h1v2h-1z"/>
+  <path fill="var(--sc-ground)" d="M0 14h64v18H0z"/>
+  <path fill="var(--sc-water)" d="M24 14h40v10H30v-2h-3v-3h-3z"/>
+  <path fill="var(--sc-water-line)" d="M24 14h40v1H24z"/>
+  <path fill="var(--sc-sky-2)" d="M16 6h1v1h-1zM17 4h1v1h-1zM16 2h2v1h-2z"/>
+  <path fill="var(--sc-warm)" d="M5 15h14v8H5z"/>
+  <path fill="var(--sc-roof)" d="M3 14h18v1H3zM5 13h14v1H5zM7 12h10v1H7zM9 11h6v1H9zM15 8h2v3h-2z"/>
+  <path fill="var(--sc-pale)" d="M5 15h1v8H5zM18 15h1v8h-1zM39 22h9v1h-9zM40 23h7v1h-7zM46 17h5v1h-5zM54 20h4v1h-4zM40 19h3v1h-3zM56 23h1v8h-1z"/>
+  <path fill="var(--sc-glow)" d="M8 17h3v3H8zM34 16h3v2h-3z"/>
+  <path fill="var(--sc-ink)" d="M13 18h3v5h-3zM35 18h1v4h-1zM41 24h5v1h-5zM56 25h1v1h-1zM56 28h1v1h-1z"/>
+  <path fill="var(--sc-trunk)" d="M19 22h17v1H19zM24 23h1v3h-1zM33 23h1v3h-1z"/>
+  <path fill="var(--sc-leaf)" d="M53 17h7v2h-7zM52 19h9v4h-9z"/>
+  <path fill="var(--sc-leaf-2)" d="M57 19h4v4h-4z"/>
+  <path fill="var(--sc-ground-2)" d="M13 23h3v2h-3zM14 25h3v2h-3zM16 27h4v2h-4zM19 29h5v3h-5z"/>
+</svg>

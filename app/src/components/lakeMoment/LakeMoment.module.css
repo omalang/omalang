@@ -1,0 +1,606 @@
+/*
+ * The lake moment (round-4 "Phone Lake Moment", frames 3f–3k). A threshold
+ * stage on --lk-canvas with no tab bar; only the --lk-* role tokens, which
+ * exist under the next-build flag alone (app/lakeland.css). The picture, the
+ * mark and the cards use sizes in rem where text
+ * grows with the text size. The main button's look is data-look-action's.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../../app/chunk-fence.css?LakeMoment");
+
+.stage {
+  flex: 1 0 auto;
+  min-height: calc(100dvh - var(--app-banner-height, 0px));
+  background: var(--lk-canvas);
+  color: var(--lk-ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 440px);
+  min-height: calc(100dvh - var(--app-banner-height, 0px));
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ── The picture and the checkpoint's mark ───────────────────────────── */
+
+/* The course language's drawing, cut to a band. It keeps its width and moves
+   up, as a share of the width: 38 of 308 px in the square looks' frame, 30 of
+   360 px over Storybook's full width. The width is set, since the slot has the
+   drawing's own shape otherwise; below 360 px the band is lower with it. */
+.picture > .band {
+  width: calc(100% - 48px);
+  height: min(118px, 32.8vw);
+  margin: 12px 24px 0;
+}
+
+.band > svg {
+  margin-top: -12.3%;
+}
+
+:global(html[data-look-family="storybook"]) .picture > .band {
+  width: 100%;
+  height: min(150px, 41.6vw);
+  margin: 0;
+}
+
+:global(html[data-look-family="storybook"]) .band > svg {
+  margin-top: -8.3%;
+}
+
+@media (min-width: 480px) {
+  .picture > .band,
+  :global(html[data-look-family="storybook"]) .picture > .band {
+    width: calc(100% - 48px);
+    height: 150px;
+    margin: 12px 24px 0;
+  }
+
+  :global(html[data-look-family="storybook"]) .picture > .band {
+    border-radius: 20px;
+  }
+}
+
+/* The checkpoint's own mark from the Trail, on the picture's lower left
+   corner: the lake's blue with the green check. */
+:global(html[data-next-build]) .picture > .mark.mark[data-activity-state] {
+  --lk-ui-tile-fill: var(--lk-ui-lake-fill);
+  --lk-ui-on-tile: var(--lk-ui-on-lake-fill);
+  --lk-ui-tile-border: var(--lk-ui-lake-fill);
+  --lk-ui-tile-edge: var(--lk-ui-lake-edge);
+  --lk-ui-badge-ring: var(--lk-canvas);
+  --lk-ui-badge-size: 22px;
+  --lk-ui-badge-right: -7px;
+  --lk-ui-badge-bottom: -7px;
+
+  display: flex;
+  margin: -28px 0 0 24px;
+  box-shadow: var(--c-edge-x, 0px) var(--c-edge-y, 4px) 0 var(--lk-ui-tile-edge);
+}
+
+:global(html[data-next-build][data-look-family="retro"]) .picture > .mark.mark[data-activity-state] {
+  margin-left: 36px;
+}
+
+.mark > svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* No picture (none for this language, or scenery is off): the mark stands alone. */
+:global(html[data-next-build][data-look-family]) .picture > .band[data-scene-empty] ~ .mark.mark[data-activity-state],
+:global(html[data-next-build][data-look-family][data-scenery="off"]) .picture > .mark.mark[data-activity-state] {
+  margin: 16px 0 0 24px;
+}
+
+.content {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: start;
+  padding: 10px 24px 0;
+}
+
+.contentCompact {
+  padding-top: 14px;
+}
+
+.eyebrow {
+  margin: 0;
+  font: 700 0.8125rem/1.125rem var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.heading,
+.headingCompact {
+  margin: 0;
+  font: 800 2rem/2.375rem var(--font-manrope), sans-serif;
+  letter-spacing: var(--c-tracking-title, -0.03em);
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+/* The greeting in the course language: one line. */
+.greeting {
+  white-space: nowrap;
+}
+
+:global(html[data-look-family="storybook"]) .greeting {
+  font: 600 2.1875rem/2.625rem var(--font-target);
+  letter-spacing: -0.02em;
+}
+
+.headingEnglish {
+  font: 700 0.9375rem/1.375rem var(--font-manrope), sans-serif;
+  letter-spacing: 0;
+  color: var(--lk-ink-2);
+}
+
+:global(html[data-look-family="storybook"]) .headingEnglish {
+  font-size: 1.0625rem;
+}
+
+.headingCompact {
+  font-size: 1.625rem;
+  line-height: 2.125rem;
+  text-wrap: pretty;
+}
+
+.summary {
+  margin: 4px 0 0;
+  font: 500 15px/22px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-wrap: pretty;
+}
+
+/* A count holds the width of its final value while it counts up. */
+.count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.countGhost,
+.countValue {
+  grid-area: 1 / 1;
+}
+
+.countGhost {
+  visibility: hidden;
+}
+
+.countValue {
+  text-align: left;
+}
+
+/* ── The cards ───────────────────────────────────────────────────────── */
+
+.card {
+  --card-x: 14px;
+
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: 16px;
+  border: 2px solid var(--t-border);
+  padding: 12px var(--card-x);
+  background: var(--t-surface);
+  color: var(--lk-ink);
+}
+
+:global(html[data-look-family="storybook"]) .card {
+  --card-x: 18px;
+
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 3px 0 var(--c-card-edge);
+}
+
+.card.next {
+  margin-top: 12px;
+}
+
+/* The numbers, side by side, each over its words. */
+.numbers {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.number {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.number + .number {
+  border-left: var(--c-border, 1px) solid var(--t-border);
+  padding-left: 14px;
+}
+
+.number:not(:last-child) {
+  padding-right: 10px;
+}
+
+.number > .count {
+  display: grid;
+  justify-content: start;
+  font: 800 1.625rem/1.875rem var(--font-manrope), sans-serif;
+  color: var(--t-accent);
+}
+
+.small {
+  margin: 0;
+  font: 500 0.8125rem/1.125rem var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-wrap: pretty;
+}
+
+.number > .small {
+  display: block;
+}
+
+.line {
+  margin: 0;
+  font: 500 0.9375rem/1.375rem var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.line + .numbers {
+  margin-top: 8px;
+}
+
+.legend {
+  margin: 0 0 2px;
+  font: 700 0.8125rem/1.125rem var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+/* The card's lower row, under a line from edge to edge: one place to press. */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% + 2 * var(--card-x));
+  min-height: 44px;
+  margin: 12px calc(-1 * var(--card-x)) -12px;
+  border: 0;
+  border-top: var(--c-border, 1px) solid var(--t-border);
+  padding: 8px var(--card-x);
+  background: none;
+  color: var(--lk-ink);
+  font: 700 0.9375rem/1.25rem var(--font-manrope), sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.row[aria-expanded="true"],
+.recapWords[open] > .row {
+  margin-bottom: 0;
+}
+
+.row > .chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  color: var(--lk-ink-2);
+}
+
+.row[aria-expanded="true"] > .chevron,
+.recapWords[open] > .row > .chevron {
+  transform: rotate(90deg);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* An emblem beside what it stands for: what opened, and what comes next. */
+.about {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+
+.emblem {
+  display: block;
+  line-height: 0;
+}
+
+.aboutText {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.openedName {
+  margin: 0;
+  font: 800 1.0625rem/1.375rem var(--font-manrope), sans-serif;
+}
+
+.openedTitle {
+  margin: 16px 0 -8px;
+  font: 700 0.8125rem/1.125rem var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.nextLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+
+.nextName {
+  margin: 0;
+  font: 700 0.9375rem/1.25rem var(--font-manrope), sans-serif;
+}
+
+.aboutText > .meter {
+  margin-top: 6px;
+}
+
+/* ── See all words ───────────────────────────────────────────────────── */
+
+.groupTitle {
+  margin: 8px 0 0;
+  font: 600 13px/18px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+}
+
+.wordList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wordRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 34px;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+/* A word is never shrunk or broken; its meaning wraps instead. */
+.word {
+  flex: none;
+  max-width: 100%;
+  font: 650 17px/22px var(--font-manrope), sans-serif;
+  letter-spacing: -0.012em;
+}
+
+/* A dotted leader, at least 24px, between a word and its meaning. */
+.leader {
+  flex: 1 1 24px;
+  min-width: 24px;
+  height: 1px;
+  border-bottom: 1.5px dotted var(--lk-line-control);
+  opacity: 0.7;
+  transform: translateY(-5px);
+}
+
+.meaning {
+  flex: 0 1 auto;
+  min-width: 0;
+  font: 500 15px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-align: right;
+}
+
+/* In a card a pair that doesn't fit on one line stands one under the other, so
+   a long word never takes its meaning's room. The dotted line hangs off the
+   meaning, to its left and behind the word: on a line of its own it is clipped. */
+.card .wordRow {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0;
+  padding: 5px 0;
+  overflow: hidden;
+}
+
+.card .word {
+  position: relative;
+  z-index: 1;
+  margin-inline-end: 44px;
+  background: var(--t-surface);
+  /* The gap before the dotted line, without taking width from the word. */
+  box-shadow: 10px 0 0 var(--t-surface);
+  overflow-wrap: anywhere;
+}
+
+.card .leader {
+  display: none;
+}
+
+.card .meaning {
+  position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.card .meaning::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: calc(100% + 10px);
+  width: 100vw;
+  border-bottom: 1.5px dotted var(--lk-line-control);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* A meaning still being read (the list reads its chunks once it is opened):
+   a still, quiet bar inside the meaning's own 20px line, so the row keeps its
+   height and nothing below it moves when the words arrive. */
+.pending {
+  display: inline-block;
+  width: 56px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--lk-hairline);
+  vertical-align: middle;
+}
+
+/* ── What opened ─────────────────────────────────────────────────────── */
+
+.sectionTitle {
+  margin: 12px 0 8px;
+  font: 650 13px/18px var(--font-manrope), sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--lk-ink);
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  font: 650 16px/22px var(--font-manrope), sans-serif;
+}
+
+.cardText {
+  margin: 2px 0 0;
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-ink-2);
+  text-wrap: pretty;
+}
+
+/* A link among text. The 44px target comes from the padding around a 20px line. */
+.cardAction {
+  display: inline-block;
+  margin: 0 0 0 -8px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  font: 650 15px/20px var(--font-manrope), sans-serif;
+  color: var(--lk-lake-ink);
+  text-decoration: none;
+}
+
+/* A row that starts with a title and ends with an action (CourseCheckpoint):
+   each lines up with its own edge of the column. */
+.reviewTitle {
+  text-align: left;
+}
+
+.reviewAction {
+  margin: 0 -8px 0 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.chevron {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Continue ────────────────────────────────────────────────────────── */
+
+/* Pinned 30px above the bottom under a canvas fade, so it is always in view
+   and the cards scroll beneath it. */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  flex: none;
+  margin-top: auto;
+  padding: 26px 24px calc(30px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, transparent, var(--lk-canvas) 26px);
+  pointer-events: none;
+}
+
+.primary {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 0;
+  padding: 8px 16px;
+  font-family: var(--font-manrope), sans-serif;
+  line-height: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.row:focus-visible,
+.cardAction:focus-visible,
+.primary:focus-visible {
+  outline: 2px solid var(--lk-focus);
+  outline-offset: 2px;
+}
+
+/* Inside its card: the row reaches the frame. */
+.row:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ── Arrival (tokens-v4 §7.4) ───────────────────────────────────────────
+   The unlock cards arrive together with the scene, eased out, 200 ms each,
+   from 150 ms and 40 ms apart; past the sixth they arrive with it, so a
+   batch is in place by 550 ms. Reduced motion
+   shows them at once. */
+
+.animate .opened {
+  animation: lk-moment-card var(--lk-dur-unlock) var(--lk-ease-carry) backwards;
+  animation-delay: calc(var(--lk-delay-unlock) + min(var(--i, 0), 5) * var(--lk-stagger-unlock));
+}
+
+@keyframes lk-moment-card {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate .opened {
+    animation: none;
+  }
+}
+
+.recapWords > summary { list-style: none; cursor: pointer; }
+.recapWords > summary::-webkit-details-marker { display: none; }
+
+/* At high zoom, stack the emblem and the two sides of each word pair. */
+@media (max-width: 280px) {
+  .column { min-width: 0; overflow-wrap: anywhere; }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .numbers { grid-auto-flow: row; row-gap: 8px; }
+  .number + .number { border-left: 0; padding-left: 0; }
+  .nowrap { white-space: normal; }
+  .wordRow { flex-direction: column; gap: 2px; }
+  .leader { display: none; }
+  .meaning { text-align: left; }
+}

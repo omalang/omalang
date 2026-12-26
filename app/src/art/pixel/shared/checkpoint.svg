@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Checkpoint marker, pixel manner: a signpost with two boards. It is the same for every language; water is not needed. -->
+  <path fill="var(--sc-trunk)" d="M15 4h2v24h-2z"/>
+  <path fill="var(--sc-water-line)" d="M17 6h9v1h1v1h1v2h-1v1h-1v1h-9z"/>
+  <path fill="var(--sc-glow)" d="M15 14H6v-1H5v-1H4v-2h1V9h1V8h9z"/>
+  <path fill="var(--sc-ink)" d="M19 8h5v1h-5zM19 10h3v1h-3zM7 10h5v1H7zM8 12h3v1H8z"/>
+  <path fill="var(--sc-ground)" d="M8 28h16v2H8zM11 27h10v1H11z"/>
+  <path fill="var(--sc-leaf)" d="M9 26h2v2H9zM21 25h2v3h-2zM23 27h1v1h-1z"/>
+</svg>

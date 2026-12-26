@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- Ukrainian motif 2, Storybook manner: a sunflower. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="16" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="16" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="16" r="3.6"/>
+<path fill="var(--sc-far)" d="M.9 37C19.6 34 41.3 39 63.1 37A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 .9 37z"/>
+<path fill="var(--sc-glow)" fill-opacity=".35" d="M2.1 42H61.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.1 42z"/>
+<path fill="var(--sc-ground)" fill-opacity=".6" d="M2.1 42H61.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.1 42z"/>
+<path fill="var(--sc-ground)" d="M4.9 48C21.1 49.5 40.1 46.5 59.1 48A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 4.9 48z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".2" d="M9.5 54C23 53 38.8 55 54.5 54A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 9.5 54z"/>
+<ellipse fill="var(--sc-ink)" fill-opacity=".1" cx="30" cy="58" rx="10" ry="1.6"/>
+<path fill="var(--sc-leaf-2)" d="M29.4 58L30.8 28h1.2L30.6 58z"/>
+<path fill="var(--sc-leaf)" d="M30 46C38.1 39.4 41.7 46 43.5 46.6C37.2 49.6 32.7 49 30 46z"/>
+<path fill="var(--sc-leaf-2)" d="M30 49C21.9 42.4 18.3 49 16.5 49.6C22.8 52.6 27.3 52 30 49z"/>
+<circle fill="var(--sc-glow)" cx="38.1" cy="28" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="36.8" cy="31.9" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="33.5" cy="34.3" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="29.3" cy="34.3" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="26" cy="31.9" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="24.7" cy="28" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="26" cy="24.1" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="29.3" cy="21.7" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="33.5" cy="21.7" r="3.1"/>
+<circle fill="var(--sc-glow)" cx="36.8" cy="24.1" r="3.1"/>
+<circle fill="var(--sc-trunk)" cx="31.4" cy="28" r="4.7"/>
+<circle fill="var(--sc-ink)" fill-opacity=".25" cx="30.3" cy="28" r="3.1"/>
+<path fill="var(--sc-leaf)" d="M44 57l-1.1 -3.5l1.8 2.2l.6 -3.9l1 3.8l1.5 -2.5l-.4 3.9zM18 57l-1.1 -3.5l1.8 2.2l.6 -3.9l1 3.8l1.5 -2.5l-.4 3.9z"/>
+</svg>

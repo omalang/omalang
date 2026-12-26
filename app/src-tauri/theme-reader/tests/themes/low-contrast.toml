@@ -1,0 +1,7 @@
+# Synthetic: a complete passing palette except foreground equals background (RESEARCH 7.5).
+background = "#ffffff"
+foreground = "#ffffff"
+accent = "#1a5fb4"
+muted = "#666666"
+selection = "#c0d8f0"
+selection_foreground = "#222222"

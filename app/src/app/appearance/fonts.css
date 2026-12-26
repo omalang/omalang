@@ -1,0 +1,302 @@
+/*
+ * Fonts: three families, served from the app's own origin, and a narrow
+ * version of the mono.
+ *
+ * The files are in app/public/fonts/, unmodified from each family's upstream
+ * repository, except the narrow mono, which is made from it (PINS.json there records the source, commit and sha256 of every
+ * file; the licence texts sit beside them). No font service is contacted, at
+ * build time or at run time. The relative url() below makes the build copy
+ * each file into its hashed static assets, so the fonts are cached like the
+ * app's other assets and are part of the offline shell.
+ *
+ * The primary faces declare no unicode-range. The mixed Search input uses
+ * Cyrillic-only aliases of the same bundled files.
+ *
+ * Layers:
+ *   1. @font-face: one per file, plus two metric-matched fallbacks.
+ *   2. Face stacks: --font-face-sans, -serif, -mono.
+ *   3. Text roles, set by the look family and the learner's font choices:
+ *        --font-ui       interface, headings
+ *        --font-target   text in the course language
+ *        --font-meaning  meanings (the learner's own language)
+ *      with a size factor per role, so a face that runs wide or narrow fills
+ *      the same space (the factors are the design canvas's).
+ */
+
+/* ── 1. Faces ──────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../../public/fonts/manrope/Manrope-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../public/fonts/manrope/Manrope-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../../public/fonts/manrope/Manrope-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../../public/fonts/manrope/Manrope-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../../../public/fonts/manrope/Manrope-ExtraBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../../public/fonts/source-serif-4/SourceSerif4-Regular.ttf.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../../public/fonts/source-serif-4/SourceSerif4-Semibold.ttf.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../../public/fonts/source-serif-4/SourceSerif4-Bold.ttf.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono/JetBrainsMono-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono/JetBrainsMono-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono/JetBrainsMono-ExtraBold.woff2") format("woff2");
+}
+
+/* Retro uses the narrower JetBrains Mono described in PINS.json. */
+@font-face {
+  font-family: "JetBrains Mono Narrow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono-narrow/JetBrainsMonoOmalang83-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono Narrow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono-narrow/JetBrainsMonoOmalang83-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono Narrow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono-narrow/JetBrainsMonoOmalang83-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono Narrow";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono-narrow/JetBrainsMonoOmalang83-ExtraBold.woff2") format("woff2");
+}
+
+/* A native mixed-query field cannot put a language tag on each run. Restrict
+   the covering face to Cyrillic, the stress mark and the Ukrainian apostrophe. */
+@font-face {
+  font-family: "Search Ukrainian Serif";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../../../public/fonts/source-serif-4/SourceSerif4-Regular.ttf.woff2") format("woff2");
+  unicode-range: U+02BC, U+0301, U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Search Ukrainian Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../../public/fonts/source-serif-4/SourceSerif4-Semibold.ttf.woff2") format("woff2");
+  unicode-range: U+02BC, U+0301, U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Search Ukrainian Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono/JetBrainsMono-Medium.woff2") format("woff2");
+  unicode-range: U+02BC, U+0301, U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Search Ukrainian Mono";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("../../../public/fonts/jetbrains-mono/JetBrainsMono-Bold.woff2") format("woff2");
+  unicode-range: U+02BC, U+0301, U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+:root[data-font-uk-text="serif"] #search-input[data-mixed-uk-query] {
+  font-family: "Search Ukrainian Serif", var(--lk-browse-font, var(--font-manrope), sans-serif);
+}
+
+:root[data-font-uk-text="mono"] #search-input[data-mixed-uk-query] {
+  font-family: "Search Ukrainian Mono", var(--lk-browse-font, var(--font-manrope), sans-serif);
+}
+
+/* Fallbacks sized to the real faces, so the swap moves no line. The metrics
+   are the ones the previous loader computed for these two families. */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  size-adjust: 103.19%;
+  ascent-override: 103.31%;
+  descent-override: 29.07%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local("Times New Roman");
+  size-adjust: 117.91%;
+  ascent-override: 87.87%;
+  descent-override: 28.41%;
+  line-gap-override: 0%;
+}
+
+/* ── 2. Face stacks ────────────────────────────────────────────────────── */
+
+:root {
+  --font-face-sans: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --font-face-serif: "Source Serif 4", "Source Serif 4 Fallback", Georgia, "Times New Roman", serif;
+  --font-face-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* 3. Text roles: the Storybook defaults, also the fallback with no attributes. */
+  --font-ui: var(--font-face-sans);
+  --font-target: var(--font-face-serif);
+  --font-target-k: 1;
+  --font-target-weight: 600;
+  --font-target-tracking: -0.02em;
+  --font-meaning: var(--font-face-sans);
+  --font-meaning-k: 1;
+
+  /* The names the existing styles read. --font-manrope is the interface face
+     (it becomes the mono face in the Retro family); the Reader's prose is text
+     in the course language. */
+  --font-manrope: var(--font-ui);
+  --font-reader-text: var(--font-target);
+}
+
+/* ── 3. Text roles by look family and font choice ──────────────────────── */
+
+/* Storybook: the interface is the sans. */
+:root[data-look-family="storybook"][data-font-target="serif"] {
+  --font-target: var(--font-face-serif);
+  --font-target-k: 1;
+  --font-target-weight: 600;
+  --font-target-tracking: -0.02em;
+}
+:root[data-look-family="storybook"][data-font-target="sans"] {
+  --font-target: var(--font-face-sans);
+  --font-target-k: 0.95;
+  --font-target-weight: 800;
+  --font-target-tracking: -0.035em;
+}
+:root[data-look-family="storybook"][data-font-target="mono"] {
+  --font-target: var(--font-face-mono);
+  --font-target-k: 0.82;
+  --font-target-weight: 800;
+  --font-target-tracking: -0.045em;
+}
+:root[data-look-family="storybook"][data-font-meaning="sans"] {
+  --font-meaning: var(--font-face-sans);
+  --font-meaning-k: 1;
+}
+:root[data-look-family="storybook"][data-font-meaning="serif"] {
+  --font-meaning: var(--font-face-serif);
+  --font-meaning-k: 1.04;
+}
+:root[data-look-family="storybook"][data-font-meaning="mono"] {
+  --font-meaning: var(--font-face-mono);
+  --font-meaning-k: 0.86;
+}
+
+/* Retro: the interface is the mono, whatever the text fonts are. Where the
+   text is the mono too, it has Storybook's factors for it. The mono
+   is the narrow one here; a sign it lacks comes from the full one. */
+:root[data-look-family="retro"] {
+  --font-face-mono: "JetBrains Mono Narrow", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-ui: var(--font-face-mono);
+  --font-target-weight: 800;
+  --font-target-tracking: -0.02em;
+}
+:root[data-look-family="retro"][data-font-target="mono"] {
+  --font-target: var(--font-face-mono);
+  --font-target-k: 0.82;
+}
+:root[data-look-family="retro"][data-font-target="sans"] {
+  --font-target: var(--font-face-sans);
+  --font-target-k: 1.12;
+}
+:root[data-look-family="retro"][data-font-target="serif"] {
+  --font-target: var(--font-face-serif);
+  --font-target-k: 1.16;
+}
+:root[data-look-family="retro"][data-font-meaning="mono"] {
+  --font-meaning: var(--font-face-mono);
+  --font-meaning-k: 0.86;
+}
+:root[data-look-family="retro"][data-font-meaning="sans"] {
+  --font-meaning: var(--font-face-sans);
+  --font-meaning-k: 1.12;
+}
+:root[data-look-family="retro"][data-font-meaning="serif"] {
+  --font-meaning: var(--font-face-serif);
+  --font-meaning-k: 1.16;
+}
+
+/* Text in the course language (globals.css .target-text) takes the target
+   face. Size and weight stay the component's own. */
+:root[data-appearance] .target-text {
+  font-family: var(--font-target);
+}

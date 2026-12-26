@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <!-- Badge, Storybook manner: a checkpoint reached. A round medal with the signpost. -->
+  <circle cx="24" cy="24" r="22" fill="var(--sc-water-line)"/>
+  <circle cx="24" cy="24" r="17" fill="var(--sc-water)"/>
+  <path fill="var(--sc-ink)" d="M22.500 11h3v27h-3z"/>
+  <path fill="var(--sc-glow)" d="M25.500 13h9l3.500 4l-3.500 4h-9z"/>
+  <path fill="var(--sc-pale)" d="M22.500 31h-9L10 27l3.500-4h9z"/>
+</svg>

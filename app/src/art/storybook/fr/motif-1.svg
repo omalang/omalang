@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- French motif 1, Storybook manner: two poplars by the river. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="16" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="16" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="16" r="3.6"/>
+<path fill="var(--sc-far)" d="M1.1 38C19.6 35 41.3 40 62.9 38A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 1.1 38z"/>
+<path fill="var(--sc-mid)" d="M8 42L10.3 38.8L12.7 40.8L14.7 39.4L16.8 41.2L19.2 37.7L21.7 40.6L23.5 39.3L25.2 41.2L27.3 37.5L29.4 40L31.5 39.1L33.6 41L35.1 38.8L36.7 41.1L38.4 39.1L40 40.5L42.4 38.1L44.7 40.5L46.3 38.8L47.9 40.3L49.5 38.2L51.1 40.7L52.9 38.2L54.7 40.5L56.7 38.2L58.8 40.1L58.8 42z"/>
+<path fill="var(--sc-water)" d="M2.1 42H61.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.1 42z"/>
+<path fill="var(--sc-water-line)" fill-opacity=".08" d="M6.1 50H57.9A31.5 31.5 0 0 1 46.4 60H17.6A31.5 31.5 0 0 1 6.1 50z"/>
+<path fill="none" stroke="var(--sc-pale)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".75" d="M9 42.7H55"/>
+<path fill="none" stroke="var(--sc-glow)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".85" d="M43 46h6M42.5 49.5h9M42 53h6"/>
+<path fill="var(--sc-ground)" d="M7.7 52C22.3 50.5 39.3 53 56.3 52A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 7.7 52z"/>
+<path fill="var(--sc-trunk)" d="M35.2 52h1.6v4h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M36 16Q45 24.8 41 36Q42 49 37.5 53H34.5Q30 49 31 36Q27 24.8 36 16z"/>
+<path fill="var(--sc-leaf)" d="M36 16Q45 24.8 41 36Q42 49 37.5 53H36.2Q36.6 38 36 16z"/>
+<path fill="var(--sc-trunk)" d="M23.1 54h1.8v4h-1.8z"/>
+<path fill="var(--sc-leaf-2)" d="M24 8Q33.9 19 29.5 33Q30.6 50 25.7 55H22.4Q17.4 50 18.5 33Q14.1 19 24 8z"/>
+<path fill="var(--sc-leaf)" d="M24 8Q33.9 19 29.5 33Q30.6 50 25.7 55H24.2Q24.7 35.5 24 8z"/>
+<path fill="var(--sc-leaf)" d="M44 57l-1.1 -3.5l1.8 2.2l.6 -3.9l1 3.8l1.5 -2.5l-.4 3.9zM18 57l-1.1 -3.5l1.8 2.2l.6 -3.9l1 3.8l1.5 -2.5l-.4 3.9z"/>
+</svg>

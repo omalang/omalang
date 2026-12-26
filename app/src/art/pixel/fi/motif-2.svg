@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <path fill="var(--sc-leaf)" d="M5 1h6v2H5zM3 3h10v4H3zM4 7h8v2H4z"/>
+  <path fill="var(--sc-leaf-2)" d="M9 3h4v4H9zM9 7h3v2H9z"/>
+  <path fill="var(--sc-pale)" d="M7 9h2v7H7z"/>
+  <path fill="var(--sc-ink)" d="M7 10h1v1H7zM8 12h1v1H8zM7 14h1v1H7z"/>
+</svg>

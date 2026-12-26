@@ -1,0 +1,34 @@
+Polku Voikko browser distribution — corresponding-source pointer
+
+The complete corresponding source is served as one ZIP beside these files:
+  URL: /voikko/polku-voikko-source-bundle.zip
+  Bytes: 3460242
+  SHA-256: ca615f32bf2783fd39b217b54fec31c874a6c9ffd0ffaebe7fcbc6ee3381a572
+
+The ZIP root is polku-voikko-source-bundle/. Its four unpacked source inputs,
+including Foma (the build tool that compiles the dictionary), are under src/.
+These are historical hashes of the original input tar.gz archives:
+- libvoikko-4.3.3.tar.gz -> src/libvoikko-4.3.3/
+  D1162965C61DE44F72162FD87EC1394BD4F90F87BC8152D13FE4AE692FDC73FA
+- voikko-fi-2.6.tar.gz -> src/voikko-fi-2.6/
+  5C147C1C92323941E5847B5C46D00B35FF6B62DC3CF348516BC0FBDC87340220
+- corevoikko-rel-libvoikko-4.3.3.tar.gz -> src/corevoikko-rel-libvoikko-4.3.3/
+  BF82CBD0E98F8CE87F1731C5DAFDEDC150B3DE476CFA9C53BD7EDE167FC35F1B
+- foma-v0.10.0.tar.gz -> src/foma-0.10.0/
+  32FFF2BD0A8338716ADFEE71505277D8562DABD48BE9BF15620C38B15C8C404E
+
+The ZIP also keeps build.ps1, fetch.ps1, README.md, licenses/ and both original
+checksum lists verbatim. README.md and the checksum lists describe the old
+tar.gz inputs. See BUILD-FROM-ZIP.txt in the ZIP root for the mapping from each
+original filename and SHA-256 to its folder and for the Windows rebuild steps.
+
+Historical runtime hashes (2026-07-20 build outputs from
+SHA256SUMS-july-2026-07-20.txt, kept here as build outputs):
+- libvoikko.mjs  ABE7A5F46BD49B1F782A8498483CD759FD91CF61FD0C4CE0E52FC7DCDCD71A57
+- libvoikko.wasm EB33B66F155F844033C60A842E026262CD149B4D7257B6B41250A5DCDE5AC086
+- libvoikko.data B2E7BF517090CACCAD81D65337D289E3CE6CE56E1CEE355C5340596056B94360
+
+Current served runtime files:
+- libvoikko.mjs (served LF copy): 853c423315e31d918f7f3849e4731224566c40ecbcd90d26cd1f010b425c4fa8
+- libvoikko.wasm: EB33B66F155F844033C60A842E026262CD149B4D7257B6B41250A5DCDE5AC086
+- libvoikko.data: B2E7BF517090CACCAD81D65337D289E3CE6CE56E1CEE355C5340596056B94360

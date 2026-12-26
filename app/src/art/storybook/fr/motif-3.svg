@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- French motif 3, Storybook manner: a window with blue shutters and a flower box. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="14" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="14" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="14" r="3.6"/>
+<path fill="var(--sc-roof)" d="M4.3 17H59.7A31.5 31.5 0 0 1 61.9 22H2.1A31.5 31.5 0 0 1 4.3 17z"/>
+<path fill="var(--sc-ground-2)" d="M2.1 22H61.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.1 22z"/>
+<path fill="var(--sc-trunk)" fill-opacity=".2" d="M2.1 22H61.9A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.1 22z"/>
+<path fill="var(--sc-pale)" d="M24.2 25.2h15.6v21.6h-15.6z"/>
+<path fill="var(--sc-glow)" d="M25 26h14v20h-14z"/>
+<path fill="var(--sc-pale)" d="M31.6 26h.8v20h-.8z"/>
+<path fill="var(--sc-water-line)" d="M18.1 25.6h5.9v20.8h-5.9z"/>
+<path fill="var(--sc-water-line)" d="M40 25.6h5.9v20.8h-5.9z"/>
+<path fill="var(--sc-ink)" fill-opacity=".16" d="M18.1 25.6h2.4v20.8h-2.4z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M18.5 32h5.5v.5h-5.5zM18.5 38h5.5v.5h-5.5zM40.4 32h5.1v.5h-5.1zM40.4 38h5.1v.5h-5.1z"/>
+<path fill="var(--sc-pale)" d="M23.6 46.8h16.8v1h-16.8z"/>
+<path fill="var(--sc-warm)" d="M17 50h30v4.4h-30z"/>
+<path fill="var(--sc-leaf)" d="M19 47.4h26v3h-26z"/>
+<circle fill="var(--sc-warm)" cx="23" cy="47.6" r="1.1"/>
+<circle fill="var(--sc-warm)" cx="28" cy="47" r="1.1"/>
+<circle fill="var(--sc-warm)" cx="34" cy="47.8" r="1.1"/>
+<circle fill="var(--sc-warm)" cx="40" cy="47.2" r="1.1"/>
+</svg>

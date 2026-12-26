@@ -1,0 +1,24 @@
+{
+  "productName": "Polku shell fixture",
+  "version": "0.0.0",
+  "identifier": "app.polku.shell.fixture",
+  "mainBinaryName": "polku-shell",
+  "build": {
+    "frontendDist": "fixture-dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      "capabilities": []
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "../src/app/favicon.ico",
+      "icons/icon.png"
+    ]
+  }
+}

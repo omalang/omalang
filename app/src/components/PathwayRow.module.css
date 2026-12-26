@@ -1,0 +1,151 @@
+/*
+ * The Trail and Library share pathway rows. The list supplies dividers and side padding.
+ */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?PathwayRow");
+
+.row {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  grid-template-columns: 26px minmax(0, 1fr) 16px;
+  align-content: center;
+  column-gap: 12px;
+  row-gap: 0;
+  padding: 8px 0;
+  color: var(--t-text, inherit);
+  text-align: left;
+}
+
+.art,
+.end {
+  display: block;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--t-text-secondary, var(--lk-ink-2, inherit));
+}
+
+.art {
+  grid-column: 1;
+  width: 26px;
+  height: 26px;
+}
+
+.end {
+  grid-column: 3;
+  width: 16px;
+  height: 16px;
+}
+
+.end > svg {
+  display: block;
+}
+
+/* A closed pathway's drawing is a shadow. Four classes strong, because the
+   square looks set --sil on .lk-art with three (app/appearance/look-retro.css). */
+.art .emblem.emblem[data-lk-silhouette] {
+  --sil: var(--t-text-muted, var(--lk-ink-2, currentColor));
+}
+
+.name {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  font: 700 15px/20px var(--font-manrope), sans-serif;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  color: var(--t-text-secondary, var(--lk-ink-2, inherit));
+  font: 500 13px/18px var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Open it now stands where the lock would. The text keeps
+   its longest word whole: with large text on a small phone the button's label
+   goes on two lines before a name breaks inside a word. */
+.withAction {
+  grid-template-columns: 26px minmax(min-content, 1fr) auto;
+}
+
+.withAction > .name,
+.withAction > .meta {
+  overflow-wrap: break-word;
+}
+
+.extra {
+  display: block;
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+}
+
+.action {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.action > button {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--t-hint, var(--lk-lake-ink, inherit));
+  font: 700 14px/18px var(--font-manrope), sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.action > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.action > button:focus-visible {
+  outline: 2px solid var(--t-focus, var(--lk-focus, currentColor));
+  outline-offset: 2px;
+}
+
+.glyph,
+.arrow {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glyph {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.6;
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+  transition: transform 150ms ease-out;
+}
+
+.expanded {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}

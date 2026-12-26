@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Product mark, pixel manner: a conifer on a path. -->
+  <path fill="var(--sc-leaf-2)" d="M15 2h2v3h-2zM13 5h6v4h-6zM11 9h10v4H11zM9 13h14v5H9zM7 18h18v5H7z"/>
+  <path fill="var(--sc-leaf)" d="M15 3h1v2h-1zM13 6h2v3h-2zM11 10h3v3h-3zM9 14h4v4H9zM7 19h5v4H7z"/>
+  <path fill="var(--sc-trunk)" d="M15 23h2v5h-2z"/>
+  <path fill="var(--sc-ground-2)" d="M6 28h20v2H6z"/>
+</svg>

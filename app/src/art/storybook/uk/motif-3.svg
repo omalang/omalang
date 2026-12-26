@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- Ukrainian motif 3, Storybook manner: a white cottage with a thatched roof. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="14" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="14" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="14" r="3.6"/>
+<path fill="var(--sc-far)" d="M1.1 38C19.6 35 41.3 40 62.9 38A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 1.1 38z"/>
+<path fill="var(--sc-ground)" d="M2.9 44C20.4 45 40.7 43 61.1 44A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.9 44z"/>
+<path fill="var(--sc-pale)" d="M14 46L32 29L50 46V57H14z"/>
+<path fill="var(--sc-ink)" fill-opacity=".14" d="M14 46H20V57H14z"/>
+<path fill="var(--sc-glow)" d="M26 49h6v6h-6zM38 49h6v6h-6z"/>
+<path fill="var(--sc-trunk)" d="M7 46L32 24L57 46H52L32 29L12 46z"/>
+<path fill="var(--sc-trunk)" d="M9 47L32 26L55 47V49L32 29L9 49z"/>
+<path fill="var(--sc-ink)" fill-opacity=".2" d="M9 47L32 26L32 29L9 49z"/>
+<path fill="var(--sc-leaf)" d="M44 57l-1.1 -3.5l1.8 2.2l.6 -3.9l1 3.8l1.5 -2.5l-.4 3.9zM18 57l-1.1 -3.5l1.8 2.2l.6 -3.9l1 3.8l1.5 -2.5l-.4 3.9z"/>
+</svg>

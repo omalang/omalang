@@ -1,0 +1,4 @@
+/* Proof build only. The probe reads this colour back to show that an own style sheet applies. */
+#styled {
+  color: rgb(12, 34, 56);
+}

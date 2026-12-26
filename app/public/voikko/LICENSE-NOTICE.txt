@@ -1,0 +1,11 @@
+libvoikko 4.3.3 and voikko-fi 2.6
+
+This distribution includes libvoikko and the voikko-fi dictionary. They are
+free software: you may redistribute and/or modify them under the terms of the
+GNU General Public License, version 2 or (at your option) any later version.
+
+They are distributed in the hope that they will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for details.
+
+Corresponding-source pointer: /voikko/SOURCE-BUNDLE.txt

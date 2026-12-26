@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "language": "fi",
+  "verbs": {
+    "minä": ["asuin", "asun", "en", "haluaisin", "haluan", "halusin", "heräsin", "istun", "join", "juon", "jätän", "jään", "katson", "kirjoitan", "kirjoitin", "kutsuin", "kuulin", "kävelin", "kävin", "lepään", "luen", "lähden", "lähdin", "menen", "menin", "muistan", "nukuin", "nukun", "näen", "odotan", "olen", "olin", "opin", "ostaisin", "ostan", "ostin", "otan", "ottaisin", "pidän", "puhuin", "puhun", "saan", "saisin", "sammutan", "soitan", "soitin", "syön", "söin", "tarvitsen", "tarvitsin", "toivon", "tulen", "tulin", "uin", "uskon", "voin", "voisin", "ymmärrän", "etsin"],
+    "sinä": ["asuit", "et", "haluat", "joit", "katsot", "kirjoitit", "kysyt", "menet", "menit", "muistat", "näet", "odotat", "olet", "olit", "ostat", "puhut", "sanoit", "soitit", "tarvitset", "toit", "tulit", "varasit", "voisit", "voit", "ymmärrät"],
+    "me": ["asuimme", "asumme", "emme", "joimme", "katsoimme", "kutsuimme", "kävelimme", "kävimme", "menemme", "nukuimme", "odotamme", "odotimme", "olemme", "olimme", "ostaisimme", "pelasimme", "puhuimme", "puhumme", "syömme", "säästimme", "säästämme", "voimme"],
+    "te": ["ette", "joitte", "katsoitte", "olette", "olitte", "puhutte", "tulitte", "vastasitte"]
+  }
+}

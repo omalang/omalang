@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Badge, pixel manner: a lesson finished. A square plate with a check mark. -->
+  <path fill="var(--sc-leaf-2)" d="M1 1h14v14H1z"/>
+  <path fill="var(--sc-leaf)" d="M3 3h10v10H3z"/>
+  <path fill="var(--sc-pale)" d="M4 8h2v1H4zM5 9h2v1H5zM6 10h2v1H6zM7 9h2v1H7zM8 8h2v1H8zM9 7h2v1H9zM10 6h2v1h-2zM11 5h1v1h-1z"/>
+</svg>

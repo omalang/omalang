@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Ukrainian: open steppe under a wide sky. A white cottage with a thatched roof, a wattle fence, sunflowers, a wheat field, poplars. -->
+  <path fill="var(--sc-sky)" d="M0 0h120v48H0z"/>
+  <path fill="var(--sc-sky-2)" d="M10 7h16v1H10zM14 6h8v1h-8zM16 5h4v1h-4zM50 11h18v1H50zM54 10h10v1H54zM58 9h4v1h-4zM90 5h12v1H90zM94 4h5v1h-5z"/>
+  <path fill="var(--sc-glow)" d="M75 3h4v1h-4zM74 4h6v2h-6zM74 7h6v1h-6zM75 9h4v1h-4z"/>
+  <!-- a low, flat horizon -->
+  <path fill="var(--sc-far)" d="M0 23h120v2H0zM0 22h30v1H0zM70 22h50v1H70z"/>
+  <path fill="var(--sc-mid)" d="M40 22h8v1h-8zM42 21h4v1h-4zM60 22h6v1h-6z"/>
+  <path fill="var(--sc-water)" d="M84 24h36v2H84zM92 26h28v1H92z"/>
+  <path fill="var(--sc-water-line)" d="M84 24h36v1H84z"/>
+  <!-- the wheat field -->
+  <path fill="var(--sc-ground-2)" d="M0 25h84v2H0zM84 26h8v1h-8zM0 27h120v21H0z"/>
+  <path fill="var(--sc-glow)" d="M48 28h72v1H48zM52 31h68v1H52zM58 34h62v1H58zM64 37h56v1H64zM70 40h50v1H70zM76 43h44v1H76zM82 46h38v1H82z"/>
+  <path fill="var(--sc-ground)" d="M0 34h48v14H0zM48 36h6v12h-6zM54 39h6v9h-6zM60 42h6v6h-6zM66 45h6v3h-6z"/>
+  <!-- the cottage -->
+  <path fill="var(--sc-pale)" d="M12 28h20v8H12z"/>
+  <path fill="var(--sc-trunk)" d="M9 27h26v1H9zM10 26h24v1H10zM11 25h22v1H11zM12 24h20v1H12zM14 23h16v1H14zM16 22h12v1H16zM18 21h8v1h-8z"/>
+  <path fill="var(--sc-roof)" d="M28 19h2v3h-2zM9 27h1v1H9zM34 27h1v1h-1z"/>
+  <path fill="var(--sc-water-line)" d="M14 30h4v4h-4zM26 30h4v4h-4zM12 35h20v1H12z"/>
+  <path fill="var(--sc-glow)" d="M15 31h2v2h-2zM27 31h2v2h-2z"/>
+  <path fill="var(--sc-ink)" d="M20 30h4v6h-4z"/>
+  <!-- wattle fence with a jug -->
+  <path fill="var(--sc-trunk)" d="M34 35h14v1H34zM34 37h14v1H34zM35 33h1v7h-1zM39 33h1v7h-1zM43 33h1v7h-1zM47 33h1v7h-1zM0 35h10v1H0zM0 37h10v1H0zM2 33h1v7H2zM6 33h1v7H6z"/>
+  <path fill="var(--sc-warm)" d="M42 31h3v2h-3z"/>
+  <!-- sunflowers -->
+  <path fill="var(--sc-leaf)" d="M37 28h1v6h-1zM41 26h1v6h-1zM45 29h1v5h-1zM36 31h1v1h-1zM42 29h1v1h-1zM44 31h1v1h-1z"/>
+  <path fill="var(--sc-glow)" d="M36 26h3v2h-3zM40 24h3v2h-3zM44 27h3v2h-3z"/>
+  <path fill="var(--sc-ink)" d="M37 26h1v1h-1zM41 24h1v1h-1zM45 27h1v1h-1z"/>
+  <!-- path -->
+  <path fill="var(--sc-ground-2)" d="M20 36h4v2h-4zM21 38h4v2h-4zM23 40h4v2h-4zM26 42h5v2h-5zM30 44h6v4h-6z"/>
+  <!-- guelder-rose bush -->
+  <path fill="var(--sc-leaf-2)" d="M3 40h9v2H3zM2 42h11v3H2zM4 45h7v1H4z"/>
+  <path fill="var(--sc-warm)" d="M4 41h2v1H4zM9 41h1v1H9zM3 43h1v1H3zM7 43h2v1H7zM11 43h1v1h-1zM5 45h1v1H5z"/>
+  <!-- poplars -->
+  <path fill="var(--sc-leaf-2)" d="M98 8h2v2h-2zM97 10h4v15h-4zM106 11h2v2h-2zM105 13h4v13h-4zM112 14h2v2h-2zM111 16h4v10h-4z"/>
+  <path fill="var(--sc-leaf)" d="M97 11h1v12h-1zM98 9h1v2h-1zM105 14h1v10h-1zM106 12h1v2h-1zM111 17h1v7h-1z"/>
+  <path fill="var(--sc-trunk)" d="M98 25h2v3h-2zM106 26h2v2h-2zM112 26h2v2h-2z"/>
+</svg>

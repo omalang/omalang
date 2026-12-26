@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- German motif 1, Storybook manner: a fir above the vine rows. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="16" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="16" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="16" r="3.6"/>
+<path fill="var(--sc-far)" d="M.9 37C19.6 34 41.3 39 63.1 37A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 .9 37z"/>
+<path fill="var(--sc-mid)" d="M8 42L9.6 39.3L11.3 41L12.9 38.9L14.5 41L16.4 38.8L18.4 40.3L20.9 38.8L23.3 40.2L25.5 39.2L27.6 41.2L29.4 37.7L31.1 40.3L32.7 37.7L34.3 40.1L36.7 38.6L39.1 41L41.2 38.3L43.3 40.6L45.6 39.1L47.9 41L50.4 37.8L52.8 40.8L55 38.3L57.2 40.6L57.2 42z"/>
+<path fill="var(--sc-ground)" d="M2.5 43C20.2 44.5 40.9 41.5 61.5 43A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 2.5 43z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".9" d="M4.9 48H59.1A31.5 31.5 0 0 1 57.9 50H6.1A31.5 31.5 0 0 1 4.9 48z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".9" d="M8.5 53H55.5A31.5 31.5 0 0 1 53.5 55H10.5A31.5 31.5 0 0 1 8.5 53z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".9" d="M14.2 58H49.8A31.5 31.5 0 0 1 46.4 60H17.6A31.5 31.5 0 0 1 14.2 58z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M6.1 50H57.9A31.5 31.5 0 0 1 56.8 51.4H7.2A31.5 31.5 0 0 1 6.1 50z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M10.5 55H53.5A31.5 31.5 0 0 1 51.9 56.4H12.1A31.5 31.5 0 0 1 10.5 55z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M17.6 60H46.4A31.5 31.5 0 0 1 43.3 61.4H20.7A31.5 31.5 0 0 1 17.6 60z"/>
+<path fill="var(--sc-trunk)" d="M25.1 48.5h1.8v3.5h-1.8z"/>
+<path fill="var(--sc-leaf-2)" d="M26 12Q27.3 17.9 30.4 20.1L28.1 19.4Q29.2 25.4 31.8 27.7L28.8 27Q30.1 32.8 33.2 35.1L29.5 34.3Q31 40.1 34.6 42.3L30.1 41.6Q31.9 47.3 36 49.5L26 50.5zM26 12Q24.7 17.9 21.6 20.1L23.9 19.4Q22.8 25.4 20.2 27.7L23.2 27Q21.9 32.8 18.8 35.1L22.5 34.3Q21 40.1 17.4 42.3L21.9 41.6Q20.1 47.3 16 49.5L26 50.5z"/>
+<path fill="var(--sc-leaf)" d="M26 12Q27.3 17.9 30.4 20.1L28.1 19.4Q29.2 25.4 31.8 27.7L28.8 27Q30.1 32.8 33.2 35.1L29.5 34.3Q31 40.1 34.6 42.3L30.1 41.6Q31.9 47.3 36 49.5L29 49.5L25 41.6L28.6 41.6L25.1 34.3L28.2 34.3L25.3 27L27.7 27L25.5 19.4L27.3 19.4z"/>
+</svg>

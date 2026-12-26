@@ -1,0 +1,8 @@
+{
+  "productName": "YKIPolku",
+  "identifier": "com.ykipolku.app",
+  "mainBinaryName": "ykipolku",
+  "bundle": {
+    "icon": ["../src/app/favicon.ico", "icons/ykipolku.png"]
+  }
+}

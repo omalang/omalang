@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 200" aria-hidden="true" focusable="false">
+<!-- Italian hills above the sea, Storybook manner: a stone farmhouse with a tiled roof, cypresses, umbrella pines, terraces. -->
+<path fill="var(--sc-sky)" d="M0 0h390v200h-390z"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M0 50h390v26h-390z"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M0 64h390v14h-390z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="318" cy="38" r="31"/>
+<circle fill="var(--sc-sky-2)" cx="318" cy="38" r="20"/>
+<circle fill="var(--sc-glow)" cx="318" cy="38" r="11"/>
+<path fill="var(--sc-sky-2)" d="M76 28h44a5 5 0 0 1 0 10h-44a5 5 0 0 1 0 -10zM61.9 35h37.4a4 4 0 0 1 0 8h-37.4a4 4 0 0 1 0 -8z"/>
+<path fill="var(--sc-sky-2)" d="M222 18h28a3.5 3.5 0 0 1 0 7h-28a3.5 3.5 0 0 1 0 -7zM213 22.9h23.8a2.8 2.8 0 0 1 0 5.6h-23.8a2.8 2.8 0 0 1 0 -5.6z"/>
+<path fill="var(--sc-far)" d="M0 82v-8c40-8 90-10 130-5c34 4 60 8 90 6c40-3 100-12 170 0V82z"/>
+<path fill="var(--sc-water)" d="M0 82h390v40h-390z"/>
+<path fill="var(--sc-water-line)" fill-opacity=".08" d="M-2 96q15 -1.4 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V200H-2z"/>
+<path fill="var(--sc-mid)" d="M-4 82.5L-.7 79.4L2.7 80.8L5.5 78.4L8.4 80.5L11.3 78.4L14.3 81L16.8 75.6L19.4 80.3L22.4 78.1L25.4 80.7L29 78L32.6 80.9L36.3 75L40.1 79.6L42.1 75.8L44.2 80.2L47.2 74.4L50.2 80.2L54.1 73.6L58 78.3L60.2 74.7L62.4 79L66.4 74.2L70.4 78.2L73.8 76.4L77.1 80.5L81 74L84.9 79.3L88.2 77.1L91.4 79.6L94.4 76.5L97.4 79.4L100.6 74.5L103.8 78.6L107.5 76.4L111.1 79.2L114.4 77.4L117.6 80.9L121.3 78.5L125.1 80.7L128.5 79L132 80.8L135.5 77.6L139 81.3L141.2 78.5L143.4 80.4L146 78.9L148.7 81.2L151.7 78.8L154.7 81.1L158 79.2L161.4 81L164.3 79.2L167.2 80.7L169.9 80.5L172.7 81.7L176.5 79.9L180.4 81.5L184 80.2L187.7 81.6L190.4 80.4L193 81.7L195.1 80.2L197.1 81.6L200.2 79.5L203.3 81.3L205.7 80.3L208.2 81.3L210.5 79.4L212.8 80.9L216 80L219.2 81.9L222.3 79.1L225.4 81.4L228.6 79.9L231.8 81.2L233.9 79.5L236 81.3L239.6 80L243.1 81.4L246.7 79.2L250.2 81L253 79.3L255.7 80.9L257.9 77.7L260.1 79.9L262.7 77.8L265.2 81.2L268.8 78.3L272.4 81.2L274.8 76.4L277.3 80.5L280.9 78.1L284.5 80.2L288.4 75.1L292.3 80.5L295.4 74.5L298.5 79L302.2 77.2L305.9 79.7L309.1 75.9L312.2 80.8L314.7 75.9L317.1 80.4L319.4 76.1L321.7 80.8L325.3 73.9L328.9 78.1L332.2 76.4L335.5 80.9L338.5 76.3L341.5 79.6L345.4 74.1L349.2 80.2L352.3 76.5L355.4 80.9L358.2 77.4L361 80L363.9 77.4L366.7 80.1L369.9 76.6L373.1 79.9L376.8 77.7L380.5 81.1L384.3 78.3L388 80.4L391 77.4L393.9 80.3L397.9 79.1L401.9 81.5L401.9 82.5z"/>
+<path fill="none" stroke="var(--sc-pale)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".75" d="M0 82.7H390"/>
+<path fill="none" stroke="var(--sc-glow)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".85" d="M314 88h8M313 93h12M312.5 99h9M311.5 106h15M310.5 114h11M310 122h18"/>
+<path fill="none" stroke="var(--sc-pale)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".9" d="M200 90h14M250 100h16M300 110h14M352 98h12M230 118h14"/>
+<path fill="var(--sc-ground)" d="M-2 104C50 96 110 98 162 110C214 122 252 132 292 136C330 140 362 140 392 138V200H-2z"/>
+<path fill="var(--sc-warm)" fill-opacity=".18" d="M-2 104C50 96 110 98 162 110C214 122 252 132 292 136C330 140 362 140 392 138V200H-2z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".16" d="M-2 104C50 96 110 98 162 110C214 122 252 132 292 136C330 140 362 140 392 138V150C330 152 250 148 170 130C110 118 40 116 -2 124z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".6" d="M-2 135H150V138H-2z"/>
+<path fill="var(--sc-far)" d="M-2 138h152v8h-152z"/>
+<path fill="var(--sc-pale)" fill-opacity=".6" d="M-2 138h152v1h-152z"/>
+<path fill="var(--sc-ink)" fill-opacity=".14" d="M-2 144.4h152v1.6h-152z"/>
+<path fill="var(--sc-leaf)" fill-opacity=".6" d="M-2 153H118V156H-2z"/>
+<path fill="var(--sc-far)" d="M-2 156h120v10h-120z"/>
+<path fill="var(--sc-pale)" fill-opacity=".6" d="M-2 156h120v1h-120z"/>
+<path fill="var(--sc-ink)" fill-opacity=".14" d="M-2 164.4h120v1.6h-120z"/>
+<path fill="var(--sc-roof)" d="M106 84h4v12h-4z"/>
+<path fill="var(--sc-pale)" d="M105.4 84h5.2v1.3h-5.2z"/>
+<path fill="var(--sc-ground-2)" d="M40 106h56v24h-56zM96 130V106L111 92L126 106V130z"/>
+<path fill="var(--sc-pale)" fill-opacity=".16" d="M96 130V106L111 92L126 106V130z"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M40 106h56v24h-56z"/>
+<path fill="var(--sc-ink)" fill-opacity=".22" d="M40 107.9h54v2h-54z"/>
+<path fill="var(--sc-trunk)" d="M40 128.6h86v1.4h-86z"/>
+<path fill="var(--sc-pale)" d="M40 107.9h1.4v20.7h-1.4zM95.3 107.9h1.4v20.7h-1.4zM124.6 106.6h1.4v22h-1.4zM94 107.9L111 92L128 107.9v1.7L111 93.7L94 109.6z"/>
+<path fill="var(--sc-warm)" d="M38 107.9H94L111 92v-1.2H55zM111 90.8L129 107.6v1.2L111 92z"/>
+<path fill="var(--sc-warm)" fill-opacity=".14" d="M40 106h56v24H40z"/>
+<path fill="var(--sc-pale)" d="M50 112h8v9h-8z"/>
+<path fill="var(--sc-glow)" d="M51 113h2.6v7h-2.6zM54.4 113h2.6v7h-2.6z"/>
+<path fill="var(--sc-pale)" d="M72 112h8v9h-8z"/>
+<path fill="var(--sc-glow)" d="M73 113h2.6v7h-2.6zM76.4 113h2.6v7h-2.6z"/>
+<path fill="var(--sc-pale)" d="M61 117h8v13h-8z"/>
+<path fill="var(--sc-roof)" d="M62 118h6v12h-6z"/>
+<path fill="var(--sc-pale)" d="M104 112h8v9h-8z"/>
+<path fill="var(--sc-glow)" d="M105 113h2.6v7h-2.6zM108.4 113h2.6v7h-2.6z"/>
+<path fill="var(--sc-trunk)" d="M135 128h1.9v4h-1.9z"/>
+<path fill="var(--sc-leaf-2)" d="M136 70Q146.8 83.6 142 101Q143.2 122.8 137.8 129H134.2Q128.8 122.8 130 101Q125.2 83.6 136 70z"/>
+<path fill="var(--sc-leaf)" d="M136 70Q146.8 83.6 142 101Q143.2 122.8 137.8 129H136.2Q136.7 104.1 136 70z"/>
+<path fill="var(--sc-trunk)" d="M149.1 130h1.8v4h-1.8z"/>
+<path fill="var(--sc-leaf-2)" d="M150 84Q159.9 95 155.5 109Q156.6 126 151.7 131H148.4Q143.4 126 144.5 109Q140.1 95 150 84z"/>
+<path fill="var(--sc-leaf)" d="M150 84Q159.9 95 155.5 109Q156.6 126 151.7 131H150.2Q150.7 111.5 150 84z"/>
+<path fill="var(--sc-trunk)" d="M203.2 127h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M204 94Q212.1 101.9 208.5 112Q209.4 124.4 205.4 128H202.7Q198.6 124.4 199.5 112Q195.9 101.9 204 94z"/>
+<path fill="var(--sc-leaf)" d="M204 94Q212.1 101.9 208.5 112Q209.4 124.4 205.4 128H204.2Q204.5 113.8 204 94z"/>
+<path fill="var(--sc-trunk)" d="M225.2 131h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M226 100Q234.1 107.5 230.5 117Q231.4 128.6 227.4 132H224.7Q220.6 128.6 221.5 117Q217.9 107.5 226 100z"/>
+<path fill="var(--sc-leaf)" d="M226 100Q234.1 107.5 230.5 117Q231.4 128.6 227.4 132H226.2Q226.5 118.7 226 100z"/>
+<path fill="var(--sc-trunk)" d="M247.2 135h1.6v3h-1.6z"/>
+<path fill="var(--sc-leaf-2)" d="M248 106Q255.2 113 252 122Q252.8 132.8 249.2 136H246.8Q243.2 132.8 244 122Q240.8 113 248 106z"/>
+<path fill="var(--sc-leaf)" d="M248 106Q255.2 113 252 122Q252.8 132.8 249.2 136H248.2Q248.5 123.6 248 106z"/>
+<path fill="var(--sc-trunk)" d="M278.4 160h3.2L282.9 102.9h-1.9zM281.2 116.5l-7.6 -5.9l1 -1.2l7.1 5.1z"/>
+<path fill="var(--sc-ink)" fill-opacity=".2" d="M280.3 160h1.3L282.9 102.9h-.8z"/>
+<ellipse fill="var(--sc-leaf-2)" cx="274.4" cy="107.1" rx="10.2" ry="4.7"/>
+<ellipse fill="var(--sc-leaf-2)" cx="283.7" cy="98.6" rx="12.8" ry="6.4"/>
+<ellipse fill="var(--sc-leaf-2)" cx="291.4" cy="106.3" rx="9.4" ry="4.3"/>
+<ellipse fill="var(--sc-leaf)" cx="286.3" cy="96.5" rx="8.1" ry="3.4"/>
+<ellipse fill="var(--sc-leaf)" cx="293.1" cy="105" rx="5.5" ry="2.4"/>
+<ellipse fill="var(--sc-leaf)" cx="276.9" cy="105.6" rx="5.5" ry="2.2"/>
+<path fill="var(--sc-trunk)" d="M324.8 154h2.4L324.7 112h-1.4zM323.4 122l-5.6 -4.4l.8 -.9l5.3 3.8z"/>
+<path fill="var(--sc-ink)" fill-opacity=".2" d="M326.3 154h.9L324.7 112h-.6z"/>
+<ellipse fill="var(--sc-leaf-2)" cx="318.4" cy="115.1" rx="7.5" ry="3.4"/>
+<ellipse fill="var(--sc-leaf-2)" cx="325.3" cy="108.9" rx="9.4" ry="4.7"/>
+<ellipse fill="var(--sc-leaf-2)" cx="330.9" cy="114.5" rx="6.9" ry="3.1"/>
+<ellipse fill="var(--sc-leaf)" cx="327.1" cy="107.3" rx="5.9" ry="2.5"/>
+<ellipse fill="var(--sc-leaf)" cx="332.1" cy="113.6" rx="4.1" ry="1.8"/>
+<ellipse fill="var(--sc-leaf)" cx="320.3" cy="114" rx="4.1" ry="1.6"/>
+<path fill="var(--sc-ink)" fill-opacity=".1" d="M-2 176C60 168 120 166 180 170C240 174 300 178 392 172V176C300 184 240 180 180 176C120 172 60 174 -2 182z"/>
+<path fill="var(--sc-trunk)" d="M362.4 204h7.1L372.1 78h-4.1zM368.1 108l-16.9 -13.1l2.3 -2.6l15.8 11.3z"/>
+<path fill="var(--sc-ink)" fill-opacity=".2" d="M366.8 204h2.8L372.1 78h-1.7z"/>
+<ellipse fill="var(--sc-leaf-2)" cx="353.1" cy="87.4" rx="22.5" ry="10.3"/>
+<ellipse fill="var(--sc-leaf-2)" cx="373.8" cy="68.6" rx="28.1" ry="14.1"/>
+<ellipse fill="var(--sc-leaf-2)" cx="390.6" cy="85.5" rx="20.6" ry="9.4"/>
+<ellipse fill="var(--sc-leaf)" cx="379.4" cy="63.9" rx="17.8" ry="7.5"/>
+<ellipse fill="var(--sc-leaf)" cx="394.4" cy="82.7" rx="12.2" ry="5.3"/>
+<ellipse fill="var(--sc-leaf)" cx="358.8" cy="84" rx="12.2" ry="4.9"/>
+<path fill="var(--sc-leaf)" d="M40 184l-1.8 -5.5l2.9 3.5l1 -6.2l1.7 5.9l2.4 -4l-.7 6.2zM100 190l-1.6 -5l2.6 3.2l.9 -5.6l1.5 5.4l2.2 -3.6l-.6 5.6zM180 190l-1.8 -5.5l2.9 3.5l1 -6.2l1.7 5.9l2.4 -4l-.7 6.2zM240 192l-1.6 -5l2.6 3.2l.9 -5.6l1.5 5.4l2.2 -3.6l-.6 5.6zM300 188l-1.6 -5l2.6 3.2l.9 -5.6l1.5 5.4l2.2 -3.6l-.6 5.6z"/>
+</svg>

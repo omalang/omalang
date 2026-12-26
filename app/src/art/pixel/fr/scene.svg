@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- French: a river valley. A stone house with a slate roof and blue shutters, a row of poplars, a sandbank, a flat boat, vine rows. -->
+  <path fill="var(--sc-sky)" d="M0 0h120v48H0z"/>
+  <path fill="var(--sc-sky-2)" d="M34 5h14v1H34zM38 4h7v1h-7zM92 9h12v1H92zM96 8h5v1h-5z"/>
+  <path fill="var(--sc-glow)" d="M19 4h4v1h-4zM18 5h6v2h-6zM18 8h6v1h-6zM19 10h4v1h-4z"/>
+  <path fill="var(--sc-far)" d="M0 18h12v-1h18v-1h16v1h14v1h16v-1h18v-1h14v1h12v7H0z"/>
+  <!-- rounded tree line -->
+  <path fill="var(--sc-mid)" d="M0 21h120v4H0zM2 20h4v1H2zM9 19h5v2H9zM17 20h4v1h-4zM24 19h5v2h-5zM32 20h4v1h-4zM40 19h5v2h-5zM48 20h4v1h-4zM88 20h4v1h-4zM95 19h5v2h-5zM103 20h4v1h-4zM110 19h5v2h-5z"/>
+  <path fill="var(--sc-ground)" d="M0 25h120v23H0z"/>
+  <!-- the river with a sandbank -->
+  <path fill="var(--sc-water)" d="M0 28h120v9H0z"/>
+  <path fill="var(--sc-water-line)" d="M0 28h120v1H0z"/>
+  <path fill="var(--sc-ground-2)" d="M52 32h24v2H52zM56 31h16v1H56zM60 34h12v1H60z"/>
+  <path fill="var(--sc-pale)" d="M34 30h6v1h-6zM84 33h6v1h-6zM100 31h5v1h-5zM8 34h6v1H8zM40 35h5v1h-5z"/>
+  <!-- flat boat -->
+  <path fill="var(--sc-trunk)" d="M88 30h11v1H88zM89 31h9v1h-9zM93 26h1v4h-1z"/>
+  <path fill="var(--sc-ink)" d="M89 32h9v1h-9z"/>
+  <!-- poplars on the far bank -->
+  <path fill="var(--sc-leaf-2)" d="M57 10h2v2h-2zM56 12h4v14h-4zM64 8h2v2h-2zM63 10h4v16h-4zM71 11h2v2h-2zM70 13h4v13h-4zM78 9h2v2h-2zM77 11h4v15h-4z"/>
+  <path fill="var(--sc-leaf)" d="M56 13h1v11h-1zM57 11h1v2h-1zM63 11h1v13h-1zM64 9h1v2h-1zM70 14h1v10h-1zM71 12h1v2h-1zM77 12h1v12h-1zM78 10h1v2h-1z"/>
+  <path fill="var(--sc-trunk)" d="M58 26h1v2h-1zM65 26h1v2h-1zM72 26h1v2h-1zM79 26h1v2h-1z"/>
+  <!-- the stone house -->
+  <path fill="var(--sc-pale)" d="M8 19h18v9H8z"/>
+  <path fill="var(--sc-roof)" d="M6 18h22v1H6zM7 17h20v1H7zM8 16h18v1H8zM9 15h16v1H9zM10 14h14v1H10zM11 13h12v1H11zM21 10h2v3h-2z"/>
+  <path fill="var(--sc-glow)" d="M11 21h2v3h-2zM21 21h2v3h-2zM14 15h2v2h-2z"/>
+  <path fill="var(--sc-water-line)" d="M10 21h1v3h-1zM13 21h1v3h-1zM20 21h1v3h-1zM23 21h1v3h-1z"/>
+  <path fill="var(--sc-ink)" d="M16 23h3v5h-3z"/>
+  <!-- near bank: path and vine rows -->
+  <path fill="var(--sc-ground-2)" d="M16 37h4v2h-4zM18 39h4v2h-4zM21 41h5v2h-5zM25 43h6v2h-6zM30 45h7v3h-7zM60 40h60v1H60zM54 43h66v1H54zM48 46h72v1H48z"/>
+  <path fill="var(--sc-leaf)" d="M62 39h2v1h-2zM67 39h2v1h-2zM72 39h2v1h-2zM77 39h2v1h-2zM82 39h2v1h-2zM87 39h2v1h-2zM92 39h2v1h-2zM108 39h2v1h-2zM113 39h2v1h-2zM57 42h2v1h-2zM62 42h2v1h-2zM67 42h2v1h-2zM72 42h2v1h-2zM77 42h2v1h-2zM82 42h2v1h-2zM87 42h2v1h-2zM111 42h2v1h-2zM116 42h2v1h-2zM51 45h2v1h-2zM56 45h2v1h-2zM61 45h2v1h-2zM66 45h2v1h-2zM71 45h2v1h-2zM76 45h2v1h-2zM81 45h2v1h-2zM86 45h2v1h-2z"/>
+  <!-- plane tree in front -->
+  <path fill="var(--sc-leaf-2)" d="M94 33h12v2H94zM92 35h16v4H92zM94 39h12v1H94z"/>
+  <path fill="var(--sc-leaf)" d="M95 33h6v2h-6zM93 35h6v2h-6zM101 36h4v1h-4z"/>
+  <path fill="var(--sc-pale)" d="M99 40h2v8h-2z"/>
+  <path fill="var(--sc-trunk)" d="M99 42h1v1h-1zM100 44h1v2h-1zM99 47h1v1h-1z"/>
+</svg>

@@ -1,0 +1,82 @@
+{
+  "version": "8579a7f3",
+  "lessons": {
+    "demo-mist-signals": [
+      {
+        "nid": "demo-taveli-1",
+        "target": "vokren",
+        "en": "lantern",
+        "pos": "noun",
+        "npos": "noun",
+        "syns": [],
+        "extras": {},
+        "fr": [
+          {
+            "text": "The fox sees the lantern.",
+            "example": "Dazhu limet vokren."
+          }
+        ]
+      },
+      {
+        "nid": "demo-taveli-2",
+        "target": "dazhu",
+        "en": "fox",
+        "pos": "noun",
+        "npos": "noun",
+        "syns": [],
+        "extras": {},
+        "fr": [
+          {
+            "text": "The fox is quiet.",
+            "example": "Dazhu shavu."
+          }
+        ]
+      },
+      {
+        "nid": "demo-taveli-3",
+        "target": "plunet",
+        "en": "bridge",
+        "pos": "noun",
+        "npos": "noun",
+        "syns": [],
+        "extras": {},
+        "fr": [
+          {
+            "text": "The fox sees the bridge.",
+            "example": "Dazhu limet plunet."
+          }
+        ]
+      },
+      {
+        "nid": "demo-taveli-4",
+        "target": "limet",
+        "en": "see",
+        "pos": "verb",
+        "npos": "verb",
+        "syns": [],
+        "extras": {},
+        "fr": [
+          {
+            "text": "The fox sees the lantern.",
+            "example": "Dazhu limet vokren."
+          }
+        ]
+      },
+      {
+        "nid": "demo-taveli-5",
+        "target": "shavu",
+        "en": "quiet",
+        "pos": "adj",
+        "npos": "adj",
+        "syns": [],
+        "extras": {},
+        "fr": [
+          {
+            "text": "The bridge is quiet.",
+            "example": "Plunet shavu."
+          }
+        ]
+      }
+    ]
+  }
+}

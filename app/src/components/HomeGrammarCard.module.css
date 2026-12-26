@@ -1,0 +1,157 @@
+/* Compact home card using the shared Forest tokens, with local fallbacks for
+   isolated renders and fixture screenshots. */
+/* Chunk fence: keeps this CSS out of other routes' shared files (app/chunk-fence.css). */
+@import url("../app/chunk-fence.css?HomeGrammarCard");
+.card {
+  --grammar-panel: var(--forest-panel, var(--color-surface, #1d2e23));
+  --grammar-raised: var(--forest-raised, var(--color-surface-raised, #2a402e));
+  --grammar-line: var(--forest-line, var(--color-border, #3a503b));
+  --grammar-ink: var(--forest-ink, var(--color-text, #e8efdf));
+  --grammar-muted: var(--forest-muted, var(--color-text-dim, #adbea7));
+  --grammar-green: var(--forest-green, var(--color-accent, #a8c98d));
+  --grammar-on: var(--forest-on, var(--color-on-accent, #192b17));
+  --grammar-amber: var(--forest-amber, #e8bb7d);
+
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 187px;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--grammar-line);
+  border-radius: 22px;
+  background: var(--grammar-panel);
+  color: var(--grammar-ink);
+  padding: 25px 27px 27px;
+}
+
+.card :is(a, button):focus-visible {
+  outline: 3px solid var(--grammar-amber);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--grammar-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.status,
+.title,
+.description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin: 0;
+  color: var(--grammar-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.title {
+  margin: 0 0 8px;
+  color: var(--grammar-ink);
+  font-size: 1.3rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.description {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--grammar-muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.badge {
+  margin: 10px 0 0;
+  border: 1px solid var(--grammar-line);
+  border-radius: 999px;
+  background: var(--grammar-raised);
+  color: var(--grammar-muted);
+  padding: 4px 9px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.actions {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.primaryAction {
+  border: 1px solid var(--grammar-green);
+  background: var(--grammar-green);
+  color: var(--grammar-on);
+}
+
+.primaryAction:hover {
+  filter: brightness(1.06);
+}
+
+.secondaryAction {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--grammar-green);
+  cursor: pointer;
+}
+
+.secondaryAction:hover {
+  border-color: var(--grammar-line);
+  background: var(--grammar-raised);
+  color: var(--grammar-ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .card {
+    min-height: 175px;
+    padding: 22px 23px 24px;
+  }
+
+  .actions {
+    align-items: stretch;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

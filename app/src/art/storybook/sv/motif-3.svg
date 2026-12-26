@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<!-- Swedish motif 3, Storybook manner: a sailing boat on the sea. -->
+<circle fill="var(--sc-sky)" cx="32" cy="32" r="31.5"/>
+<path fill="var(--sc-sky-2)" fill-opacity=".45" d="M.6 30H63.4A31.5 31.5 0 0 1 60.2 46H3.8A31.5 31.5 0 0 1 .6 30z"/>
+<circle fill="var(--sc-sky-2)" fill-opacity=".5" cx="46" cy="16" r="8.5"/>
+<circle fill="var(--sc-sky-2)" cx="46" cy="16" r="6"/>
+<circle fill="var(--sc-glow)" cx="46" cy="16" r="3.6"/>
+<path fill="var(--sc-far)" d="M2 40v-1.5c5-1.5 11-1.8 16-.4c.6.3 1.2.8 1.6 1.9zM44 40c4-2.4 12-2.8 18-1.2V40z"/>
+<path fill="var(--sc-water)" d="M1.5 40H62.5A31.5 31.5 0 0 1 32 63.5H32A31.5 31.5 0 0 1 1.5 40z"/>
+<path fill="var(--sc-water-line)" fill-opacity=".08" d="M4.9 48H59.1A31.5 31.5 0 0 1 52.4 56H11.6A31.5 31.5 0 0 1 4.9 48z"/>
+<path fill="none" stroke="var(--sc-pale)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".75" d="M4 40.7H60"/>
+<path fill="none" stroke="var(--sc-glow)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".85" d="M45 43h6M44.5 46.5h9M44 50h6"/>
+<g transform="matrix(1 0 0 -.3 0 64.2)" opacity=".28"><path fill="var(--sc-pale)" d="M28.6 15.7Q21.2 31.9 16.3 43.2H28.6zM30.6 18.4L42.8 44.5Q36.5 42.9 30.6 43.4z"/></g>
+<g transform="matrix(1 0 0 -.8 0 88.9)" opacity=".16"><path fill="var(--sc-ink)" d="M14 46.1Q28.4 47.4 43.7 45.2Q41.9 48.1 38.3 49q-2.7 .8 -5.4 0t-5.4 0t-5.4 0t-5.4 0Q14.5 48.1 14 46.1z"/></g>
+<path fill="none" stroke="var(--sc-ink)" stroke-width="1.5" stroke-linecap="round" d="M29.5 46.3V13.9"/>
+<path fill="var(--sc-pale)" d="M28.6 15.7Q21.2 31.9 16.3 43.2H28.6zM30.6 18.4L42.8 44.5Q36.5 42.9 30.6 43.4z"/>
+<path fill="var(--sc-ink)" fill-opacity=".12" d="M28.6 15.7Q21.2 31.9 16.3 43.2H28.6z"/>
+<path fill="var(--sc-warm)" d="M30.1 13.4l5.4 1.6l-5.4 1.6z"/>
+<path fill="var(--sc-pale)" d="M22.6 44.3h6.3v2.3h-6.3z"/>
+<path fill="var(--sc-ink)" d="M14 46.1Q28.4 47.4 43.7 45.2Q41.9 48.1 38.3 49q-2.7 .8 -5.4 0t-5.4 0t-5.4 0t-5.4 0Q14.5 48.1 14 46.1z"/>
+<path fill="var(--sc-pale)" d="M14.5 46.6Q28.4 47.8 43 45.9l-.3 .8Q28.4 48.6 14.9 47.4z"/>
+<path fill="none" stroke="var(--sc-pale)" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".9" d="M10 44h7M42 55h9M16 57.5h8"/>
+</svg>

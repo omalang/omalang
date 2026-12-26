@@ -1,0 +1,9 @@
+[package]
+name = "omarchy-theme-reader"
+version = "0.1.0"
+edition = "2021"
+description = "Reads the current Omarchy theme palette, checks it, watches for switches and emits a --t-* token map."
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]

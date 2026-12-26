@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <!-- Ukrainian, session end: the cottage yard. A well with a sweep, sunflowers, a wattle fence with a jug, the field behind. -->
+  <path fill="var(--sc-sky)" d="M0 0h64v32H0z"/>
+  <path fill="var(--sc-glow)" d="M56 3h4v1h-4zM55 4h6v2h-6zM55 7h6v1h-6z"/>
+  <path fill="var(--sc-far)" d="M0 13h64v1H0z"/>
+  <path fill="var(--sc-ground-2)" d="M0 14h64v6H0z"/>
+  <path fill="var(--sc-glow)" d="M24 15h40v1H24zM28 18h36v1H28z"/>
+  <path fill="var(--sc-ground)" d="M0 20h64v12H0z"/>
+  <path fill="var(--sc-pale)" d="M2 10h18v12H2z"/>
+  <path fill="var(--sc-trunk)" d="M0 9h22v1H0zM1 8h20v1H1zM2 7h18v1H2zM4 6h14v1H4zM6 5h10v1H6zM8 4h6v1H8zM36 22h8v4h-8zM47 10h1v16h-1zM38 9h2v1h-2zM40 10h2v1h-2zM42 11h2v1h-2zM44 12h2v1h-2zM46 13h2v1h-2zM48 14h2v1h-2zM50 15h2v1h-2zM52 16h2v1h-2zM54 20h10v1H54zM54 22h10v1H54zM55 18h1v7h-1zM59 18h1v7h-1zM63 18h1v7h-1z"/>
+  <path fill="var(--sc-water-line)" d="M5 13h5v5H5zM2 21h18v1H2z"/>
+  <path fill="var(--sc-glow)" d="M6 14h3v3H6zM24 12h3v2h-3zM28 14h3v2h-3z"/>
+  <path fill="var(--sc-ink)" d="M13 13h4v9h-4zM36 24h8v1h-8zM39 10h1v9h-1zM25 12h1v1h-1zM29 14h1v1h-1z"/>
+  <path fill="var(--sc-roof)" d="M38 19h3v3h-3z"/>
+  <path fill="var(--sc-leaf)" d="M25 14h1v8h-1zM29 16h1v6h-1zM24 17h1v1h-1zM30 18h1v1h-1z"/>
+  <path fill="var(--sc-warm)" d="M58 16h3v2h-3z"/>
+  <path fill="var(--sc-ground-2)" d="M14 22h4v2h-4zM15 24h4v2h-4zM17 26h5v2h-5zM20 28h6v4h-6z"/>
+</svg>

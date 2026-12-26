@@ -1,0 +1,5 @@
+# Synthetic: mode comes from the light.mode marker or from brightness (RESEARCH 7.5).
+background = "#404040"
+foreground = "#ffffff"
+accent = "#7aa2f7"
+selection = "#292e42"
